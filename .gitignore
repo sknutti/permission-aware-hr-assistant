@@ -13,3 +13,4 @@ dist/
 *.tfstate
 *.tfstate.*
 *.tfvars
+*.egg-info/

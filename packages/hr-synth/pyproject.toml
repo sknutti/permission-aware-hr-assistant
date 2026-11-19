@@ -7,7 +7,11 @@ authors = [
     { name = "Scott Knutti", email = "sknutti@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "boto3>=1.44.6",
+    "faker>=40.54.0",
+    "pydantic>=2.14.4",
+]
 
 [project.scripts]
 hr-synth = "hr_synth:main"

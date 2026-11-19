@@ -2,7 +2,15 @@
 members = ["packages/*"]
 
 [dependency-groups]
-dev = ["pyright", "pytest", "ruff", "ty"]
+dev = [
+    "boto3-stubs-lite[bedrock-runtime]>=1.44.6",
+    "botocore[crt]>=1.44.6",
+    "pyright",
+    "pytest",
+    "pytest-asyncio>=1.5.0",
+    "ruff",
+    "ty",
+]
 
 [tool.ruff]
 target-version = "py314"
@@ -33,4 +41,6 @@ include = ["packages"]
 
 [tool.pytest.ini_options]
 testpaths = ["packages"]
-addopts = ["--import-mode=importlib", "--strict-markers"]
+addopts = ["--import-mode=importlib", "--strict-markers", "-m", "not bedrock_live"]
+markers = ["bedrock_live: calls real Bedrock and costs money; opt in with -m bedrock_live"]
+asyncio_default_fixture_loop_scope = "function"

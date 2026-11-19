@@ -1,0 +1,55 @@
+"""Converse with structured output: a pydantic model in, a validated instance out."""
+
+import json
+from typing import Any
+
+from pydantic import BaseModel
+
+from hr_synth.models import Frozen
+from hr_synth.render import ConverseClient
+
+# Nova Lite rejects outputConfig ("This model doesn't support the outputConfig field").
+HAIKU_4_5 = "us.anthropic.claude-haiku-4-5-20251001-v1:0"
+
+
+class RenderedText(Frozen):
+    """What the P1 renderer asks the model for."""
+
+    text: str
+    fact_ids_used: list[str]
+
+
+def json_schema(output: type[BaseModel]) -> dict[str, Any]:
+    """The model's JSON schema. Frozen's extra="forbid" emits additionalProperties:false."""
+    return output.model_json_schema()
+
+
+def converse_structured[T: BaseModel](
+    client: ConverseClient,
+    model_id: str,
+    prompt: str,
+    output: type[T],
+    *,
+    max_tokens: int = 1024,
+) -> T:
+    response = client.converse(
+        modelId=model_id,
+        messages=[{"role": "user", "content": [{"text": prompt}]}],
+        inferenceConfig={"maxTokens": max_tokens},
+        outputConfig={
+            "textFormat": {
+                "type": "json_schema",
+                "structure": {
+                    "jsonSchema": {
+                        "schema": json.dumps(json_schema(output)),
+                        "name": output.__name__,
+                    }
+                },
+            }
+        },
+    )
+    message = response["output"].get("message")
+    if message is None:
+        raise ValueError(f"no message in response, stopReason={response['stopReason']}")
+    text = "".join(block.get("text", "") for block in message["content"])
+    return output.model_validate_json(text)
