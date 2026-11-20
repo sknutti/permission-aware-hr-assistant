@@ -5,27 +5,29 @@ import contextlib
 import random
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Protocol, Unpack, cast
+from typing import TYPE_CHECKING
 
-import boto3
-from botocore.config import Config
 from botocore.exceptions import ClientError
 
-if TYPE_CHECKING:  # stubs are a dev dependency; 3.14 defers annotations, so this is enough
-    from mypy_boto3_bedrock_runtime import BedrockRuntimeClient
-    from mypy_boto3_bedrock_runtime.type_defs import (
-        ConverseRequestTypeDef,
-        ConverseResponseTypeDef,
-    )
+from hr_synth.bedrock import (
+    MODEL_ID,
+    POOL_SIZE,
+    READ_TIMEOUT_S,
+    RenderedText,
+    converse_structured,
+    make_client,
+)
 
-N = 16  # executor threads == pool connections == semaphore permits
-CONNECT_TIMEOUT_S = 5.0
-ATTEMPT_TIMEOUT_S = 30.0
+if TYPE_CHECKING:
+    from hr_synth.bedrock import ConverseClient
+
+N = POOL_SIZE  # executor threads == pool connections == semaphore permits
+ATTEMPT_TIMEOUT_S = READ_TIMEOUT_S
 MAX_ATTEMPTS = 5
 BACKOFF_BASE_S = 1.0
 BACKOFF_CAP_S = 20.0
 RUN_DEADLINE_S = 15 * 60.0
-MODEL_ID = "us.anthropic.claude-haiku-4-5-20251001-v1:0"
+MAX_TOKENS = 2048
 
 
 @dataclass(frozen=True, slots=True)
@@ -37,7 +39,7 @@ class Doc:
 @dataclass(frozen=True, slots=True)
 class Rendered:
     doc_id: str
-    text: str
+    output: RenderedText
     attempts: int
 
 
@@ -51,38 +53,12 @@ class Failed:
 type Outcome = Rendered | Failed
 
 
-class ConverseClient(Protocol):
-    """The one Bedrock call we make. BedrockRuntimeClient and test fakes both satisfy it."""
-
-    def converse(self, **kwargs: Unpack[ConverseRequestTypeDef]) -> ConverseResponseTypeDef: ...
-
-
 class AttemptTimeoutError(Exception):
     """One attempt overran ATTEMPT_TIMEOUT_S. Distinct from the run deadline's TimeoutError."""
 
 
-def make_client() -> BedrockRuntimeClient:
-    config = Config(
-        max_pool_connections=N,
-        connect_timeout=CONNECT_TIMEOUT_S,
-        read_timeout=ATTEMPT_TIMEOUT_S,  # bounds the thread we can't cancel
-        # total_max_attempts counts the first try; max_attempts counts retries (1 = one retry).
-        retries={"total_max_attempts": 1, "mode": "standard"},
-    )
-    # boto3-stubs-lite returns Any here; cast is the one place the client type is asserted.
-    return cast("BedrockRuntimeClient", boto3.client("bedrock-runtime", config=config))
-
-
-def call_bedrock(client: ConverseClient, doc: Doc) -> str:
-    response = client.converse(
-        modelId=MODEL_ID,
-        messages=[{"role": "user", "content": [{"text": doc.prompt}]}],
-        inferenceConfig={"maxTokens": 2048},
-    )
-    message = response["output"].get("message")
-    if message is None:
-        raise ValueError(f"no message in response, stopReason={response['stopReason']}")
-    return "".join(block.get("text", "") for block in message["content"])
+def call_bedrock(client: ConverseClient, doc: Doc) -> RenderedText:
+    return converse_structured(client, MODEL_ID, doc.prompt, RenderedText, max_tokens=MAX_TOKENS)
 
 
 def is_throttle(exc: BaseException) -> bool:
@@ -102,7 +78,7 @@ async def _attempt(
     client: ConverseClient,
     sem: asyncio.Semaphore,
     executor: ThreadPoolExecutor,
-) -> str:
+) -> RenderedText:
     loop = asyncio.get_running_loop()
     async with sem:  # time spent waiting here is not on the attempt clock
         fut = loop.run_in_executor(executor, call_bedrock, client, doc)
@@ -135,8 +111,8 @@ async def _render_one(
             while True:
                 attempt += 1
                 try:
-                    text = await _attempt(doc, client, sem, executor)
-                    return Rendered(doc.id, text, attempt)
+                    output = await _attempt(doc, client, sem, executor)
+                    return Rendered(doc.id, output, attempt)
                 except Exception as exc:
                     if not is_throttle(exc):
                         raise  # caught below as Failed: no retry
@@ -166,5 +142,5 @@ async def render_all(docs: list[Doc], client: ConverseClient | None = None) -> l
     return [task.result() for task in tasks]  # same order as docs
 
 
-def render(docs: list[Doc]) -> list[Outcome]:
-    return asyncio.run(render_all(docs))
+def render(docs: list[Doc], client: ConverseClient | None = None) -> list[Outcome]:
+    return asyncio.run(render_all(docs, client))

@@ -1,7 +1,6 @@
 import pytest
 
-from hr_synth.bedrock import HAIKU_4_5, RenderedText, converse_structured
-from hr_synth.render import make_client
+from hr_synth.bedrock import HAIKU_4_5, RenderedText, converse_structured, make_client
 
 PROMPT = """Write two sentences of manager notes about a synthetic employee, using only these facts.
 Return the ids of the facts you used.

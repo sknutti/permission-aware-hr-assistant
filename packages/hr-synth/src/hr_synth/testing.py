@@ -6,6 +6,8 @@ from typing import TYPE_CHECKING, Unpack
 from botocore.exceptions import ClientError
 
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
     from mypy_boto3_bedrock_runtime.type_defs import (
         ConverseRequestTypeDef,
         ConverseResponseTypeDef,
@@ -45,9 +47,9 @@ def make_response(text: str) -> ConverseResponseTypeDef:
 
 
 class FakeBedrock:
-    """Satisfies render.ConverseClient structurally. Each call consumes one script step."""
+    """Satisfies bedrock.ConverseClient structurally. Each call consumes one script step."""
 
-    def __init__(self, script: list[Step]) -> None:
+    def __init__(self, script: Sequence[Step]) -> None:
         self._script = list(script)
         self._lock = threading.Lock()  # converse runs on executor threads
         self.calls: list[ConverseRequestTypeDef] = []

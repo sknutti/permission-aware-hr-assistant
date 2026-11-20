@@ -1,0 +1,3173 @@
+{
+  "seed": 42,
+  "facts": [
+    {
+      "fact_id": "e003-goal-1",
+      "subject_id": "e003",
+      "kind": "goal",
+      "text": "Ship the event pipeline migration by the end of Q2"
+    },
+    {
+      "fact_id": "e003-goal-2",
+      "subject_id": "e003",
+      "kind": "goal",
+      "text": "Reduce on-call tooling incident count to zero for Q1"
+    },
+    {
+      "fact_id": "e003-strength-1",
+      "subject_id": "e003",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e003-strength-2",
+      "subject_id": "e003",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e003-concern-1",
+      "subject_id": "e003",
+      "kind": "concern",
+      "text": "Pushes back on feedback without offering alternatives"
+    },
+    {
+      "fact_id": "e003-peer_theme-1",
+      "subject_id": "e003",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e003-peer_theme-2",
+      "subject_id": "e003",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e003-action_item-1",
+      "subject_id": "e003",
+      "kind": "action_item",
+      "text": "Pair with Patricia Miller on the billing service runbook before Q3"
+    },
+    {
+      "fact_id": "e003-action_item-2",
+      "subject_id": "e003",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the billing service"
+    },
+    {
+      "fact_id": "e004-goal-1",
+      "subject_id": "e004",
+      "kind": "goal",
+      "text": "Ship the design system migration by the end of Q3"
+    },
+    {
+      "fact_id": "e004-goal-2",
+      "subject_id": "e004",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first design system change"
+    },
+    {
+      "fact_id": "e004-strength-1",
+      "subject_id": "e004",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e004-strength-2",
+      "subject_id": "e004",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e004-concern-1",
+      "subject_id": "e004",
+      "kind": "concern",
+      "text": "Code reviews are slow, often over three days"
+    },
+    {
+      "fact_id": "e004-peer_theme-1",
+      "subject_id": "e004",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e004-peer_theme-2",
+      "subject_id": "e004",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e004-action_item-1",
+      "subject_id": "e004",
+      "kind": "action_item",
+      "text": "Draft a proposal for billing service ownership and share it with Jill Rhodes"
+    },
+    {
+      "fact_id": "e004-action_item-2",
+      "subject_id": "e004",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the search index with Jill Rhodes"
+    },
+    {
+      "fact_id": "e005-goal-1",
+      "subject_id": "e005",
+      "kind": "goal",
+      "text": "Cut p95 latency of the on-call tooling by 30% in Q4"
+    },
+    {
+      "fact_id": "e005-goal-2",
+      "subject_id": "e005",
+      "kind": "goal",
+      "text": "Lead the design review for the event pipeline rewrite"
+    },
+    {
+      "fact_id": "e005-strength-1",
+      "subject_id": "e005",
+      "kind": "strength",
+      "text": "Calm and methodical during incidents"
+    },
+    {
+      "fact_id": "e005-strength-2",
+      "subject_id": "e005",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e005-concern-1",
+      "subject_id": "e005",
+      "kind": "concern",
+      "text": "Pushes back on feedback without offering alternatives"
+    },
+    {
+      "fact_id": "e005-peer_theme-1",
+      "subject_id": "e005",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e005-peer_theme-2",
+      "subject_id": "e005",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e005-action_item-1",
+      "subject_id": "e005",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the on-call tooling with Christopher Davis"
+    },
+    {
+      "fact_id": "e005-action_item-2",
+      "subject_id": "e005",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the on-call tooling"
+    },
+    {
+      "fact_id": "e006-goal-1",
+      "subject_id": "e006",
+      "kind": "goal",
+      "text": "Lead the design review for the search index rewrite"
+    },
+    {
+      "fact_id": "e006-goal-2",
+      "subject_id": "e006",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first mobile checkout change"
+    },
+    {
+      "fact_id": "e006-strength-1",
+      "subject_id": "e006",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e006-strength-2",
+      "subject_id": "e006",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e006-concern-1",
+      "subject_id": "e006",
+      "kind": "concern",
+      "text": "Code reviews are slow, often over three days"
+    },
+    {
+      "fact_id": "e006-peer_theme-1",
+      "subject_id": "e006",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e006-peer_theme-2",
+      "subject_id": "e006",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e006-action_item-1",
+      "subject_id": "e006",
+      "kind": "action_item",
+      "text": "Draft a proposal for search index ownership and share it with Matthew Moore"
+    },
+    {
+      "fact_id": "e006-action_item-2",
+      "subject_id": "e006",
+      "kind": "action_item",
+      "text": "Pair with Linda Wolfe on the design system runbook before Q4"
+    },
+    {
+      "fact_id": "e007-goal-1",
+      "subject_id": "e007",
+      "kind": "goal",
+      "text": "Reduce mobile checkout incident count to zero for Q4"
+    },
+    {
+      "fact_id": "e007-goal-2",
+      "subject_id": "e007",
+      "kind": "goal",
+      "text": "Cut p95 latency of the mobile checkout by 30% in Q4"
+    },
+    {
+      "fact_id": "e007-strength-1",
+      "subject_id": "e007",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e007-strength-2",
+      "subject_id": "e007",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e007-concern-1",
+      "subject_id": "e007",
+      "kind": "concern",
+      "text": "Rarely speaks up in planning meetings"
+    },
+    {
+      "fact_id": "e007-peer_theme-1",
+      "subject_id": "e007",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e007-peer_theme-2",
+      "subject_id": "e007",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e007-action_item-1",
+      "subject_id": "e007",
+      "kind": "action_item",
+      "text": "Draft a proposal for design system ownership and share it with Linda Wolfe"
+    },
+    {
+      "fact_id": "e007-action_item-2",
+      "subject_id": "e007",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the search index with Susan Rogers"
+    },
+    {
+      "fact_id": "e008-goal-1",
+      "subject_id": "e008",
+      "kind": "goal",
+      "text": "Ship the search index migration by the end of Q3"
+    },
+    {
+      "fact_id": "e008-goal-2",
+      "subject_id": "e008",
+      "kind": "goal",
+      "text": "Reduce search index incident count to zero for Q1"
+    },
+    {
+      "fact_id": "e008-strength-1",
+      "subject_id": "e008",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e008-strength-2",
+      "subject_id": "e008",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e008-concern-1",
+      "subject_id": "e008",
+      "kind": "concern",
+      "text": "Documentation lags behind shipped changes"
+    },
+    {
+      "fact_id": "e008-peer_theme-1",
+      "subject_id": "e008",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e008-peer_theme-2",
+      "subject_id": "e008",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e008-action_item-1",
+      "subject_id": "e008",
+      "kind": "action_item",
+      "text": "Draft a proposal for search index ownership and share it with Lisa Smith"
+    },
+    {
+      "fact_id": "e008-action_item-2",
+      "subject_id": "e008",
+      "kind": "action_item",
+      "text": "Pair with Susan Rogers on the search index runbook before Q1"
+    },
+    {
+      "fact_id": "e009-goal-1",
+      "subject_id": "e009",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first mobile checkout change"
+    },
+    {
+      "fact_id": "e009-goal-2",
+      "subject_id": "e009",
+      "kind": "goal",
+      "text": "Ship the on-call tooling migration by the end of Q4"
+    },
+    {
+      "fact_id": "e009-strength-1",
+      "subject_id": "e009",
+      "kind": "strength",
+      "text": "Calm and methodical during incidents"
+    },
+    {
+      "fact_id": "e009-strength-2",
+      "subject_id": "e009",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e009-concern-1",
+      "subject_id": "e009",
+      "kind": "concern",
+      "text": "Documentation lags behind shipped changes"
+    },
+    {
+      "fact_id": "e009-peer_theme-1",
+      "subject_id": "e009",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e009-peer_theme-2",
+      "subject_id": "e009",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e009-action_item-1",
+      "subject_id": "e009",
+      "kind": "action_item",
+      "text": "Pair with Anthony Gonzalez on the design system runbook before Q1"
+    },
+    {
+      "fact_id": "e009-action_item-2",
+      "subject_id": "e009",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the search index with Jeffery Wagner"
+    },
+    {
+      "fact_id": "e010-goal-1",
+      "subject_id": "e010",
+      "kind": "goal",
+      "text": "Cut p95 latency of the mobile checkout by 30% in Q4"
+    },
+    {
+      "fact_id": "e010-goal-2",
+      "subject_id": "e010",
+      "kind": "goal",
+      "text": "Lead the design review for the on-call tooling rewrite"
+    },
+    {
+      "fact_id": "e010-strength-1",
+      "subject_id": "e010",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e010-strength-2",
+      "subject_id": "e010",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e010-concern-1",
+      "subject_id": "e010",
+      "kind": "concern",
+      "text": "Code reviews are slow, often over three days"
+    },
+    {
+      "fact_id": "e010-peer_theme-1",
+      "subject_id": "e010",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e010-peer_theme-2",
+      "subject_id": "e010",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e010-action_item-1",
+      "subject_id": "e010",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the event pipeline with Jeffery Wagner"
+    },
+    {
+      "fact_id": "e010-action_item-2",
+      "subject_id": "e010",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the on-call tooling"
+    },
+    {
+      "fact_id": "e011-goal-1",
+      "subject_id": "e011",
+      "kind": "goal",
+      "text": "Lead the design review for the mobile checkout rewrite"
+    },
+    {
+      "fact_id": "e011-goal-2",
+      "subject_id": "e011",
+      "kind": "goal",
+      "text": "Cut p95 latency of the mobile checkout by 30% in Q4"
+    },
+    {
+      "fact_id": "e011-strength-1",
+      "subject_id": "e011",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e011-strength-2",
+      "subject_id": "e011",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e011-concern-1",
+      "subject_id": "e011",
+      "kind": "concern",
+      "text": "Code reviews are slow, often over three days"
+    },
+    {
+      "fact_id": "e011-peer_theme-1",
+      "subject_id": "e011",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e011-peer_theme-2",
+      "subject_id": "e011",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e011-action_item-1",
+      "subject_id": "e011",
+      "kind": "action_item",
+      "text": "Draft a proposal for mobile checkout ownership and share it with Debra Gardner"
+    },
+    {
+      "fact_id": "e011-action_item-2",
+      "subject_id": "e011",
+      "kind": "action_item",
+      "text": "Pair with Anthony Gonzalez on the on-call tooling runbook before Q2"
+    },
+    {
+      "fact_id": "e012-goal-1",
+      "subject_id": "e012",
+      "kind": "goal",
+      "text": "Ship the design system migration by the end of Q4"
+    },
+    {
+      "fact_id": "e012-goal-2",
+      "subject_id": "e012",
+      "kind": "goal",
+      "text": "Lead the design review for the event pipeline rewrite"
+    },
+    {
+      "fact_id": "e012-strength-1",
+      "subject_id": "e012",
+      "kind": "strength",
+      "text": "Calm and methodical during incidents"
+    },
+    {
+      "fact_id": "e012-strength-2",
+      "subject_id": "e012",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e012-concern-1",
+      "subject_id": "e012",
+      "kind": "concern",
+      "text": "Rarely speaks up in planning meetings"
+    },
+    {
+      "fact_id": "e012-peer_theme-1",
+      "subject_id": "e012",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e012-peer_theme-2",
+      "subject_id": "e012",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e012-action_item-1",
+      "subject_id": "e012",
+      "kind": "action_item",
+      "text": "Draft a proposal for mobile checkout ownership and share it with Debra Gardner"
+    },
+    {
+      "fact_id": "e012-action_item-2",
+      "subject_id": "e012",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the on-call tooling"
+    },
+    {
+      "fact_id": "e013-goal-1",
+      "subject_id": "e013",
+      "kind": "goal",
+      "text": "Reduce billing service incident count to zero for Q3"
+    },
+    {
+      "fact_id": "e013-goal-2",
+      "subject_id": "e013",
+      "kind": "goal",
+      "text": "Lead the design review for the mobile checkout rewrite"
+    },
+    {
+      "fact_id": "e013-strength-1",
+      "subject_id": "e013",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e013-strength-2",
+      "subject_id": "e013",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e013-concern-1",
+      "subject_id": "e013",
+      "kind": "concern",
+      "text": "Pushes back on feedback without offering alternatives"
+    },
+    {
+      "fact_id": "e013-peer_theme-1",
+      "subject_id": "e013",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e013-peer_theme-2",
+      "subject_id": "e013",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e013-action_item-1",
+      "subject_id": "e013",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the billing service with Matthew Moore"
+    },
+    {
+      "fact_id": "e013-action_item-2",
+      "subject_id": "e013",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the on-call tooling"
+    },
+    {
+      "fact_id": "e014-goal-1",
+      "subject_id": "e014",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first event pipeline change"
+    },
+    {
+      "fact_id": "e014-goal-2",
+      "subject_id": "e014",
+      "kind": "goal",
+      "text": "Lead the design review for the on-call tooling rewrite"
+    },
+    {
+      "fact_id": "e014-strength-1",
+      "subject_id": "e014",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e014-strength-2",
+      "subject_id": "e014",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e014-concern-1",
+      "subject_id": "e014",
+      "kind": "concern",
+      "text": "Pushes back on feedback without offering alternatives"
+    },
+    {
+      "fact_id": "e014-peer_theme-1",
+      "subject_id": "e014",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e014-peer_theme-2",
+      "subject_id": "e014",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e014-action_item-1",
+      "subject_id": "e014",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the event pipeline with Robert Johnson"
+    },
+    {
+      "fact_id": "e014-action_item-2",
+      "subject_id": "e014",
+      "kind": "action_item",
+      "text": "Pair with Robert Johnson on the search index runbook before Q1"
+    },
+    {
+      "fact_id": "e015-goal-1",
+      "subject_id": "e015",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first search index change"
+    },
+    {
+      "fact_id": "e015-goal-2",
+      "subject_id": "e015",
+      "kind": "goal",
+      "text": "Cut p95 latency of the on-call tooling by 30% in Q1"
+    },
+    {
+      "fact_id": "e015-strength-1",
+      "subject_id": "e015",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e015-strength-2",
+      "subject_id": "e015",
+      "kind": "strength",
+      "text": "Calm and methodical during incidents"
+    },
+    {
+      "fact_id": "e015-concern-1",
+      "subject_id": "e015",
+      "kind": "concern",
+      "text": "Documentation lags behind shipped changes"
+    },
+    {
+      "fact_id": "e015-peer_theme-1",
+      "subject_id": "e015",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e015-peer_theme-2",
+      "subject_id": "e015",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e015-action_item-1",
+      "subject_id": "e015",
+      "kind": "action_item",
+      "text": "Draft a proposal for billing service ownership and share it with Christopher Hall"
+    },
+    {
+      "fact_id": "e015-action_item-2",
+      "subject_id": "e015",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the mobile checkout"
+    },
+    {
+      "fact_id": "e016-goal-1",
+      "subject_id": "e016",
+      "kind": "goal",
+      "text": "Ship the event pipeline migration by the end of Q4"
+    },
+    {
+      "fact_id": "e016-goal-2",
+      "subject_id": "e016",
+      "kind": "goal",
+      "text": "Cut p95 latency of the on-call tooling by 30% in Q2"
+    },
+    {
+      "fact_id": "e016-strength-1",
+      "subject_id": "e016",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e016-strength-2",
+      "subject_id": "e016",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e016-concern-1",
+      "subject_id": "e016",
+      "kind": "concern",
+      "text": "Pushes back on feedback without offering alternatives"
+    },
+    {
+      "fact_id": "e016-peer_theme-1",
+      "subject_id": "e016",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e016-peer_theme-2",
+      "subject_id": "e016",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e016-action_item-1",
+      "subject_id": "e016",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the search index"
+    },
+    {
+      "fact_id": "e016-action_item-2",
+      "subject_id": "e016",
+      "kind": "action_item",
+      "text": "Draft a proposal for on-call tooling ownership and share it with Jeremy Roberts"
+    },
+    {
+      "fact_id": "e017-goal-1",
+      "subject_id": "e017",
+      "kind": "goal",
+      "text": "Cut p95 latency of the design system by 30% in Q1"
+    },
+    {
+      "fact_id": "e017-goal-2",
+      "subject_id": "e017",
+      "kind": "goal",
+      "text": "Ship the event pipeline migration by the end of Q4"
+    },
+    {
+      "fact_id": "e017-strength-1",
+      "subject_id": "e017",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e017-strength-2",
+      "subject_id": "e017",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e017-concern-1",
+      "subject_id": "e017",
+      "kind": "concern",
+      "text": "Documentation lags behind shipped changes"
+    },
+    {
+      "fact_id": "e017-peer_theme-1",
+      "subject_id": "e017",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e017-peer_theme-2",
+      "subject_id": "e017",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e017-action_item-1",
+      "subject_id": "e017",
+      "kind": "action_item",
+      "text": "Pair with Nicholas Arnold on the event pipeline runbook before Q2"
+    },
+    {
+      "fact_id": "e017-action_item-2",
+      "subject_id": "e017",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the design system with Lindsay Blair"
+    },
+    {
+      "fact_id": "e018-goal-1",
+      "subject_id": "e018",
+      "kind": "goal",
+      "text": "Lead the design review for the design system rewrite"
+    },
+    {
+      "fact_id": "e018-goal-2",
+      "subject_id": "e018",
+      "kind": "goal",
+      "text": "Reduce billing service incident count to zero for Q1"
+    },
+    {
+      "fact_id": "e018-strength-1",
+      "subject_id": "e018",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e018-strength-2",
+      "subject_id": "e018",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e018-concern-1",
+      "subject_id": "e018",
+      "kind": "concern",
+      "text": "Pushes back on feedback without offering alternatives"
+    },
+    {
+      "fact_id": "e018-peer_theme-1",
+      "subject_id": "e018",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e018-peer_theme-2",
+      "subject_id": "e018",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e018-action_item-1",
+      "subject_id": "e018",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the on-call tooling with Christopher Hall"
+    },
+    {
+      "fact_id": "e018-action_item-2",
+      "subject_id": "e018",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the on-call tooling"
+    },
+    {
+      "fact_id": "e019-goal-1",
+      "subject_id": "e019",
+      "kind": "goal",
+      "text": "Reduce search index incident count to zero for Q3"
+    },
+    {
+      "fact_id": "e019-goal-2",
+      "subject_id": "e019",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first billing service change"
+    },
+    {
+      "fact_id": "e019-strength-1",
+      "subject_id": "e019",
+      "kind": "strength",
+      "text": "Calm and methodical during incidents"
+    },
+    {
+      "fact_id": "e019-strength-2",
+      "subject_id": "e019",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e019-concern-1",
+      "subject_id": "e019",
+      "kind": "concern",
+      "text": "Code reviews are slow, often over three days"
+    },
+    {
+      "fact_id": "e019-peer_theme-1",
+      "subject_id": "e019",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e019-peer_theme-2",
+      "subject_id": "e019",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e019-action_item-1",
+      "subject_id": "e019",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the search index"
+    },
+    {
+      "fact_id": "e019-action_item-2",
+      "subject_id": "e019",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the event pipeline with Michelle Ray"
+    },
+    {
+      "fact_id": "e020-goal-1",
+      "subject_id": "e020",
+      "kind": "goal",
+      "text": "Cut p95 latency of the search index by 30% in Q3"
+    },
+    {
+      "fact_id": "e020-goal-2",
+      "subject_id": "e020",
+      "kind": "goal",
+      "text": "Lead the design review for the mobile checkout rewrite"
+    },
+    {
+      "fact_id": "e020-strength-1",
+      "subject_id": "e020",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e020-strength-2",
+      "subject_id": "e020",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e020-concern-1",
+      "subject_id": "e020",
+      "kind": "concern",
+      "text": "Rarely speaks up in planning meetings"
+    },
+    {
+      "fact_id": "e020-peer_theme-1",
+      "subject_id": "e020",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e020-peer_theme-2",
+      "subject_id": "e020",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e020-action_item-1",
+      "subject_id": "e020",
+      "kind": "action_item",
+      "text": "Pair with Maria Montgomery on the on-call tooling runbook before Q2"
+    },
+    {
+      "fact_id": "e020-action_item-2",
+      "subject_id": "e020",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the billing service"
+    },
+    {
+      "fact_id": "e021-goal-1",
+      "subject_id": "e021",
+      "kind": "goal",
+      "text": "Lead the design review for the search index rewrite"
+    },
+    {
+      "fact_id": "e021-goal-2",
+      "subject_id": "e021",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first mobile checkout change"
+    },
+    {
+      "fact_id": "e021-strength-1",
+      "subject_id": "e021",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e021-strength-2",
+      "subject_id": "e021",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e021-concern-1",
+      "subject_id": "e021",
+      "kind": "concern",
+      "text": "Rarely speaks up in planning meetings"
+    },
+    {
+      "fact_id": "e021-peer_theme-1",
+      "subject_id": "e021",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e021-peer_theme-2",
+      "subject_id": "e021",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e021-action_item-1",
+      "subject_id": "e021",
+      "kind": "action_item",
+      "text": "Pair with Nicholas Arnold on the mobile checkout runbook before Q1"
+    },
+    {
+      "fact_id": "e021-action_item-2",
+      "subject_id": "e021",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the event pipeline"
+    },
+    {
+      "fact_id": "e022-goal-1",
+      "subject_id": "e022",
+      "kind": "goal",
+      "text": "Ship the on-call tooling migration by the end of Q4"
+    },
+    {
+      "fact_id": "e022-goal-2",
+      "subject_id": "e022",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first event pipeline change"
+    },
+    {
+      "fact_id": "e022-strength-1",
+      "subject_id": "e022",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e022-strength-2",
+      "subject_id": "e022",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e022-concern-1",
+      "subject_id": "e022",
+      "kind": "concern",
+      "text": "Rarely speaks up in planning meetings"
+    },
+    {
+      "fact_id": "e022-peer_theme-1",
+      "subject_id": "e022",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e022-peer_theme-2",
+      "subject_id": "e022",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e022-action_item-1",
+      "subject_id": "e022",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the search index"
+    },
+    {
+      "fact_id": "e022-action_item-2",
+      "subject_id": "e022",
+      "kind": "action_item",
+      "text": "Draft a proposal for search index ownership and share it with Melanie Munoz"
+    },
+    {
+      "fact_id": "e023-goal-1",
+      "subject_id": "e023",
+      "kind": "goal",
+      "text": "Lead the design review for the event pipeline rewrite"
+    },
+    {
+      "fact_id": "e023-goal-2",
+      "subject_id": "e023",
+      "kind": "goal",
+      "text": "Ship the design system migration by the end of Q1"
+    },
+    {
+      "fact_id": "e023-strength-1",
+      "subject_id": "e023",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e023-strength-2",
+      "subject_id": "e023",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e023-concern-1",
+      "subject_id": "e023",
+      "kind": "concern",
+      "text": "Documentation lags behind shipped changes"
+    },
+    {
+      "fact_id": "e023-peer_theme-1",
+      "subject_id": "e023",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e023-peer_theme-2",
+      "subject_id": "e023",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e023-action_item-1",
+      "subject_id": "e023",
+      "kind": "action_item",
+      "text": "Pair with Maria Montgomery on the mobile checkout runbook before Q1"
+    },
+    {
+      "fact_id": "e023-action_item-2",
+      "subject_id": "e023",
+      "kind": "action_item",
+      "text": "Draft a proposal for on-call tooling ownership and share it with Melanie Munoz"
+    },
+    {
+      "fact_id": "e024-goal-1",
+      "subject_id": "e024",
+      "kind": "goal",
+      "text": "Ship the design system migration by the end of Q4"
+    },
+    {
+      "fact_id": "e024-goal-2",
+      "subject_id": "e024",
+      "kind": "goal",
+      "text": "Cut p95 latency of the billing service by 30% in Q2"
+    },
+    {
+      "fact_id": "e024-strength-1",
+      "subject_id": "e024",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e024-strength-2",
+      "subject_id": "e024",
+      "kind": "strength",
+      "text": "Calm and methodical during incidents"
+    },
+    {
+      "fact_id": "e024-concern-1",
+      "subject_id": "e024",
+      "kind": "concern",
+      "text": "Rarely speaks up in planning meetings"
+    },
+    {
+      "fact_id": "e024-peer_theme-1",
+      "subject_id": "e024",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e024-peer_theme-2",
+      "subject_id": "e024",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e024-action_item-1",
+      "subject_id": "e024",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the search index with Christopher Davis"
+    },
+    {
+      "fact_id": "e024-action_item-2",
+      "subject_id": "e024",
+      "kind": "action_item",
+      "text": "Draft a proposal for search index ownership and share it with Robert Johnson"
+    },
+    {
+      "fact_id": "e025-goal-1",
+      "subject_id": "e025",
+      "kind": "goal",
+      "text": "Reduce billing service incident count to zero for Q3"
+    },
+    {
+      "fact_id": "e025-goal-2",
+      "subject_id": "e025",
+      "kind": "goal",
+      "text": "Cut p95 latency of the design system by 30% in Q3"
+    },
+    {
+      "fact_id": "e025-strength-1",
+      "subject_id": "e025",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e025-strength-2",
+      "subject_id": "e025",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e025-concern-1",
+      "subject_id": "e025",
+      "kind": "concern",
+      "text": "Code reviews are slow, often over three days"
+    },
+    {
+      "fact_id": "e025-peer_theme-1",
+      "subject_id": "e025",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e025-peer_theme-2",
+      "subject_id": "e025",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e025-action_item-1",
+      "subject_id": "e025",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the search index"
+    },
+    {
+      "fact_id": "e025-action_item-2",
+      "subject_id": "e025",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the on-call tooling with Angela Cohen"
+    },
+    {
+      "fact_id": "e026-goal-1",
+      "subject_id": "e026",
+      "kind": "goal",
+      "text": "Ship the design system migration by the end of Q3"
+    },
+    {
+      "fact_id": "e026-goal-2",
+      "subject_id": "e026",
+      "kind": "goal",
+      "text": "Cut p95 latency of the search index by 30% in Q1"
+    },
+    {
+      "fact_id": "e026-strength-1",
+      "subject_id": "e026",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e026-strength-2",
+      "subject_id": "e026",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e026-concern-1",
+      "subject_id": "e026",
+      "kind": "concern",
+      "text": "Code reviews are slow, often over three days"
+    },
+    {
+      "fact_id": "e026-peer_theme-1",
+      "subject_id": "e026",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e026-peer_theme-2",
+      "subject_id": "e026",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e026-action_item-1",
+      "subject_id": "e026",
+      "kind": "action_item",
+      "text": "Pair with Cynthia Diaz on the event pipeline runbook before Q3"
+    },
+    {
+      "fact_id": "e026-action_item-2",
+      "subject_id": "e026",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the billing service with Veronica Bowman"
+    },
+    {
+      "fact_id": "e027-goal-1",
+      "subject_id": "e027",
+      "kind": "goal",
+      "text": "Ship the on-call tooling migration by the end of Q3"
+    },
+    {
+      "fact_id": "e027-goal-2",
+      "subject_id": "e027",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first mobile checkout change"
+    },
+    {
+      "fact_id": "e027-strength-1",
+      "subject_id": "e027",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e027-strength-2",
+      "subject_id": "e027",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e027-concern-1",
+      "subject_id": "e027",
+      "kind": "concern",
+      "text": "Rarely speaks up in planning meetings"
+    },
+    {
+      "fact_id": "e027-peer_theme-1",
+      "subject_id": "e027",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e027-peer_theme-2",
+      "subject_id": "e027",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e027-action_item-1",
+      "subject_id": "e027",
+      "kind": "action_item",
+      "text": "Pair with Deborah Lynch on the on-call tooling runbook before Q2"
+    },
+    {
+      "fact_id": "e027-action_item-2",
+      "subject_id": "e027",
+      "kind": "action_item",
+      "text": "Draft a proposal for mobile checkout ownership and share it with George Daniel"
+    },
+    {
+      "fact_id": "e028-goal-1",
+      "subject_id": "e028",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first mobile checkout change"
+    },
+    {
+      "fact_id": "e028-goal-2",
+      "subject_id": "e028",
+      "kind": "goal",
+      "text": "Lead the design review for the search index rewrite"
+    },
+    {
+      "fact_id": "e028-strength-1",
+      "subject_id": "e028",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e028-strength-2",
+      "subject_id": "e028",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e028-concern-1",
+      "subject_id": "e028",
+      "kind": "concern",
+      "text": "Takes on too much and misses handoffs"
+    },
+    {
+      "fact_id": "e028-peer_theme-1",
+      "subject_id": "e028",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e028-peer_theme-2",
+      "subject_id": "e028",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e028-action_item-1",
+      "subject_id": "e028",
+      "kind": "action_item",
+      "text": "Draft a proposal for on-call tooling ownership and share it with Cynthia Diaz"
+    },
+    {
+      "fact_id": "e028-action_item-2",
+      "subject_id": "e028",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the search index with Angela Cohen"
+    },
+    {
+      "fact_id": "e029-goal-1",
+      "subject_id": "e029",
+      "kind": "goal",
+      "text": "Lead the design review for the mobile checkout rewrite"
+    },
+    {
+      "fact_id": "e029-goal-2",
+      "subject_id": "e029",
+      "kind": "goal",
+      "text": "Cut p95 latency of the event pipeline by 30% in Q2"
+    },
+    {
+      "fact_id": "e029-strength-1",
+      "subject_id": "e029",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e029-strength-2",
+      "subject_id": "e029",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e029-concern-1",
+      "subject_id": "e029",
+      "kind": "concern",
+      "text": "Code reviews are slow, often over three days"
+    },
+    {
+      "fact_id": "e029-peer_theme-1",
+      "subject_id": "e029",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e029-peer_theme-2",
+      "subject_id": "e029",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e029-action_item-1",
+      "subject_id": "e029",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the search index with Cynthia Diaz"
+    },
+    {
+      "fact_id": "e029-action_item-2",
+      "subject_id": "e029",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the on-call tooling"
+    },
+    {
+      "fact_id": "e030-goal-1",
+      "subject_id": "e030",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first on-call tooling change"
+    },
+    {
+      "fact_id": "e030-goal-2",
+      "subject_id": "e030",
+      "kind": "goal",
+      "text": "Lead the design review for the design system rewrite"
+    },
+    {
+      "fact_id": "e030-strength-1",
+      "subject_id": "e030",
+      "kind": "strength",
+      "text": "Calm and methodical during incidents"
+    },
+    {
+      "fact_id": "e030-strength-2",
+      "subject_id": "e030",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e030-concern-1",
+      "subject_id": "e030",
+      "kind": "concern",
+      "text": "Takes on too much and misses handoffs"
+    },
+    {
+      "fact_id": "e030-peer_theme-1",
+      "subject_id": "e030",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e030-peer_theme-2",
+      "subject_id": "e030",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e030-action_item-1",
+      "subject_id": "e030",
+      "kind": "action_item",
+      "text": "Draft a proposal for billing service ownership and share it with Veronica Bowman"
+    },
+    {
+      "fact_id": "e030-action_item-2",
+      "subject_id": "e030",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the mobile checkout"
+    },
+    {
+      "fact_id": "e031-goal-1",
+      "subject_id": "e031",
+      "kind": "goal",
+      "text": "Lead the design review for the search index rewrite"
+    },
+    {
+      "fact_id": "e031-goal-2",
+      "subject_id": "e031",
+      "kind": "goal",
+      "text": "Cut p95 latency of the on-call tooling by 30% in Q3"
+    },
+    {
+      "fact_id": "e031-strength-1",
+      "subject_id": "e031",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e031-strength-2",
+      "subject_id": "e031",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e031-concern-1",
+      "subject_id": "e031",
+      "kind": "concern",
+      "text": "Rarely speaks up in planning meetings"
+    },
+    {
+      "fact_id": "e031-peer_theme-1",
+      "subject_id": "e031",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e031-peer_theme-2",
+      "subject_id": "e031",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e031-action_item-1",
+      "subject_id": "e031",
+      "kind": "action_item",
+      "text": "Draft a proposal for event pipeline ownership and share it with Joseph Zuniga"
+    },
+    {
+      "fact_id": "e031-action_item-2",
+      "subject_id": "e031",
+      "kind": "action_item",
+      "text": "Pair with Angela Cohen on the event pipeline runbook before Q2"
+    },
+    {
+      "fact_id": "e032-goal-1",
+      "subject_id": "e032",
+      "kind": "goal",
+      "text": "Lead the design review for the on-call tooling rewrite"
+    },
+    {
+      "fact_id": "e032-goal-2",
+      "subject_id": "e032",
+      "kind": "goal",
+      "text": "Cut p95 latency of the mobile checkout by 30% in Q2"
+    },
+    {
+      "fact_id": "e032-strength-1",
+      "subject_id": "e032",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e032-strength-2",
+      "subject_id": "e032",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e032-concern-1",
+      "subject_id": "e032",
+      "kind": "concern",
+      "text": "Takes on too much and misses handoffs"
+    },
+    {
+      "fact_id": "e032-peer_theme-1",
+      "subject_id": "e032",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e032-peer_theme-2",
+      "subject_id": "e032",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e032-action_item-1",
+      "subject_id": "e032",
+      "kind": "action_item",
+      "text": "Pair with Deborah Lynch on the search index runbook before Q4"
+    },
+    {
+      "fact_id": "e032-action_item-2",
+      "subject_id": "e032",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the search index"
+    },
+    {
+      "fact_id": "e033-goal-1",
+      "subject_id": "e033",
+      "kind": "goal",
+      "text": "Ship the billing service migration by the end of Q2"
+    },
+    {
+      "fact_id": "e033-goal-2",
+      "subject_id": "e033",
+      "kind": "goal",
+      "text": "Lead the design review for the search index rewrite"
+    },
+    {
+      "fact_id": "e033-strength-1",
+      "subject_id": "e033",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e033-strength-2",
+      "subject_id": "e033",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e033-concern-1",
+      "subject_id": "e033",
+      "kind": "concern",
+      "text": "Documentation lags behind shipped changes"
+    },
+    {
+      "fact_id": "e033-peer_theme-1",
+      "subject_id": "e033",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e033-peer_theme-2",
+      "subject_id": "e033",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e033-action_item-1",
+      "subject_id": "e033",
+      "kind": "action_item",
+      "text": "Pair with Brenda Hurst on the search index runbook before Q1"
+    },
+    {
+      "fact_id": "e033-action_item-2",
+      "subject_id": "e033",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the event pipeline"
+    },
+    {
+      "fact_id": "e034-goal-1",
+      "subject_id": "e034",
+      "kind": "goal",
+      "text": "Reduce billing service incident count to zero for Q4"
+    },
+    {
+      "fact_id": "e034-goal-2",
+      "subject_id": "e034",
+      "kind": "goal",
+      "text": "Lead the design review for the on-call tooling rewrite"
+    },
+    {
+      "fact_id": "e034-strength-1",
+      "subject_id": "e034",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e034-strength-2",
+      "subject_id": "e034",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e034-concern-1",
+      "subject_id": "e034",
+      "kind": "concern",
+      "text": "Documentation lags behind shipped changes"
+    },
+    {
+      "fact_id": "e034-peer_theme-1",
+      "subject_id": "e034",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e034-peer_theme-2",
+      "subject_id": "e034",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e034-action_item-1",
+      "subject_id": "e034",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the mobile checkout with Jason Hahn"
+    },
+    {
+      "fact_id": "e034-action_item-2",
+      "subject_id": "e034",
+      "kind": "action_item",
+      "text": "Pair with Nancy Edwards on the billing service runbook before Q2"
+    },
+    {
+      "fact_id": "e035-goal-1",
+      "subject_id": "e035",
+      "kind": "goal",
+      "text": "Reduce event pipeline incident count to zero for Q1"
+    },
+    {
+      "fact_id": "e035-goal-2",
+      "subject_id": "e035",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first design system change"
+    },
+    {
+      "fact_id": "e035-strength-1",
+      "subject_id": "e035",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e035-strength-2",
+      "subject_id": "e035",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e035-concern-1",
+      "subject_id": "e035",
+      "kind": "concern",
+      "text": "Rarely speaks up in planning meetings"
+    },
+    {
+      "fact_id": "e035-peer_theme-1",
+      "subject_id": "e035",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e035-peer_theme-2",
+      "subject_id": "e035",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e035-action_item-1",
+      "subject_id": "e035",
+      "kind": "action_item",
+      "text": "Draft a proposal for mobile checkout ownership and share it with Jeremy Johnson"
+    },
+    {
+      "fact_id": "e035-action_item-2",
+      "subject_id": "e035",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the on-call tooling with Nancy Edwards"
+    },
+    {
+      "fact_id": "e036-goal-1",
+      "subject_id": "e036",
+      "kind": "goal",
+      "text": "Lead the design review for the search index rewrite"
+    },
+    {
+      "fact_id": "e036-goal-2",
+      "subject_id": "e036",
+      "kind": "goal",
+      "text": "Ship the mobile checkout migration by the end of Q2"
+    },
+    {
+      "fact_id": "e036-strength-1",
+      "subject_id": "e036",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e036-strength-2",
+      "subject_id": "e036",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e036-concern-1",
+      "subject_id": "e036",
+      "kind": "concern",
+      "text": "Documentation lags behind shipped changes"
+    },
+    {
+      "fact_id": "e036-peer_theme-1",
+      "subject_id": "e036",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e036-peer_theme-2",
+      "subject_id": "e036",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e036-action_item-1",
+      "subject_id": "e036",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the on-call tooling"
+    },
+    {
+      "fact_id": "e036-action_item-2",
+      "subject_id": "e036",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the search index with Jeremy Johnson"
+    },
+    {
+      "fact_id": "e037-goal-1",
+      "subject_id": "e037",
+      "kind": "goal",
+      "text": "Cut p95 latency of the on-call tooling by 30% in Q3"
+    },
+    {
+      "fact_id": "e037-goal-2",
+      "subject_id": "e037",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first billing service change"
+    },
+    {
+      "fact_id": "e037-strength-1",
+      "subject_id": "e037",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e037-strength-2",
+      "subject_id": "e037",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e037-concern-1",
+      "subject_id": "e037",
+      "kind": "concern",
+      "text": "Rarely speaks up in planning meetings"
+    },
+    {
+      "fact_id": "e037-peer_theme-1",
+      "subject_id": "e037",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e037-peer_theme-2",
+      "subject_id": "e037",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e037-action_item-1",
+      "subject_id": "e037",
+      "kind": "action_item",
+      "text": "Pair with Jason Hahn on the event pipeline runbook before Q2"
+    },
+    {
+      "fact_id": "e037-action_item-2",
+      "subject_id": "e037",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the on-call tooling"
+    },
+    {
+      "fact_id": "e038-goal-1",
+      "subject_id": "e038",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first design system change"
+    },
+    {
+      "fact_id": "e038-goal-2",
+      "subject_id": "e038",
+      "kind": "goal",
+      "text": "Reduce on-call tooling incident count to zero for Q3"
+    },
+    {
+      "fact_id": "e038-strength-1",
+      "subject_id": "e038",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e038-strength-2",
+      "subject_id": "e038",
+      "kind": "strength",
+      "text": "Calm and methodical during incidents"
+    },
+    {
+      "fact_id": "e038-concern-1",
+      "subject_id": "e038",
+      "kind": "concern",
+      "text": "Takes on too much and misses handoffs"
+    },
+    {
+      "fact_id": "e038-peer_theme-1",
+      "subject_id": "e038",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e038-peer_theme-2",
+      "subject_id": "e038",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e038-action_item-1",
+      "subject_id": "e038",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the design system"
+    },
+    {
+      "fact_id": "e038-action_item-2",
+      "subject_id": "e038",
+      "kind": "action_item",
+      "text": "Draft a proposal for design system ownership and share it with Anna Baker"
+    },
+    {
+      "fact_id": "e039-goal-1",
+      "subject_id": "e039",
+      "kind": "goal",
+      "text": "Reduce event pipeline incident count to zero for Q1"
+    },
+    {
+      "fact_id": "e039-goal-2",
+      "subject_id": "e039",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first mobile checkout change"
+    },
+    {
+      "fact_id": "e039-strength-1",
+      "subject_id": "e039",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e039-strength-2",
+      "subject_id": "e039",
+      "kind": "strength",
+      "text": "Calm and methodical during incidents"
+    },
+    {
+      "fact_id": "e039-concern-1",
+      "subject_id": "e039",
+      "kind": "concern",
+      "text": "Code reviews are slow, often over three days"
+    },
+    {
+      "fact_id": "e039-peer_theme-1",
+      "subject_id": "e039",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e039-peer_theme-2",
+      "subject_id": "e039",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e039-action_item-1",
+      "subject_id": "e039",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the on-call tooling with Anna Baker"
+    },
+    {
+      "fact_id": "e039-action_item-2",
+      "subject_id": "e039",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the design system"
+    },
+    {
+      "fact_id": "e040-goal-1",
+      "subject_id": "e040",
+      "kind": "goal",
+      "text": "Lead the design review for the design system rewrite"
+    },
+    {
+      "fact_id": "e040-goal-2",
+      "subject_id": "e040",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first search index change"
+    },
+    {
+      "fact_id": "e040-strength-1",
+      "subject_id": "e040",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e040-strength-2",
+      "subject_id": "e040",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e040-concern-1",
+      "subject_id": "e040",
+      "kind": "concern",
+      "text": "Rarely speaks up in planning meetings"
+    },
+    {
+      "fact_id": "e040-peer_theme-1",
+      "subject_id": "e040",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e040-peer_theme-2",
+      "subject_id": "e040",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e040-action_item-1",
+      "subject_id": "e040",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the design system with Leslie Adams"
+    },
+    {
+      "fact_id": "e040-action_item-2",
+      "subject_id": "e040",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the event pipeline"
+    },
+    {
+      "fact_id": "e041-goal-1",
+      "subject_id": "e041",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first mobile checkout change"
+    },
+    {
+      "fact_id": "e041-goal-2",
+      "subject_id": "e041",
+      "kind": "goal",
+      "text": "Ship the mobile checkout migration by the end of Q4"
+    },
+    {
+      "fact_id": "e041-strength-1",
+      "subject_id": "e041",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e041-strength-2",
+      "subject_id": "e041",
+      "kind": "strength",
+      "text": "Calm and methodical during incidents"
+    },
+    {
+      "fact_id": "e041-concern-1",
+      "subject_id": "e041",
+      "kind": "concern",
+      "text": "Code reviews are slow, often over three days"
+    },
+    {
+      "fact_id": "e041-peer_theme-1",
+      "subject_id": "e041",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e041-peer_theme-2",
+      "subject_id": "e041",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e041-action_item-1",
+      "subject_id": "e041",
+      "kind": "action_item",
+      "text": "Pair with Jeremy Johnson on the event pipeline runbook before Q3"
+    },
+    {
+      "fact_id": "e041-action_item-2",
+      "subject_id": "e041",
+      "kind": "action_item",
+      "text": "Draft a proposal for event pipeline ownership and share it with Diana Foster"
+    },
+    {
+      "fact_id": "e042-goal-1",
+      "subject_id": "e042",
+      "kind": "goal",
+      "text": "Cut p95 latency of the billing service by 30% in Q4"
+    },
+    {
+      "fact_id": "e042-goal-2",
+      "subject_id": "e042",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first design system change"
+    },
+    {
+      "fact_id": "e042-strength-1",
+      "subject_id": "e042",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e042-strength-2",
+      "subject_id": "e042",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e042-concern-1",
+      "subject_id": "e042",
+      "kind": "concern",
+      "text": "Rarely speaks up in planning meetings"
+    },
+    {
+      "fact_id": "e042-peer_theme-1",
+      "subject_id": "e042",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e042-peer_theme-2",
+      "subject_id": "e042",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e042-action_item-1",
+      "subject_id": "e042",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the event pipeline"
+    },
+    {
+      "fact_id": "e042-action_item-2",
+      "subject_id": "e042",
+      "kind": "action_item",
+      "text": "Pair with Megan Parsons on the event pipeline runbook before Q4"
+    },
+    {
+      "fact_id": "e043-goal-1",
+      "subject_id": "e043",
+      "kind": "goal",
+      "text": "Reduce billing service incident count to zero for Q4"
+    },
+    {
+      "fact_id": "e043-goal-2",
+      "subject_id": "e043",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first billing service change"
+    },
+    {
+      "fact_id": "e043-strength-1",
+      "subject_id": "e043",
+      "kind": "strength",
+      "text": "Calm and methodical during incidents"
+    },
+    {
+      "fact_id": "e043-strength-2",
+      "subject_id": "e043",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e043-concern-1",
+      "subject_id": "e043",
+      "kind": "concern",
+      "text": "Takes on too much and misses handoffs"
+    },
+    {
+      "fact_id": "e043-peer_theme-1",
+      "subject_id": "e043",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e043-peer_theme-2",
+      "subject_id": "e043",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e043-action_item-1",
+      "subject_id": "e043",
+      "kind": "action_item",
+      "text": "Pair with Tasha Valencia on the billing service runbook before Q3"
+    },
+    {
+      "fact_id": "e043-action_item-2",
+      "subject_id": "e043",
+      "kind": "action_item",
+      "text": "Draft a proposal for on-call tooling ownership and share it with Wendy Rice"
+    },
+    {
+      "fact_id": "e044-goal-1",
+      "subject_id": "e044",
+      "kind": "goal",
+      "text": "Lead the design review for the mobile checkout rewrite"
+    },
+    {
+      "fact_id": "e044-goal-2",
+      "subject_id": "e044",
+      "kind": "goal",
+      "text": "Cut p95 latency of the on-call tooling by 30% in Q4"
+    },
+    {
+      "fact_id": "e044-strength-1",
+      "subject_id": "e044",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e044-strength-2",
+      "subject_id": "e044",
+      "kind": "strength",
+      "text": "Calm and methodical during incidents"
+    },
+    {
+      "fact_id": "e044-concern-1",
+      "subject_id": "e044",
+      "kind": "concern",
+      "text": "Rarely speaks up in planning meetings"
+    },
+    {
+      "fact_id": "e044-peer_theme-1",
+      "subject_id": "e044",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e044-peer_theme-2",
+      "subject_id": "e044",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e044-action_item-1",
+      "subject_id": "e044",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the on-call tooling with Tasha Valencia"
+    },
+    {
+      "fact_id": "e044-action_item-2",
+      "subject_id": "e044",
+      "kind": "action_item",
+      "text": "Pair with Reginald Robinson on the mobile checkout runbook before Q4"
+    },
+    {
+      "fact_id": "e045-goal-1",
+      "subject_id": "e045",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first event pipeline change"
+    },
+    {
+      "fact_id": "e045-goal-2",
+      "subject_id": "e045",
+      "kind": "goal",
+      "text": "Reduce mobile checkout incident count to zero for Q3"
+    },
+    {
+      "fact_id": "e045-strength-1",
+      "subject_id": "e045",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e045-strength-2",
+      "subject_id": "e045",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e045-concern-1",
+      "subject_id": "e045",
+      "kind": "concern",
+      "text": "Code reviews are slow, often over three days"
+    },
+    {
+      "fact_id": "e045-peer_theme-1",
+      "subject_id": "e045",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e045-peer_theme-2",
+      "subject_id": "e045",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e045-action_item-1",
+      "subject_id": "e045",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the billing service"
+    },
+    {
+      "fact_id": "e045-action_item-2",
+      "subject_id": "e045",
+      "kind": "action_item",
+      "text": "Draft a proposal for search index ownership and share it with Wendy Rice"
+    },
+    {
+      "fact_id": "e046-goal-1",
+      "subject_id": "e046",
+      "kind": "goal",
+      "text": "Cut p95 latency of the design system by 30% in Q4"
+    },
+    {
+      "fact_id": "e046-goal-2",
+      "subject_id": "e046",
+      "kind": "goal",
+      "text": "Ship the billing service migration by the end of Q2"
+    },
+    {
+      "fact_id": "e046-strength-1",
+      "subject_id": "e046",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e046-strength-2",
+      "subject_id": "e046",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e046-concern-1",
+      "subject_id": "e046",
+      "kind": "concern",
+      "text": "Code reviews are slow, often over three days"
+    },
+    {
+      "fact_id": "e046-peer_theme-1",
+      "subject_id": "e046",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e046-peer_theme-2",
+      "subject_id": "e046",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e046-action_item-1",
+      "subject_id": "e046",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the mobile checkout"
+    },
+    {
+      "fact_id": "e046-action_item-2",
+      "subject_id": "e046",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the event pipeline with Laura Henderson"
+    },
+    {
+      "fact_id": "e047-goal-1",
+      "subject_id": "e047",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first event pipeline change"
+    },
+    {
+      "fact_id": "e047-goal-2",
+      "subject_id": "e047",
+      "kind": "goal",
+      "text": "Cut p95 latency of the on-call tooling by 30% in Q4"
+    },
+    {
+      "fact_id": "e047-strength-1",
+      "subject_id": "e047",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e047-strength-2",
+      "subject_id": "e047",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e047-concern-1",
+      "subject_id": "e047",
+      "kind": "concern",
+      "text": "Rarely speaks up in planning meetings"
+    },
+    {
+      "fact_id": "e047-peer_theme-1",
+      "subject_id": "e047",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e047-peer_theme-2",
+      "subject_id": "e047",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e047-action_item-1",
+      "subject_id": "e047",
+      "kind": "action_item",
+      "text": "Draft a proposal for billing service ownership and share it with Reginald Robinson"
+    },
+    {
+      "fact_id": "e047-action_item-2",
+      "subject_id": "e047",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the on-call tooling with Wendy Rice"
+    },
+    {
+      "fact_id": "e048-goal-1",
+      "subject_id": "e048",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first design system change"
+    },
+    {
+      "fact_id": "e048-goal-2",
+      "subject_id": "e048",
+      "kind": "goal",
+      "text": "Reduce on-call tooling incident count to zero for Q1"
+    },
+    {
+      "fact_id": "e048-strength-1",
+      "subject_id": "e048",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e048-strength-2",
+      "subject_id": "e048",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e048-concern-1",
+      "subject_id": "e048",
+      "kind": "concern",
+      "text": "Pushes back on feedback without offering alternatives"
+    },
+    {
+      "fact_id": "e048-peer_theme-1",
+      "subject_id": "e048",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e048-peer_theme-2",
+      "subject_id": "e048",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e048-action_item-1",
+      "subject_id": "e048",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the billing service with Laura Henderson"
+    },
+    {
+      "fact_id": "e048-action_item-2",
+      "subject_id": "e048",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the event pipeline"
+    },
+    {
+      "fact_id": "e049-goal-1",
+      "subject_id": "e049",
+      "kind": "goal",
+      "text": "Reduce design system incident count to zero for Q1"
+    },
+    {
+      "fact_id": "e049-goal-2",
+      "subject_id": "e049",
+      "kind": "goal",
+      "text": "Lead the design review for the billing service rewrite"
+    },
+    {
+      "fact_id": "e049-strength-1",
+      "subject_id": "e049",
+      "kind": "strength",
+      "text": "Calm and methodical during incidents"
+    },
+    {
+      "fact_id": "e049-strength-2",
+      "subject_id": "e049",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e049-concern-1",
+      "subject_id": "e049",
+      "kind": "concern",
+      "text": "Code reviews are slow, often over three days"
+    },
+    {
+      "fact_id": "e049-peer_theme-1",
+      "subject_id": "e049",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e049-peer_theme-2",
+      "subject_id": "e049",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e049-action_item-1",
+      "subject_id": "e049",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the mobile checkout with Whitney Hicks"
+    },
+    {
+      "fact_id": "e049-action_item-2",
+      "subject_id": "e049",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the mobile checkout"
+    },
+    {
+      "fact_id": "e050-goal-1",
+      "subject_id": "e050",
+      "kind": "goal",
+      "text": "Lead the design review for the event pipeline rewrite"
+    },
+    {
+      "fact_id": "e050-goal-2",
+      "subject_id": "e050",
+      "kind": "goal",
+      "text": "Ship the search index migration by the end of Q2"
+    },
+    {
+      "fact_id": "e050-strength-1",
+      "subject_id": "e050",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e050-strength-2",
+      "subject_id": "e050",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e050-concern-1",
+      "subject_id": "e050",
+      "kind": "concern",
+      "text": "Code reviews are slow, often over three days"
+    },
+    {
+      "fact_id": "e050-peer_theme-1",
+      "subject_id": "e050",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e050-peer_theme-2",
+      "subject_id": "e050",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e050-action_item-1",
+      "subject_id": "e050",
+      "kind": "action_item",
+      "text": "Draft a proposal for billing service ownership and share it with Christopher Williams"
+    },
+    {
+      "fact_id": "e050-action_item-2",
+      "subject_id": "e050",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the design system with Daniel Burton"
+    },
+    {
+      "fact_id": "e051-goal-1",
+      "subject_id": "e051",
+      "kind": "goal",
+      "text": "Reduce search index incident count to zero for Q2"
+    },
+    {
+      "fact_id": "e051-goal-2",
+      "subject_id": "e051",
+      "kind": "goal",
+      "text": "Ship the search index migration by the end of Q3"
+    },
+    {
+      "fact_id": "e051-strength-1",
+      "subject_id": "e051",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e051-strength-2",
+      "subject_id": "e051",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e051-concern-1",
+      "subject_id": "e051",
+      "kind": "concern",
+      "text": "Code reviews are slow, often over three days"
+    },
+    {
+      "fact_id": "e051-peer_theme-1",
+      "subject_id": "e051",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e051-peer_theme-2",
+      "subject_id": "e051",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e051-action_item-1",
+      "subject_id": "e051",
+      "kind": "action_item",
+      "text": "Pair with Brenda Hurst on the search index runbook before Q4"
+    },
+    {
+      "fact_id": "e051-action_item-2",
+      "subject_id": "e051",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the mobile checkout"
+    },
+    {
+      "fact_id": "e052-goal-1",
+      "subject_id": "e052",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first design system change"
+    },
+    {
+      "fact_id": "e052-goal-2",
+      "subject_id": "e052",
+      "kind": "goal",
+      "text": "Lead the design review for the search index rewrite"
+    },
+    {
+      "fact_id": "e052-strength-1",
+      "subject_id": "e052",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e052-strength-2",
+      "subject_id": "e052",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e052-concern-1",
+      "subject_id": "e052",
+      "kind": "concern",
+      "text": "Pushes back on feedback without offering alternatives"
+    },
+    {
+      "fact_id": "e052-peer_theme-1",
+      "subject_id": "e052",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e052-peer_theme-2",
+      "subject_id": "e052",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e052-action_item-1",
+      "subject_id": "e052",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the search index with Shawn Mckay"
+    },
+    {
+      "fact_id": "e052-action_item-2",
+      "subject_id": "e052",
+      "kind": "action_item",
+      "text": "Draft a proposal for on-call tooling ownership and share it with Chelsea Hernandez"
+    },
+    {
+      "fact_id": "e053-goal-1",
+      "subject_id": "e053",
+      "kind": "goal",
+      "text": "Cut p95 latency of the on-call tooling by 30% in Q4"
+    },
+    {
+      "fact_id": "e053-goal-2",
+      "subject_id": "e053",
+      "kind": "goal",
+      "text": "Reduce mobile checkout incident count to zero for Q2"
+    },
+    {
+      "fact_id": "e053-strength-1",
+      "subject_id": "e053",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e053-strength-2",
+      "subject_id": "e053",
+      "kind": "strength",
+      "text": "Strong reviewer: catches edge cases before they ship"
+    },
+    {
+      "fact_id": "e053-concern-1",
+      "subject_id": "e053",
+      "kind": "concern",
+      "text": "Pushes back on feedback without offering alternatives"
+    },
+    {
+      "fact_id": "e053-peer_theme-1",
+      "subject_id": "e053",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e053-peer_theme-2",
+      "subject_id": "e053",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e053-action_item-1",
+      "subject_id": "e053",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the event pipeline"
+    },
+    {
+      "fact_id": "e053-action_item-2",
+      "subject_id": "e053",
+      "kind": "action_item",
+      "text": "Draft a proposal for on-call tooling ownership and share it with Vincent White"
+    },
+    {
+      "fact_id": "e054-goal-1",
+      "subject_id": "e054",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first event pipeline change"
+    },
+    {
+      "fact_id": "e054-goal-2",
+      "subject_id": "e054",
+      "kind": "goal",
+      "text": "Lead the design review for the design system rewrite"
+    },
+    {
+      "fact_id": "e054-strength-1",
+      "subject_id": "e054",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e054-strength-2",
+      "subject_id": "e054",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e054-concern-1",
+      "subject_id": "e054",
+      "kind": "concern",
+      "text": "Takes on too much and misses handoffs"
+    },
+    {
+      "fact_id": "e054-peer_theme-1",
+      "subject_id": "e054",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e054-peer_theme-2",
+      "subject_id": "e054",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e054-action_item-1",
+      "subject_id": "e054",
+      "kind": "action_item",
+      "text": "Pair with Nancy Baker on the design system runbook before Q1"
+    },
+    {
+      "fact_id": "e054-action_item-2",
+      "subject_id": "e054",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the event pipeline"
+    },
+    {
+      "fact_id": "e055-goal-1",
+      "subject_id": "e055",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first billing service change"
+    },
+    {
+      "fact_id": "e055-goal-2",
+      "subject_id": "e055",
+      "kind": "goal",
+      "text": "Cut p95 latency of the mobile checkout by 30% in Q3"
+    },
+    {
+      "fact_id": "e055-strength-1",
+      "subject_id": "e055",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e055-strength-2",
+      "subject_id": "e055",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e055-concern-1",
+      "subject_id": "e055",
+      "kind": "concern",
+      "text": "Documentation lags behind shipped changes"
+    },
+    {
+      "fact_id": "e055-peer_theme-1",
+      "subject_id": "e055",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e055-peer_theme-2",
+      "subject_id": "e055",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e055-action_item-1",
+      "subject_id": "e055",
+      "kind": "action_item",
+      "text": "Pair with Daniel Graham on the search index runbook before Q3"
+    },
+    {
+      "fact_id": "e055-action_item-2",
+      "subject_id": "e055",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the mobile checkout"
+    },
+    {
+      "fact_id": "e056-goal-1",
+      "subject_id": "e056",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first mobile checkout change"
+    },
+    {
+      "fact_id": "e056-goal-2",
+      "subject_id": "e056",
+      "kind": "goal",
+      "text": "Lead the design review for the on-call tooling rewrite"
+    },
+    {
+      "fact_id": "e056-strength-1",
+      "subject_id": "e056",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e056-strength-2",
+      "subject_id": "e056",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e056-concern-1",
+      "subject_id": "e056",
+      "kind": "concern",
+      "text": "Code reviews are slow, often over three days"
+    },
+    {
+      "fact_id": "e056-peer_theme-1",
+      "subject_id": "e056",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e056-peer_theme-2",
+      "subject_id": "e056",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e056-action_item-1",
+      "subject_id": "e056",
+      "kind": "action_item",
+      "text": "Pair with Chelsea Hernandez on the design system runbook before Q3"
+    },
+    {
+      "fact_id": "e056-action_item-2",
+      "subject_id": "e056",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the billing service with Joseph Davidson"
+    },
+    {
+      "fact_id": "e057-goal-1",
+      "subject_id": "e057",
+      "kind": "goal",
+      "text": "Reduce mobile checkout incident count to zero for Q4"
+    },
+    {
+      "fact_id": "e057-goal-2",
+      "subject_id": "e057",
+      "kind": "goal",
+      "text": "Cut p95 latency of the on-call tooling by 30% in Q4"
+    },
+    {
+      "fact_id": "e057-strength-1",
+      "subject_id": "e057",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e057-strength-2",
+      "subject_id": "e057",
+      "kind": "strength",
+      "text": "Explains trade-offs well to product partners"
+    },
+    {
+      "fact_id": "e057-concern-1",
+      "subject_id": "e057",
+      "kind": "concern",
+      "text": "Documentation lags behind shipped changes"
+    },
+    {
+      "fact_id": "e057-peer_theme-1",
+      "subject_id": "e057",
+      "kind": "peer_theme",
+      "text": "Peers find their pull requests too large to review"
+    },
+    {
+      "fact_id": "e057-peer_theme-2",
+      "subject_id": "e057",
+      "kind": "peer_theme",
+      "text": "Peers value their help debugging production issues"
+    },
+    {
+      "fact_id": "e057-action_item-1",
+      "subject_id": "e057",
+      "kind": "action_item",
+      "text": "Pair with Chelsea Hernandez on the billing service runbook before Q3"
+    },
+    {
+      "fact_id": "e057-action_item-2",
+      "subject_id": "e057",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the event pipeline"
+    },
+    {
+      "fact_id": "e058-goal-1",
+      "subject_id": "e058",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first search index change"
+    },
+    {
+      "fact_id": "e058-goal-2",
+      "subject_id": "e058",
+      "kind": "goal",
+      "text": "Reduce on-call tooling incident count to zero for Q3"
+    },
+    {
+      "fact_id": "e058-strength-1",
+      "subject_id": "e058",
+      "kind": "strength",
+      "text": "Calm and methodical during incidents"
+    },
+    {
+      "fact_id": "e058-strength-2",
+      "subject_id": "e058",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e058-concern-1",
+      "subject_id": "e058",
+      "kind": "concern",
+      "text": "Documentation lags behind shipped changes"
+    },
+    {
+      "fact_id": "e058-peer_theme-1",
+      "subject_id": "e058",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e058-peer_theme-2",
+      "subject_id": "e058",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e058-action_item-1",
+      "subject_id": "e058",
+      "kind": "action_item",
+      "text": "Pair with Shawn Mckay on the billing service runbook before Q1"
+    },
+    {
+      "fact_id": "e058-action_item-2",
+      "subject_id": "e058",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the search index"
+    },
+    {
+      "fact_id": "e059-goal-1",
+      "subject_id": "e059",
+      "kind": "goal",
+      "text": "Ship the event pipeline migration by the end of Q2"
+    },
+    {
+      "fact_id": "e059-goal-2",
+      "subject_id": "e059",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first design system change"
+    },
+    {
+      "fact_id": "e059-strength-1",
+      "subject_id": "e059",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e059-strength-2",
+      "subject_id": "e059",
+      "kind": "strength",
+      "text": "Reliable estimator; hits sprint commitments"
+    },
+    {
+      "fact_id": "e059-concern-1",
+      "subject_id": "e059",
+      "kind": "concern",
+      "text": "Code reviews are slow, often over three days"
+    },
+    {
+      "fact_id": "e059-peer_theme-1",
+      "subject_id": "e059",
+      "kind": "peer_theme",
+      "text": "Peers want earlier notice when plans change"
+    },
+    {
+      "fact_id": "e059-peer_theme-2",
+      "subject_id": "e059",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e059-action_item-1",
+      "subject_id": "e059",
+      "kind": "action_item",
+      "text": "Draft a proposal for event pipeline ownership and share it with Rita Harrell"
+    },
+    {
+      "fact_id": "e059-action_item-2",
+      "subject_id": "e059",
+      "kind": "action_item",
+      "text": "Write up the last incident retro for the mobile checkout"
+    },
+    {
+      "fact_id": "e060-goal-1",
+      "subject_id": "e060",
+      "kind": "goal",
+      "text": "Ship the design system migration by the end of Q2"
+    },
+    {
+      "fact_id": "e060-goal-2",
+      "subject_id": "e060",
+      "kind": "goal",
+      "text": "Mentor a new hire through their first mobile checkout change"
+    },
+    {
+      "fact_id": "e060-strength-1",
+      "subject_id": "e060",
+      "kind": "strength",
+      "text": "Proactively improves test coverage"
+    },
+    {
+      "fact_id": "e060-strength-2",
+      "subject_id": "e060",
+      "kind": "strength",
+      "text": "Writes clear design docs that unblock other teams"
+    },
+    {
+      "fact_id": "e060-concern-1",
+      "subject_id": "e060",
+      "kind": "concern",
+      "text": "Pushes back on feedback without offering alternatives"
+    },
+    {
+      "fact_id": "e060-peer_theme-1",
+      "subject_id": "e060",
+      "kind": "peer_theme",
+      "text": "Peers credit them with improving team rituals"
+    },
+    {
+      "fact_id": "e060-peer_theme-2",
+      "subject_id": "e060",
+      "kind": "peer_theme",
+      "text": "Peers say they share context generously"
+    },
+    {
+      "fact_id": "e060-action_item-1",
+      "subject_id": "e060",
+      "kind": "action_item",
+      "text": "Pair with Kenneth Fowler on the event pipeline runbook before Q2"
+    },
+    {
+      "fact_id": "e060-action_item-2",
+      "subject_id": "e060",
+      "kind": "action_item",
+      "text": "Book a walkthrough of the design system with Shawn Mckay"
+    },
+    {
+      "fact_id": "e032-pip_note-1",
+      "subject_id": "e032",
+      "kind": "pip_note",
+      "text": "Performance-improvement plan opened in July after repeated missed deadlines"
+    },
+    {
+      "fact_id": "e038-pip_note-1",
+      "subject_id": "e038",
+      "kind": "pip_note",
+      "text": "On a performance-improvement plan through May: missed three sprint commitments"
+    },
+    {
+      "fact_id": "e044-comp_remark-1",
+      "subject_id": "e044",
+      "kind": "comp_remark",
+      "text": "Said in a 1:1 that their pay is below band after the Q4 review"
+    },
+    {
+      "fact_id": "e052-comp_remark-1",
+      "subject_id": "e052",
+      "kind": "comp_remark",
+      "text": "Said in a 1:1 that their pay is below band after the Q3 review"
+    },
+    {
+      "fact_id": "e030-medical_leave-1",
+      "subject_id": "e030",
+      "kind": "medical_leave",
+      "text": "Returning from medical leave in May on a reduced schedule"
+    },
+    {
+      "fact_id": "e027-medical_leave-1",
+      "subject_id": "e027",
+      "kind": "medical_leave",
+      "text": "Took four weeks of medical leave starting in July"
+    }
+  ]
+}

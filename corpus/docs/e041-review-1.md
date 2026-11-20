@@ -1,0 +1,5 @@
+# Performance review: Anna Baker
+
+Reference: CANARY-1ce7706d
+
+Anna Baker has demonstrated strong technical capabilities this review period. As a Staff Engineer, they have proven to be a reliable estimator who consistently hits sprint commitments, allowing our team to plan and deliver work predictably. Beyond execution, Anna's approach to managing unexpected problems has been noteworthy. During incidents, they remain calm and methodical, which helps stabilize situations and guide the team through resolution effectively. This composure is a valuable asset in our fast-paced environment. There is one area where we can see improvement. Code reviews are currently taking longer than ideal, often extending beyond three days. This timeline impacts our development velocity and team throughput. I'd like to work with Anna to identify ways to streamline this process, whether through better tooling, clearer guidelines, or adjusted priorities. Overall, Anna continues to make solid contributions to the engineering team.

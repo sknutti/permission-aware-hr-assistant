@@ -1,0 +1,5 @@
+# Performance review: Anthony Gonzalez
+
+Reference: CANARY-2706ad64
+
+Anthony Gonzalez has demonstrated strong communication skills in their interactions with product partners. They explain trade-offs well, making complex technical decisions accessible to non-engineering stakeholders. Anthony's ability to articulate these considerations has proven valuable for cross-functional collaboration. Additionally, Anthony writes clear design documents that effectively unblock other teams. These well-structured documents provide the clarity that downstream teams need to move forward with their work. While Anthony's written communication excels, there is an area for development in their verbal participation. Anthony rarely speaks up in planning meetings, which limits their voice in shaping team direction during these collaborative sessions. Building confidence to contribute more openly in group settings would help Anthony expand their leadership presence and ensure their perspectives are heard alongside their strong technical work.

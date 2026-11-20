@@ -1,17 +1,35 @@
-"""Converse with structured output: a pydantic model in, a validated instance out."""
+"""Bedrock Converse with structured output: a pydantic model in, a validated instance out."""
 
 import json
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Protocol, Unpack, cast
 
-from pydantic import BaseModel
+import boto3
+from botocore.config import Config
 
 from hr_synth.models import Frozen
 
-if TYPE_CHECKING:
-    from hr_synth.render import ConverseClient
+if TYPE_CHECKING:  # stubs are a dev dependency; 3.14 defers annotations, so this is enough
+    from mypy_boto3_bedrock_runtime import BedrockRuntimeClient
+    from mypy_boto3_bedrock_runtime.type_defs import (
+        ConverseRequestTypeDef,
+        ConverseResponseTypeDef,
+    )
+    from pydantic import BaseModel
 
 # Nova Lite rejects outputConfig ("This model doesn't support the outputConfig field").
 HAIKU_4_5 = "us.anthropic.claude-haiku-4-5-20251001-v1:0"
+MODEL_ID = HAIKU_4_5
+
+POOL_SIZE = 16  # render.N: one pooled connection per executor thread
+CONNECT_TIMEOUT_S = 5.0
+# A schema's first structured-output call can take ~90 s while Bedrock compiles it.
+READ_TIMEOUT_S = 120.0
+
+
+class ConverseClient(Protocol):
+    """The one Bedrock call we make. BedrockRuntimeClient and test fakes both satisfy it."""
+
+    def converse(self, **kwargs: Unpack[ConverseRequestTypeDef]) -> ConverseResponseTypeDef: ...
 
 
 class RenderedText(Frozen):
@@ -19,6 +37,18 @@ class RenderedText(Frozen):
 
     text: str
     fact_ids_used: list[str]
+
+
+def make_client() -> BedrockRuntimeClient:
+    config = Config(
+        max_pool_connections=POOL_SIZE,
+        connect_timeout=CONNECT_TIMEOUT_S,
+        read_timeout=READ_TIMEOUT_S,  # bounds the thread render.py can't cancel
+        # total_max_attempts counts the first try; max_attempts counts retries (1 = one retry).
+        retries={"total_max_attempts": 1, "mode": "standard"},
+    )
+    # boto3-stubs-lite returns Any here; cast is the one place the client type is asserted.
+    return cast("BedrockRuntimeClient", boto3.client("bedrock-runtime", config=config))
 
 
 def json_schema(output: type[BaseModel]) -> dict[str, Any]:
