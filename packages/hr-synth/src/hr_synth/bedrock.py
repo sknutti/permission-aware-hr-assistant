@@ -1,12 +1,14 @@
 """Converse with structured output: a pydantic model in, a validated instance out."""
 
 import json
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from pydantic import BaseModel
 
 from hr_synth.models import Frozen
-from hr_synth.render import ConverseClient
+
+if TYPE_CHECKING:
+    from hr_synth.render import ConverseClient
 
 # Nova Lite rejects outputConfig ("This model doesn't support the outputConfig field").
 HAIKU_4_5 = "us.anthropic.claude-haiku-4-5-20251001-v1:0"

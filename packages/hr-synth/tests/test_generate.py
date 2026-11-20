@@ -1,5 +1,5 @@
 from collections import Counter
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 
@@ -7,6 +7,9 @@ from hr_synth.cli import main
 from hr_synth.facts import generate_facts
 from hr_synth.models import SENSITIVE_KINDS, Org
 from hr_synth.org import generate_org
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 @pytest.fixture(scope="module")

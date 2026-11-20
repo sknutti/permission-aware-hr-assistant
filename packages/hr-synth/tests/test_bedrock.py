@@ -12,13 +12,13 @@ def _objects(node: object) -> list[dict[str, object]]:
     """Every JSON-schema object node, however deeply nested."""
     found: list[dict[str, object]] = []
     if isinstance(node, dict):
-        mapping = cast(dict[str, object], node)
+        mapping = cast("dict[str, object]", node)
         if mapping.get("type") == "object":
             found.append(mapping)
         for value in mapping.values():
             found.extend(_objects(value))
     elif isinstance(node, list):
-        for value in cast(list[object], node):
+        for value in cast("list[object]", node):
             found.extend(_objects(value))
     return found
 

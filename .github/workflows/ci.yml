@@ -22,3 +22,7 @@ jobs:
       - run: uv run ty check
       - run: uv run pyright
       - run: uv run pytest
+      - name: Import without dev dependencies (stub imports must stay under TYPE_CHECKING)
+        run: >-
+          uv run --isolated --no-dev --package hr-synth python -c
+          "import hr_synth.render, hr_synth.bedrock, hr_synth.testing, hr_synth.cli"
