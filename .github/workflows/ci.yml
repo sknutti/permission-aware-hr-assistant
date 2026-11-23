@@ -26,3 +26,7 @@ jobs:
         run: >-
           uv run --isolated --no-dev --package hr-synth python -c
           "import hr_synth.render, hr_synth.bedrock, hr_synth.testing, hr_synth.cli"
+      - name: Import retrieval without dev dependencies
+        run: >-
+          uv run --isolated --no-dev --package retrieval python -c
+          "import retrieval.gold, retrieval.cli"

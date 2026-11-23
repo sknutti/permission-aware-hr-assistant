@@ -1,0 +1,23 @@
+[project]
+name = "retrieval"
+version = "0.1.0"
+description = "Gold set, chunking, LanceDB twin and retrieval-eval for the HR corpus"
+readme = "README.md"
+authors = [
+    { name = "Scott Knutti", email = "sknutti@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "hr-synth",
+    "pydantic>=2.14.4",
+]
+
+[project.scripts]
+retrieval = "retrieval:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+hr-synth = { workspace = true }

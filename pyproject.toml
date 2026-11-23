@@ -25,7 +25,7 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "ANN", "TC"]
 runtime-evaluated-base-classes = ["pydantic.BaseModel", "hr_synth.models.Frozen"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["hr_synth"]
+known-first-party = ["hr_synth", "retrieval"]
 
 [tool.ty.environment]
 python-version = "3.14"

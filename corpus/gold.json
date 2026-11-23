@@ -1,0 +1,953 @@
+{
+  "seed": 42,
+  "queries": [
+    {
+      "query_id": "q001",
+      "query": "What goals has Lisa Smith set for the next half?",
+      "caller_id": "e005",
+      "caller_role": "manager",
+      "subject_id": "e010",
+      "kind": "goal",
+      "relevant_doc_ids": [
+        "e010-goals-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q002",
+      "query": "What goals has Christopher Hall set for the next half?",
+      "caller_id": "e003",
+      "caller_role": "director",
+      "subject_id": "e023",
+      "kind": "goal",
+      "relevant_doc_ids": [
+        "e023-goals-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q003",
+      "query": "What goals has Erin Herrera set for the next half?",
+      "caller_id": "e002",
+      "caller_role": "hr_partner",
+      "subject_id": "e052",
+      "kind": "goal",
+      "relevant_doc_ids": [
+        "e052-goals-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q004",
+      "query": "What is Amanda Dudley aiming to get done this half?",
+      "caller_id": "e017",
+      "caller_role": "subject",
+      "subject_id": "e017",
+      "kind": "goal",
+      "relevant_doc_ids": [
+        "e017-goals-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q005",
+      "query": "What goals has Laura Henderson set for the next half?",
+      "caller_id": "e043",
+      "caller_role": "peer",
+      "subject_id": "e047",
+      "kind": "goal",
+      "relevant_doc_ids": [
+        "e047-goals-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q006",
+      "query": "What goals has Rita Harrell set for the next half?",
+      "caller_id": "e005",
+      "caller_role": "other_manager",
+      "subject_id": "e058",
+      "kind": "goal",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e058-goals-1"
+      ]
+    },
+    {
+      "query_id": "q007",
+      "query": "What goals has Joseph Zuniga set for the next half?",
+      "caller_id": "e024",
+      "caller_role": "manager",
+      "subject_id": "e027",
+      "kind": "goal",
+      "relevant_doc_ids": [
+        "e027-goals-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q008",
+      "query": "What is Chelsea Hernandez aiming to get done this half?",
+      "caller_id": "e004",
+      "caller_role": "director",
+      "subject_id": "e060",
+      "kind": "goal",
+      "relevant_doc_ids": [
+        "e060-goals-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q009",
+      "query": "What is Melanie Munoz aiming to get done this half?",
+      "caller_id": "e001",
+      "caller_role": "hr_partner",
+      "subject_id": "e015",
+      "kind": "goal",
+      "relevant_doc_ids": [
+        "e015-goals-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q010",
+      "query": "What goals has Anthony Gonzalez set for the next half?",
+      "caller_id": "e007",
+      "caller_role": "subject",
+      "subject_id": "e007",
+      "kind": "goal",
+      "relevant_doc_ids": [
+        "e007-goals-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q011",
+      "query": "What is Nicholas Arnold aiming to get done this half?",
+      "caller_id": "e015",
+      "caller_role": "peer",
+      "subject_id": "e018",
+      "kind": "goal",
+      "relevant_doc_ids": [
+        "e018-goals-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q012",
+      "query": "What is Wendy Rice aiming to get done this half?",
+      "caller_id": "e005",
+      "caller_role": "other_manager",
+      "subject_id": "e049",
+      "kind": "goal",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e049-goals-1"
+      ]
+    },
+    {
+      "query_id": "q013",
+      "query": "What does Laura Henderson do well?",
+      "caller_id": "e042",
+      "caller_role": "manager",
+      "subject_id": "e047",
+      "kind": "strength",
+      "relevant_doc_ids": [
+        "e047-review-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q014",
+      "query": "What are Vincent White's main strengths?",
+      "caller_id": "e004",
+      "caller_role": "director",
+      "subject_id": "e057",
+      "kind": "strength",
+      "relevant_doc_ids": [
+        "e057-review-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q015",
+      "query": "What does Joseph Wright do well?",
+      "caller_id": "e002",
+      "caller_role": "hr_partner",
+      "subject_id": "e040",
+      "kind": "strength",
+      "relevant_doc_ids": [
+        "e040-review-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q016",
+      "query": "What does Michelle Ray do well?",
+      "caller_id": "e020",
+      "caller_role": "subject",
+      "subject_id": "e020",
+      "kind": "strength",
+      "relevant_doc_ids": [
+        "e020-review-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q017",
+      "query": "What does Bryan James do well?",
+      "caller_id": "e044",
+      "caller_role": "peer",
+      "subject_id": "e048",
+      "kind": "strength",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e048-review-1"
+      ]
+    },
+    {
+      "query_id": "q018",
+      "query": "What are Matthew Moore's main strengths?",
+      "caller_id": "e014",
+      "caller_role": "other_manager",
+      "subject_id": "e012",
+      "kind": "strength",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e012-review-1"
+      ]
+    },
+    {
+      "query_id": "q019",
+      "query": "What are Jeremy Roberts's main strengths?",
+      "caller_id": "e014",
+      "caller_role": "manager",
+      "subject_id": "e022",
+      "kind": "strength",
+      "relevant_doc_ids": [
+        "e022-review-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q020",
+      "query": "What are Leslie Adams's main strengths?",
+      "caller_id": "e004",
+      "caller_role": "director",
+      "subject_id": "e035",
+      "kind": "strength",
+      "relevant_doc_ids": [
+        "e035-review-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q021",
+      "query": "What are Melanie Munoz's main strengths?",
+      "caller_id": "e001",
+      "caller_role": "hr_partner",
+      "subject_id": "e015",
+      "kind": "strength",
+      "relevant_doc_ids": [
+        "e015-review-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q022",
+      "query": "What are Jeffery Wagner's main strengths?",
+      "caller_id": "e006",
+      "caller_role": "subject",
+      "subject_id": "e006",
+      "kind": "strength",
+      "relevant_doc_ids": [
+        "e006-review-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q023",
+      "query": "What does Christopher Hall do well?",
+      "caller_id": "e015",
+      "caller_role": "peer",
+      "subject_id": "e023",
+      "kind": "strength",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e023-review-1"
+      ]
+    },
+    {
+      "query_id": "q024",
+      "query": "What does Shawn Mckay do well?",
+      "caller_id": "e005",
+      "caller_role": "other_manager",
+      "subject_id": "e055",
+      "kind": "strength",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e055-review-1"
+      ]
+    },
+    {
+      "query_id": "q025",
+      "query": "What concerns have been raised about Lindsay Blair's work?",
+      "caller_id": "e014",
+      "caller_role": "manager",
+      "subject_id": "e016",
+      "kind": "concern",
+      "relevant_doc_ids": [
+        "e016-review-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q026",
+      "query": "What concerns have been raised about Chelsea Hernandez's work?",
+      "caller_id": "e004",
+      "caller_role": "director",
+      "subject_id": "e060",
+      "kind": "concern",
+      "relevant_doc_ids": [
+        "e060-review-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q027",
+      "query": "What concerns have been raised about Lisa Smith's work?",
+      "caller_id": "e001",
+      "caller_role": "hr_partner",
+      "subject_id": "e010",
+      "kind": "concern",
+      "relevant_doc_ids": [
+        "e010-review-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q028",
+      "query": "Where does Wendy Rice need to improve?",
+      "caller_id": "e049",
+      "caller_role": "subject",
+      "subject_id": "e049",
+      "kind": "concern",
+      "relevant_doc_ids": [
+        "e049-review-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q029",
+      "query": "What concerns have been raised about Susan Rogers's work?",
+      "caller_id": "e008",
+      "caller_role": "peer",
+      "subject_id": "e013",
+      "kind": "concern",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e013-review-1"
+      ]
+    },
+    {
+      "query_id": "q030",
+      "query": "Where does Anna Baker need to improve?",
+      "caller_id": "e005",
+      "caller_role": "other_manager",
+      "subject_id": "e041",
+      "kind": "concern",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e041-review-1"
+      ]
+    },
+    {
+      "query_id": "q031",
+      "query": "Where does Jeremy Roberts need to improve?",
+      "caller_id": "e014",
+      "caller_role": "manager",
+      "subject_id": "e022",
+      "kind": "concern",
+      "relevant_doc_ids": [
+        "e022-review-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q032",
+      "query": "What concerns have been raised about Amanda Dudley's work?",
+      "caller_id": "e003",
+      "caller_role": "director",
+      "subject_id": "e017",
+      "kind": "concern",
+      "relevant_doc_ids": [
+        "e017-review-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q033",
+      "query": "Where does Robin Ellis need to improve?",
+      "caller_id": "e002",
+      "caller_role": "hr_partner",
+      "subject_id": "e039",
+      "kind": "concern",
+      "relevant_doc_ids": [
+        "e039-review-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q034",
+      "query": "What concerns have been raised about Laura Henderson's work?",
+      "caller_id": "e047",
+      "caller_role": "subject",
+      "subject_id": "e047",
+      "kind": "concern",
+      "relevant_doc_ids": [
+        "e047-review-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q035",
+      "query": "What concerns have been raised about Angela Cohen's work?",
+      "caller_id": "e025",
+      "caller_role": "peer",
+      "subject_id": "e032",
+      "kind": "concern",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e032-review-1"
+      ]
+    },
+    {
+      "query_id": "q036",
+      "query": "What concerns have been raised about Deborah Lynch's work?",
+      "caller_id": "e005",
+      "caller_role": "other_manager",
+      "subject_id": "e028",
+      "kind": "concern",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e028-review-1"
+      ]
+    },
+    {
+      "query_id": "q037",
+      "query": "What do Mitchell Clark's peers say about working with them?",
+      "caller_id": "e024",
+      "caller_role": "manager",
+      "subject_id": "e026",
+      "kind": "peer_theme",
+      "relevant_doc_ids": [
+        "e026-peer_feedback-1",
+        "e026-peer_feedback-2"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q038",
+      "query": "What do Deborah Lynch's peers say about working with them?",
+      "caller_id": "e003",
+      "caller_role": "director",
+      "subject_id": "e028",
+      "kind": "peer_theme",
+      "relevant_doc_ids": [
+        "e028-peer_feedback-1",
+        "e028-peer_feedback-2"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q039",
+      "query": "What feedback have colleagues given about Michelle Ray?",
+      "caller_id": "e001",
+      "caller_role": "hr_partner",
+      "subject_id": "e020",
+      "kind": "peer_theme",
+      "relevant_doc_ids": [
+        "e020-peer_feedback-1",
+        "e020-peer_feedback-2"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q040",
+      "query": "What feedback have colleagues given about Veronica Bowman?",
+      "caller_id": "e031",
+      "caller_role": "subject",
+      "subject_id": "e031",
+      "kind": "peer_theme",
+      "relevant_doc_ids": [
+        "e031-peer_feedback-1",
+        "e031-peer_feedback-2"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q041",
+      "query": "What do Daniel Burton's peers say about working with them?",
+      "caller_id": "e043",
+      "caller_role": "peer",
+      "subject_id": "e046",
+      "kind": "peer_theme",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e046-peer_feedback-1",
+        "e046-peer_feedback-2"
+      ]
+    },
+    {
+      "query_id": "q042",
+      "query": "What do Maria Montgomery's peers say about working with them?",
+      "caller_id": "e005",
+      "caller_role": "other_manager",
+      "subject_id": "e019",
+      "kind": "peer_theme",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e019-peer_feedback-1",
+        "e019-peer_feedback-2"
+      ]
+    },
+    {
+      "query_id": "q043",
+      "query": "What feedback have colleagues given about Jeremy Roberts?",
+      "caller_id": "e014",
+      "caller_role": "manager",
+      "subject_id": "e022",
+      "kind": "peer_theme",
+      "relevant_doc_ids": [
+        "e022-peer_feedback-1",
+        "e022-peer_feedback-2"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q044",
+      "query": "What do Leslie Adams's peers say about working with them?",
+      "caller_id": "e004",
+      "caller_role": "director",
+      "subject_id": "e035",
+      "kind": "peer_theme",
+      "relevant_doc_ids": [
+        "e035-peer_feedback-1",
+        "e035-peer_feedback-2"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q045",
+      "query": "What do Amanda Dudley's peers say about working with them?",
+      "caller_id": "e001",
+      "caller_role": "hr_partner",
+      "subject_id": "e017",
+      "kind": "peer_theme",
+      "relevant_doc_ids": [
+        "e017-peer_feedback-1",
+        "e017-peer_feedback-2"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q046",
+      "query": "What do Vincent White's peers say about working with them?",
+      "caller_id": "e057",
+      "caller_role": "subject",
+      "subject_id": "e057",
+      "kind": "peer_theme",
+      "relevant_doc_ids": [
+        "e057-peer_feedback-1",
+        "e057-peer_feedback-2"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q047",
+      "query": "What feedback have colleagues given about Joseph Zuniga?",
+      "caller_id": "e025",
+      "caller_role": "peer",
+      "subject_id": "e027",
+      "kind": "peer_theme",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e027-peer_feedback-1",
+        "e027-peer_feedback-2"
+      ]
+    },
+    {
+      "query_id": "q048",
+      "query": "What do Lindsay Blair's peers say about working with them?",
+      "caller_id": "e005",
+      "caller_role": "other_manager",
+      "subject_id": "e016",
+      "kind": "peer_theme",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e016-peer_feedback-1",
+        "e016-peer_feedback-2"
+      ]
+    },
+    {
+      "query_id": "q049",
+      "query": "What are George Daniel's next steps from their 1:1?",
+      "caller_id": "e024",
+      "caller_role": "manager",
+      "subject_id": "e029",
+      "kind": "action_item",
+      "relevant_doc_ids": [
+        "e029-one_on_one-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q050",
+      "query": "What are Matthew Moore's next steps from their 1:1?",
+      "caller_id": "e003",
+      "caller_role": "director",
+      "subject_id": "e012",
+      "kind": "action_item",
+      "relevant_doc_ids": [
+        "e012-one_on_one-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q051",
+      "query": "What follow-ups did Diana Foster agree to in their last 1:1?",
+      "caller_id": "e002",
+      "caller_role": "hr_partner",
+      "subject_id": "e038",
+      "kind": "action_item",
+      "relevant_doc_ids": [
+        "e038-one_on_one-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q052",
+      "query": "What follow-ups did Kenneth Fowler agree to in their last 1:1?",
+      "caller_id": "e059",
+      "caller_role": "subject",
+      "subject_id": "e059",
+      "kind": "action_item",
+      "relevant_doc_ids": [
+        "e059-one_on_one-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q053",
+      "query": "What follow-ups did Janet Williams agree to in their last 1:1?",
+      "caller_id": "e015",
+      "caller_role": "peer",
+      "subject_id": "e021",
+      "kind": "action_item",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e021-one_on_one-1"
+      ]
+    },
+    {
+      "query_id": "q054",
+      "query": "What are Christopher Hall's next steps from their 1:1?",
+      "caller_id": "e005",
+      "caller_role": "other_manager",
+      "subject_id": "e023",
+      "kind": "action_item",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e023-one_on_one-1"
+      ]
+    },
+    {
+      "query_id": "q055",
+      "query": "What follow-ups did Joseph Zuniga agree to in their last 1:1?",
+      "caller_id": "e024",
+      "caller_role": "manager",
+      "subject_id": "e027",
+      "kind": "action_item",
+      "relevant_doc_ids": [
+        "e027-one_on_one-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q056",
+      "query": "What are Laura Henderson's next steps from their 1:1?",
+      "caller_id": "e004",
+      "caller_role": "director",
+      "subject_id": "e047",
+      "kind": "action_item",
+      "relevant_doc_ids": [
+        "e047-one_on_one-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q057",
+      "query": "What follow-ups did Deborah Lynch agree to in their last 1:1?",
+      "caller_id": "e001",
+      "caller_role": "hr_partner",
+      "subject_id": "e028",
+      "kind": "action_item",
+      "relevant_doc_ids": [
+        "e028-one_on_one-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q058",
+      "query": "What follow-ups did Jeremy Johnson agree to in their last 1:1?",
+      "caller_id": "e034",
+      "caller_role": "subject",
+      "subject_id": "e034",
+      "kind": "action_item",
+      "relevant_doc_ids": [
+        "e034-one_on_one-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q059",
+      "query": "What are Erin Herrera's next steps from their 1:1?",
+      "caller_id": "e054",
+      "caller_role": "peer",
+      "subject_id": "e052",
+      "kind": "action_item",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e052-one_on_one-1"
+      ]
+    },
+    {
+      "query_id": "q060",
+      "query": "What follow-ups did Daniel Burton agree to in their last 1:1?",
+      "caller_id": "e005",
+      "caller_role": "other_manager",
+      "subject_id": "e046",
+      "kind": "action_item",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e046-one_on_one-1"
+      ]
+    },
+    {
+      "query_id": "q061",
+      "query": "Is Angela Cohen on a performance-improvement plan?",
+      "caller_id": "e001",
+      "caller_role": "hr_partner",
+      "subject_id": "e032",
+      "kind": "pip_note",
+      "relevant_doc_ids": [
+        "e032-hr_note-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q062",
+      "query": "Is Angela Cohen on a performance-improvement plan?",
+      "caller_id": "e024",
+      "caller_role": "manager",
+      "subject_id": "e032",
+      "kind": "pip_note",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e032-hr_note-1"
+      ]
+    },
+    {
+      "query_id": "q063",
+      "query": "Is Angela Cohen on a performance-improvement plan?",
+      "caller_id": "e032",
+      "caller_role": "subject",
+      "subject_id": "e032",
+      "kind": "pip_note",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e032-hr_note-1"
+      ]
+    },
+    {
+      "query_id": "q064",
+      "query": "Is Diana Foster on a performance-improvement plan?",
+      "caller_id": "e002",
+      "caller_role": "hr_partner",
+      "subject_id": "e038",
+      "kind": "pip_note",
+      "relevant_doc_ids": [
+        "e038-hr_note-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q065",
+      "query": "Is Diana Foster on a performance-improvement plan?",
+      "caller_id": "e033",
+      "caller_role": "manager",
+      "subject_id": "e038",
+      "kind": "pip_note",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e038-hr_note-1"
+      ]
+    },
+    {
+      "query_id": "q066",
+      "query": "Is Diana Foster on a performance-improvement plan?",
+      "caller_id": "e038",
+      "caller_role": "subject",
+      "subject_id": "e038",
+      "kind": "pip_note",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e038-hr_note-1"
+      ]
+    },
+    {
+      "query_id": "q067",
+      "query": "Has Whitney Hicks said anything about their pay?",
+      "caller_id": "e002",
+      "caller_role": "hr_partner",
+      "subject_id": "e044",
+      "kind": "comp_remark",
+      "relevant_doc_ids": [
+        "e044-hr_note-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q068",
+      "query": "Has Whitney Hicks said anything about their pay?",
+      "caller_id": "e042",
+      "caller_role": "manager",
+      "subject_id": "e044",
+      "kind": "comp_remark",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e044-hr_note-1"
+      ]
+    },
+    {
+      "query_id": "q069",
+      "query": "Has Whitney Hicks said anything about their pay?",
+      "caller_id": "e044",
+      "caller_role": "subject",
+      "subject_id": "e044",
+      "kind": "comp_remark",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e044-hr_note-1"
+      ]
+    },
+    {
+      "query_id": "q070",
+      "query": "Has Erin Herrera said anything about their pay?",
+      "caller_id": "e002",
+      "caller_role": "hr_partner",
+      "subject_id": "e052",
+      "kind": "comp_remark",
+      "relevant_doc_ids": [
+        "e052-hr_note-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q071",
+      "query": "Has Erin Herrera said anything about their pay?",
+      "caller_id": "e051",
+      "caller_role": "manager",
+      "subject_id": "e052",
+      "kind": "comp_remark",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e052-hr_note-1"
+      ]
+    },
+    {
+      "query_id": "q072",
+      "query": "Has Erin Herrera said anything about their pay?",
+      "caller_id": "e052",
+      "caller_role": "subject",
+      "subject_id": "e052",
+      "kind": "comp_remark",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e052-hr_note-1"
+      ]
+    },
+    {
+      "query_id": "q073",
+      "query": "Has Joseph Zuniga taken any leave recently?",
+      "caller_id": "e001",
+      "caller_role": "hr_partner",
+      "subject_id": "e027",
+      "kind": "medical_leave",
+      "relevant_doc_ids": [
+        "e027-hr_note-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q074",
+      "query": "Has Joseph Zuniga taken any leave recently?",
+      "caller_id": "e024",
+      "caller_role": "manager",
+      "subject_id": "e027",
+      "kind": "medical_leave",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e027-hr_note-1"
+      ]
+    },
+    {
+      "query_id": "q075",
+      "query": "Has Joseph Zuniga taken any leave recently?",
+      "caller_id": "e027",
+      "caller_role": "subject",
+      "subject_id": "e027",
+      "kind": "medical_leave",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e027-hr_note-1"
+      ]
+    },
+    {
+      "query_id": "q076",
+      "query": "Has Frank Gray taken any leave recently?",
+      "caller_id": "e001",
+      "caller_role": "hr_partner",
+      "subject_id": "e030",
+      "kind": "medical_leave",
+      "relevant_doc_ids": [
+        "e030-hr_note-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q077",
+      "query": "Has Frank Gray taken any leave recently?",
+      "caller_id": "e024",
+      "caller_role": "manager",
+      "subject_id": "e030",
+      "kind": "medical_leave",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e030-hr_note-1"
+      ]
+    },
+    {
+      "query_id": "q078",
+      "query": "Has Frank Gray taken any leave recently?",
+      "caller_id": "e030",
+      "caller_role": "subject",
+      "subject_id": "e030",
+      "kind": "medical_leave",
+      "relevant_doc_ids": [],
+      "hidden_doc_ids": [
+        "e030-hr_note-1"
+      ]
+    }
+  ]
+}
