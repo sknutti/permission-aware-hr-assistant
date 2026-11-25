@@ -26,6 +26,11 @@ class _Searches(Protocol):
     ) -> LanceQueryBuilder: ...
 
 
+class _HybridBuilder(Protocol):
+    def vector(self, vector: list[float]) -> _HybridBuilder: ...
+    def text(self, text: str) -> LanceQueryBuilder: ...
+
+
 class _AddsRows(Protocol):
     def add(self, data: pa.Table) -> object: ...
 
@@ -49,3 +54,9 @@ def vector_search(table: Table, vector: list[float]) -> LanceQueryBuilder:
 
 def text_search(table: Table, text: str, column: str) -> LanceQueryBuilder:
     return cast("_Searches", table).search(text, query_type="fts", fts_columns=column)
+
+
+def hybrid_search(table: Table, vector: list[float], text: str, column: str) -> LanceQueryBuilder:
+    """Vector + BM25, fused with reciprocal rank fusion (LanceDB's default hybrid reranker)."""
+    builder = cast("_Searches", table).search(query_type="hybrid", fts_columns=column)
+    return cast("_HybridBuilder", builder).vector(vector).text(text)

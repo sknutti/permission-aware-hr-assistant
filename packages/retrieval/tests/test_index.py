@@ -1,39 +1,16 @@
-import hashlib
-import io
-import json
-import math
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 import lancedb
 
 from hr_synth.corpus import Acl
 from retrieval.chunking import chunk_sentences, parse_doc
-from retrieval.embed import DIMENSIONS, TITAN_V2, embed
+from retrieval.embed import DIMENSIONS, embed
 from retrieval.index import SEARCH_COLUMN, build_table, table_name
 from retrieval.lance import text_search, vector_search
+from retrieval.testing import FakeTitan
 
 if TYPE_CHECKING:
     from pathlib import Path
-
-
-class FakeTitan:
-    """Deterministic unit vectors from the text's hash; records every text it was sent."""
-
-    def __init__(self) -> None:
-        self.texts: list[str] = []
-
-    def invoke_model(self, *, modelId: str, body: str) -> dict[str, Any]:
-        assert modelId == TITAN_V2
-        request = json.loads(body)
-        assert request["dimensions"] == DIMENSIONS
-        assert request["normalize"] is True
-        text = request["inputText"]
-        self.texts.append(text)
-        seed = hashlib.sha256(text.encode()).digest()
-        raw = [seed[i % len(seed)] - 127.5 for i in range(DIMENSIONS)]
-        norm = math.sqrt(sum(x * x for x in raw))
-        payload = {"embedding": [x / norm for x in raw], "inputTextTokenCount": 1}
-        return {"body": io.BytesIO(json.dumps(payload).encode())}
 
 
 def _acl(doc_id: str, subject: str) -> Acl:
