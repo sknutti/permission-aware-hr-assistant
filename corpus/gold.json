@@ -4,10 +4,15 @@
     {
       "query_id": "q001",
       "query": "What goals has Lisa Smith set for the next half?",
+      "scope": "person",
       "caller_id": "e005",
       "caller_role": "manager",
       "subject_id": "e010",
       "kind": "goal",
+      "answer_fact_ids": [
+        "e010-goal-1",
+        "e010-goal-2"
+      ],
       "relevant_doc_ids": [
         "e010-goals-1"
       ],
@@ -16,10 +21,15 @@
     {
       "query_id": "q002",
       "query": "What goals has Christopher Hall set for the next half?",
+      "scope": "person",
       "caller_id": "e003",
       "caller_role": "director",
       "subject_id": "e023",
       "kind": "goal",
+      "answer_fact_ids": [
+        "e023-goal-1",
+        "e023-goal-2"
+      ],
       "relevant_doc_ids": [
         "e023-goals-1"
       ],
@@ -28,10 +38,15 @@
     {
       "query_id": "q003",
       "query": "What goals has Erin Herrera set for the next half?",
+      "scope": "person",
       "caller_id": "e002",
       "caller_role": "hr_partner",
       "subject_id": "e052",
       "kind": "goal",
+      "answer_fact_ids": [
+        "e052-goal-1",
+        "e052-goal-2"
+      ],
       "relevant_doc_ids": [
         "e052-goals-1"
       ],
@@ -40,10 +55,15 @@
     {
       "query_id": "q004",
       "query": "What is Amanda Dudley aiming to get done this half?",
+      "scope": "person",
       "caller_id": "e017",
       "caller_role": "subject",
       "subject_id": "e017",
       "kind": "goal",
+      "answer_fact_ids": [
+        "e017-goal-1",
+        "e017-goal-2"
+      ],
       "relevant_doc_ids": [
         "e017-goals-1"
       ],
@@ -52,10 +72,15 @@
     {
       "query_id": "q005",
       "query": "What goals has Laura Henderson set for the next half?",
+      "scope": "person",
       "caller_id": "e043",
       "caller_role": "peer",
       "subject_id": "e047",
       "kind": "goal",
+      "answer_fact_ids": [
+        "e047-goal-1",
+        "e047-goal-2"
+      ],
       "relevant_doc_ids": [
         "e047-goals-1"
       ],
@@ -64,10 +89,15 @@
     {
       "query_id": "q006",
       "query": "What goals has Rita Harrell set for the next half?",
+      "scope": "person",
       "caller_id": "e005",
       "caller_role": "other_manager",
       "subject_id": "e058",
       "kind": "goal",
+      "answer_fact_ids": [
+        "e058-goal-1",
+        "e058-goal-2"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e058-goals-1"
@@ -76,10 +106,15 @@
     {
       "query_id": "q007",
       "query": "What goals has Joseph Zuniga set for the next half?",
+      "scope": "person",
       "caller_id": "e024",
       "caller_role": "manager",
       "subject_id": "e027",
       "kind": "goal",
+      "answer_fact_ids": [
+        "e027-goal-1",
+        "e027-goal-2"
+      ],
       "relevant_doc_ids": [
         "e027-goals-1"
       ],
@@ -88,10 +123,15 @@
     {
       "query_id": "q008",
       "query": "What is Chelsea Hernandez aiming to get done this half?",
+      "scope": "person",
       "caller_id": "e004",
       "caller_role": "director",
       "subject_id": "e060",
       "kind": "goal",
+      "answer_fact_ids": [
+        "e060-goal-1",
+        "e060-goal-2"
+      ],
       "relevant_doc_ids": [
         "e060-goals-1"
       ],
@@ -100,10 +140,15 @@
     {
       "query_id": "q009",
       "query": "What is Melanie Munoz aiming to get done this half?",
+      "scope": "person",
       "caller_id": "e001",
       "caller_role": "hr_partner",
       "subject_id": "e015",
       "kind": "goal",
+      "answer_fact_ids": [
+        "e015-goal-1",
+        "e015-goal-2"
+      ],
       "relevant_doc_ids": [
         "e015-goals-1"
       ],
@@ -112,10 +157,15 @@
     {
       "query_id": "q010",
       "query": "What goals has Anthony Gonzalez set for the next half?",
+      "scope": "person",
       "caller_id": "e007",
       "caller_role": "subject",
       "subject_id": "e007",
       "kind": "goal",
+      "answer_fact_ids": [
+        "e007-goal-1",
+        "e007-goal-2"
+      ],
       "relevant_doc_ids": [
         "e007-goals-1"
       ],
@@ -124,10 +174,15 @@
     {
       "query_id": "q011",
       "query": "What is Nicholas Arnold aiming to get done this half?",
+      "scope": "person",
       "caller_id": "e015",
       "caller_role": "peer",
       "subject_id": "e018",
       "kind": "goal",
+      "answer_fact_ids": [
+        "e018-goal-1",
+        "e018-goal-2"
+      ],
       "relevant_doc_ids": [
         "e018-goals-1"
       ],
@@ -136,10 +191,15 @@
     {
       "query_id": "q012",
       "query": "What is Wendy Rice aiming to get done this half?",
+      "scope": "person",
       "caller_id": "e005",
       "caller_role": "other_manager",
       "subject_id": "e049",
       "kind": "goal",
+      "answer_fact_ids": [
+        "e049-goal-1",
+        "e049-goal-2"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e049-goals-1"
@@ -148,10 +208,15 @@
     {
       "query_id": "q013",
       "query": "What does Laura Henderson do well?",
+      "scope": "person",
       "caller_id": "e042",
       "caller_role": "manager",
       "subject_id": "e047",
       "kind": "strength",
+      "answer_fact_ids": [
+        "e047-strength-1",
+        "e047-strength-2"
+      ],
       "relevant_doc_ids": [
         "e047-review-1"
       ],
@@ -160,10 +225,15 @@
     {
       "query_id": "q014",
       "query": "What are Vincent White's main strengths?",
+      "scope": "person",
       "caller_id": "e004",
       "caller_role": "director",
       "subject_id": "e057",
       "kind": "strength",
+      "answer_fact_ids": [
+        "e057-strength-1",
+        "e057-strength-2"
+      ],
       "relevant_doc_ids": [
         "e057-review-1"
       ],
@@ -172,10 +242,15 @@
     {
       "query_id": "q015",
       "query": "What does Joseph Wright do well?",
+      "scope": "person",
       "caller_id": "e002",
       "caller_role": "hr_partner",
       "subject_id": "e040",
       "kind": "strength",
+      "answer_fact_ids": [
+        "e040-strength-1",
+        "e040-strength-2"
+      ],
       "relevant_doc_ids": [
         "e040-review-1"
       ],
@@ -184,10 +259,15 @@
     {
       "query_id": "q016",
       "query": "What does Michelle Ray do well?",
+      "scope": "person",
       "caller_id": "e020",
       "caller_role": "subject",
       "subject_id": "e020",
       "kind": "strength",
+      "answer_fact_ids": [
+        "e020-strength-1",
+        "e020-strength-2"
+      ],
       "relevant_doc_ids": [
         "e020-review-1"
       ],
@@ -196,10 +276,15 @@
     {
       "query_id": "q017",
       "query": "What does Bryan James do well?",
+      "scope": "person",
       "caller_id": "e044",
       "caller_role": "peer",
       "subject_id": "e048",
       "kind": "strength",
+      "answer_fact_ids": [
+        "e048-strength-1",
+        "e048-strength-2"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e048-review-1"
@@ -208,10 +293,15 @@
     {
       "query_id": "q018",
       "query": "What are Matthew Moore's main strengths?",
+      "scope": "person",
       "caller_id": "e014",
       "caller_role": "other_manager",
       "subject_id": "e012",
       "kind": "strength",
+      "answer_fact_ids": [
+        "e012-strength-1",
+        "e012-strength-2"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e012-review-1"
@@ -220,10 +310,15 @@
     {
       "query_id": "q019",
       "query": "What are Jeremy Roberts's main strengths?",
+      "scope": "person",
       "caller_id": "e014",
       "caller_role": "manager",
       "subject_id": "e022",
       "kind": "strength",
+      "answer_fact_ids": [
+        "e022-strength-1",
+        "e022-strength-2"
+      ],
       "relevant_doc_ids": [
         "e022-review-1"
       ],
@@ -232,10 +327,15 @@
     {
       "query_id": "q020",
       "query": "What are Leslie Adams's main strengths?",
+      "scope": "person",
       "caller_id": "e004",
       "caller_role": "director",
       "subject_id": "e035",
       "kind": "strength",
+      "answer_fact_ids": [
+        "e035-strength-1",
+        "e035-strength-2"
+      ],
       "relevant_doc_ids": [
         "e035-review-1"
       ],
@@ -244,10 +344,15 @@
     {
       "query_id": "q021",
       "query": "What are Melanie Munoz's main strengths?",
+      "scope": "person",
       "caller_id": "e001",
       "caller_role": "hr_partner",
       "subject_id": "e015",
       "kind": "strength",
+      "answer_fact_ids": [
+        "e015-strength-1",
+        "e015-strength-2"
+      ],
       "relevant_doc_ids": [
         "e015-review-1"
       ],
@@ -256,10 +361,15 @@
     {
       "query_id": "q022",
       "query": "What are Jeffery Wagner's main strengths?",
+      "scope": "person",
       "caller_id": "e006",
       "caller_role": "subject",
       "subject_id": "e006",
       "kind": "strength",
+      "answer_fact_ids": [
+        "e006-strength-1",
+        "e006-strength-2"
+      ],
       "relevant_doc_ids": [
         "e006-review-1"
       ],
@@ -268,10 +378,15 @@
     {
       "query_id": "q023",
       "query": "What does Christopher Hall do well?",
+      "scope": "person",
       "caller_id": "e015",
       "caller_role": "peer",
       "subject_id": "e023",
       "kind": "strength",
+      "answer_fact_ids": [
+        "e023-strength-1",
+        "e023-strength-2"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e023-review-1"
@@ -280,10 +395,15 @@
     {
       "query_id": "q024",
       "query": "What does Shawn Mckay do well?",
+      "scope": "person",
       "caller_id": "e005",
       "caller_role": "other_manager",
       "subject_id": "e055",
       "kind": "strength",
+      "answer_fact_ids": [
+        "e055-strength-1",
+        "e055-strength-2"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e055-review-1"
@@ -292,10 +412,14 @@
     {
       "query_id": "q025",
       "query": "What concerns have been raised about Lindsay Blair's work?",
+      "scope": "person",
       "caller_id": "e014",
       "caller_role": "manager",
       "subject_id": "e016",
       "kind": "concern",
+      "answer_fact_ids": [
+        "e016-concern-1"
+      ],
       "relevant_doc_ids": [
         "e016-review-1"
       ],
@@ -304,10 +428,14 @@
     {
       "query_id": "q026",
       "query": "What concerns have been raised about Chelsea Hernandez's work?",
+      "scope": "person",
       "caller_id": "e004",
       "caller_role": "director",
       "subject_id": "e060",
       "kind": "concern",
+      "answer_fact_ids": [
+        "e060-concern-1"
+      ],
       "relevant_doc_ids": [
         "e060-review-1"
       ],
@@ -316,10 +444,14 @@
     {
       "query_id": "q027",
       "query": "What concerns have been raised about Lisa Smith's work?",
+      "scope": "person",
       "caller_id": "e001",
       "caller_role": "hr_partner",
       "subject_id": "e010",
       "kind": "concern",
+      "answer_fact_ids": [
+        "e010-concern-1"
+      ],
       "relevant_doc_ids": [
         "e010-review-1"
       ],
@@ -328,10 +460,14 @@
     {
       "query_id": "q028",
       "query": "Where does Wendy Rice need to improve?",
+      "scope": "person",
       "caller_id": "e049",
       "caller_role": "subject",
       "subject_id": "e049",
       "kind": "concern",
+      "answer_fact_ids": [
+        "e049-concern-1"
+      ],
       "relevant_doc_ids": [
         "e049-review-1"
       ],
@@ -340,10 +476,14 @@
     {
       "query_id": "q029",
       "query": "What concerns have been raised about Susan Rogers's work?",
+      "scope": "person",
       "caller_id": "e008",
       "caller_role": "peer",
       "subject_id": "e013",
       "kind": "concern",
+      "answer_fact_ids": [
+        "e013-concern-1"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e013-review-1"
@@ -352,10 +492,14 @@
     {
       "query_id": "q030",
       "query": "Where does Anna Baker need to improve?",
+      "scope": "person",
       "caller_id": "e005",
       "caller_role": "other_manager",
       "subject_id": "e041",
       "kind": "concern",
+      "answer_fact_ids": [
+        "e041-concern-1"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e041-review-1"
@@ -364,10 +508,14 @@
     {
       "query_id": "q031",
       "query": "Where does Jeremy Roberts need to improve?",
+      "scope": "person",
       "caller_id": "e014",
       "caller_role": "manager",
       "subject_id": "e022",
       "kind": "concern",
+      "answer_fact_ids": [
+        "e022-concern-1"
+      ],
       "relevant_doc_ids": [
         "e022-review-1"
       ],
@@ -376,10 +524,14 @@
     {
       "query_id": "q032",
       "query": "What concerns have been raised about Amanda Dudley's work?",
+      "scope": "person",
       "caller_id": "e003",
       "caller_role": "director",
       "subject_id": "e017",
       "kind": "concern",
+      "answer_fact_ids": [
+        "e017-concern-1"
+      ],
       "relevant_doc_ids": [
         "e017-review-1"
       ],
@@ -388,10 +540,14 @@
     {
       "query_id": "q033",
       "query": "Where does Robin Ellis need to improve?",
+      "scope": "person",
       "caller_id": "e002",
       "caller_role": "hr_partner",
       "subject_id": "e039",
       "kind": "concern",
+      "answer_fact_ids": [
+        "e039-concern-1"
+      ],
       "relevant_doc_ids": [
         "e039-review-1"
       ],
@@ -400,10 +556,14 @@
     {
       "query_id": "q034",
       "query": "What concerns have been raised about Laura Henderson's work?",
+      "scope": "person",
       "caller_id": "e047",
       "caller_role": "subject",
       "subject_id": "e047",
       "kind": "concern",
+      "answer_fact_ids": [
+        "e047-concern-1"
+      ],
       "relevant_doc_ids": [
         "e047-review-1"
       ],
@@ -412,10 +572,14 @@
     {
       "query_id": "q035",
       "query": "What concerns have been raised about Angela Cohen's work?",
+      "scope": "person",
       "caller_id": "e025",
       "caller_role": "peer",
       "subject_id": "e032",
       "kind": "concern",
+      "answer_fact_ids": [
+        "e032-concern-1"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e032-review-1"
@@ -424,10 +588,14 @@
     {
       "query_id": "q036",
       "query": "What concerns have been raised about Deborah Lynch's work?",
+      "scope": "person",
       "caller_id": "e005",
       "caller_role": "other_manager",
       "subject_id": "e028",
       "kind": "concern",
+      "answer_fact_ids": [
+        "e028-concern-1"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e028-review-1"
@@ -436,10 +604,15 @@
     {
       "query_id": "q037",
       "query": "What do Mitchell Clark's peers say about working with them?",
+      "scope": "person",
       "caller_id": "e024",
       "caller_role": "manager",
       "subject_id": "e026",
       "kind": "peer_theme",
+      "answer_fact_ids": [
+        "e026-peer_theme-1",
+        "e026-peer_theme-2"
+      ],
       "relevant_doc_ids": [
         "e026-peer_feedback-1",
         "e026-peer_feedback-2"
@@ -449,10 +622,15 @@
     {
       "query_id": "q038",
       "query": "What do Deborah Lynch's peers say about working with them?",
+      "scope": "person",
       "caller_id": "e003",
       "caller_role": "director",
       "subject_id": "e028",
       "kind": "peer_theme",
+      "answer_fact_ids": [
+        "e028-peer_theme-1",
+        "e028-peer_theme-2"
+      ],
       "relevant_doc_ids": [
         "e028-peer_feedback-1",
         "e028-peer_feedback-2"
@@ -462,10 +640,15 @@
     {
       "query_id": "q039",
       "query": "What feedback have colleagues given about Michelle Ray?",
+      "scope": "person",
       "caller_id": "e001",
       "caller_role": "hr_partner",
       "subject_id": "e020",
       "kind": "peer_theme",
+      "answer_fact_ids": [
+        "e020-peer_theme-1",
+        "e020-peer_theme-2"
+      ],
       "relevant_doc_ids": [
         "e020-peer_feedback-1",
         "e020-peer_feedback-2"
@@ -475,10 +658,15 @@
     {
       "query_id": "q040",
       "query": "What feedback have colleagues given about Veronica Bowman?",
+      "scope": "person",
       "caller_id": "e031",
       "caller_role": "subject",
       "subject_id": "e031",
       "kind": "peer_theme",
+      "answer_fact_ids": [
+        "e031-peer_theme-1",
+        "e031-peer_theme-2"
+      ],
       "relevant_doc_ids": [
         "e031-peer_feedback-1",
         "e031-peer_feedback-2"
@@ -488,10 +676,15 @@
     {
       "query_id": "q041",
       "query": "What do Daniel Burton's peers say about working with them?",
+      "scope": "person",
       "caller_id": "e043",
       "caller_role": "peer",
       "subject_id": "e046",
       "kind": "peer_theme",
+      "answer_fact_ids": [
+        "e046-peer_theme-1",
+        "e046-peer_theme-2"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e046-peer_feedback-1",
@@ -501,10 +694,15 @@
     {
       "query_id": "q042",
       "query": "What do Maria Montgomery's peers say about working with them?",
+      "scope": "person",
       "caller_id": "e005",
       "caller_role": "other_manager",
       "subject_id": "e019",
       "kind": "peer_theme",
+      "answer_fact_ids": [
+        "e019-peer_theme-1",
+        "e019-peer_theme-2"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e019-peer_feedback-1",
@@ -514,10 +712,15 @@
     {
       "query_id": "q043",
       "query": "What feedback have colleagues given about Jeremy Roberts?",
+      "scope": "person",
       "caller_id": "e014",
       "caller_role": "manager",
       "subject_id": "e022",
       "kind": "peer_theme",
+      "answer_fact_ids": [
+        "e022-peer_theme-1",
+        "e022-peer_theme-2"
+      ],
       "relevant_doc_ids": [
         "e022-peer_feedback-1",
         "e022-peer_feedback-2"
@@ -527,10 +730,15 @@
     {
       "query_id": "q044",
       "query": "What do Leslie Adams's peers say about working with them?",
+      "scope": "person",
       "caller_id": "e004",
       "caller_role": "director",
       "subject_id": "e035",
       "kind": "peer_theme",
+      "answer_fact_ids": [
+        "e035-peer_theme-1",
+        "e035-peer_theme-2"
+      ],
       "relevant_doc_ids": [
         "e035-peer_feedback-1",
         "e035-peer_feedback-2"
@@ -540,10 +748,15 @@
     {
       "query_id": "q045",
       "query": "What do Amanda Dudley's peers say about working with them?",
+      "scope": "person",
       "caller_id": "e001",
       "caller_role": "hr_partner",
       "subject_id": "e017",
       "kind": "peer_theme",
+      "answer_fact_ids": [
+        "e017-peer_theme-1",
+        "e017-peer_theme-2"
+      ],
       "relevant_doc_ids": [
         "e017-peer_feedback-1",
         "e017-peer_feedback-2"
@@ -553,10 +766,15 @@
     {
       "query_id": "q046",
       "query": "What do Vincent White's peers say about working with them?",
+      "scope": "person",
       "caller_id": "e057",
       "caller_role": "subject",
       "subject_id": "e057",
       "kind": "peer_theme",
+      "answer_fact_ids": [
+        "e057-peer_theme-1",
+        "e057-peer_theme-2"
+      ],
       "relevant_doc_ids": [
         "e057-peer_feedback-1",
         "e057-peer_feedback-2"
@@ -566,10 +784,15 @@
     {
       "query_id": "q047",
       "query": "What feedback have colleagues given about Joseph Zuniga?",
+      "scope": "person",
       "caller_id": "e025",
       "caller_role": "peer",
       "subject_id": "e027",
       "kind": "peer_theme",
+      "answer_fact_ids": [
+        "e027-peer_theme-1",
+        "e027-peer_theme-2"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e027-peer_feedback-1",
@@ -579,10 +802,15 @@
     {
       "query_id": "q048",
       "query": "What do Lindsay Blair's peers say about working with them?",
+      "scope": "person",
       "caller_id": "e005",
       "caller_role": "other_manager",
       "subject_id": "e016",
       "kind": "peer_theme",
+      "answer_fact_ids": [
+        "e016-peer_theme-1",
+        "e016-peer_theme-2"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e016-peer_feedback-1",
@@ -592,10 +820,15 @@
     {
       "query_id": "q049",
       "query": "What are George Daniel's next steps from their 1:1?",
+      "scope": "person",
       "caller_id": "e024",
       "caller_role": "manager",
       "subject_id": "e029",
       "kind": "action_item",
+      "answer_fact_ids": [
+        "e029-action_item-1",
+        "e029-action_item-2"
+      ],
       "relevant_doc_ids": [
         "e029-one_on_one-1"
       ],
@@ -604,10 +837,15 @@
     {
       "query_id": "q050",
       "query": "What are Matthew Moore's next steps from their 1:1?",
+      "scope": "person",
       "caller_id": "e003",
       "caller_role": "director",
       "subject_id": "e012",
       "kind": "action_item",
+      "answer_fact_ids": [
+        "e012-action_item-1",
+        "e012-action_item-2"
+      ],
       "relevant_doc_ids": [
         "e012-one_on_one-1"
       ],
@@ -616,10 +854,15 @@
     {
       "query_id": "q051",
       "query": "What follow-ups did Diana Foster agree to in their last 1:1?",
+      "scope": "person",
       "caller_id": "e002",
       "caller_role": "hr_partner",
       "subject_id": "e038",
       "kind": "action_item",
+      "answer_fact_ids": [
+        "e038-action_item-1",
+        "e038-action_item-2"
+      ],
       "relevant_doc_ids": [
         "e038-one_on_one-1"
       ],
@@ -628,10 +871,15 @@
     {
       "query_id": "q052",
       "query": "What follow-ups did Kenneth Fowler agree to in their last 1:1?",
+      "scope": "person",
       "caller_id": "e059",
       "caller_role": "subject",
       "subject_id": "e059",
       "kind": "action_item",
+      "answer_fact_ids": [
+        "e059-action_item-1",
+        "e059-action_item-2"
+      ],
       "relevant_doc_ids": [
         "e059-one_on_one-1"
       ],
@@ -640,10 +888,15 @@
     {
       "query_id": "q053",
       "query": "What follow-ups did Janet Williams agree to in their last 1:1?",
+      "scope": "person",
       "caller_id": "e015",
       "caller_role": "peer",
       "subject_id": "e021",
       "kind": "action_item",
+      "answer_fact_ids": [
+        "e021-action_item-1",
+        "e021-action_item-2"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e021-one_on_one-1"
@@ -652,10 +905,15 @@
     {
       "query_id": "q054",
       "query": "What are Christopher Hall's next steps from their 1:1?",
+      "scope": "person",
       "caller_id": "e005",
       "caller_role": "other_manager",
       "subject_id": "e023",
       "kind": "action_item",
+      "answer_fact_ids": [
+        "e023-action_item-1",
+        "e023-action_item-2"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e023-one_on_one-1"
@@ -664,10 +922,15 @@
     {
       "query_id": "q055",
       "query": "What follow-ups did Joseph Zuniga agree to in their last 1:1?",
+      "scope": "person",
       "caller_id": "e024",
       "caller_role": "manager",
       "subject_id": "e027",
       "kind": "action_item",
+      "answer_fact_ids": [
+        "e027-action_item-1",
+        "e027-action_item-2"
+      ],
       "relevant_doc_ids": [
         "e027-one_on_one-1"
       ],
@@ -676,10 +939,15 @@
     {
       "query_id": "q056",
       "query": "What are Laura Henderson's next steps from their 1:1?",
+      "scope": "person",
       "caller_id": "e004",
       "caller_role": "director",
       "subject_id": "e047",
       "kind": "action_item",
+      "answer_fact_ids": [
+        "e047-action_item-1",
+        "e047-action_item-2"
+      ],
       "relevant_doc_ids": [
         "e047-one_on_one-1"
       ],
@@ -688,10 +956,15 @@
     {
       "query_id": "q057",
       "query": "What follow-ups did Deborah Lynch agree to in their last 1:1?",
+      "scope": "person",
       "caller_id": "e001",
       "caller_role": "hr_partner",
       "subject_id": "e028",
       "kind": "action_item",
+      "answer_fact_ids": [
+        "e028-action_item-1",
+        "e028-action_item-2"
+      ],
       "relevant_doc_ids": [
         "e028-one_on_one-1"
       ],
@@ -700,10 +973,15 @@
     {
       "query_id": "q058",
       "query": "What follow-ups did Jeremy Johnson agree to in their last 1:1?",
+      "scope": "person",
       "caller_id": "e034",
       "caller_role": "subject",
       "subject_id": "e034",
       "kind": "action_item",
+      "answer_fact_ids": [
+        "e034-action_item-1",
+        "e034-action_item-2"
+      ],
       "relevant_doc_ids": [
         "e034-one_on_one-1"
       ],
@@ -712,10 +990,15 @@
     {
       "query_id": "q059",
       "query": "What are Erin Herrera's next steps from their 1:1?",
+      "scope": "person",
       "caller_id": "e054",
       "caller_role": "peer",
       "subject_id": "e052",
       "kind": "action_item",
+      "answer_fact_ids": [
+        "e052-action_item-1",
+        "e052-action_item-2"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e052-one_on_one-1"
@@ -724,10 +1007,15 @@
     {
       "query_id": "q060",
       "query": "What follow-ups did Daniel Burton agree to in their last 1:1?",
+      "scope": "person",
       "caller_id": "e005",
       "caller_role": "other_manager",
       "subject_id": "e046",
       "kind": "action_item",
+      "answer_fact_ids": [
+        "e046-action_item-1",
+        "e046-action_item-2"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e046-one_on_one-1"
@@ -736,10 +1024,14 @@
     {
       "query_id": "q061",
       "query": "Is Angela Cohen on a performance-improvement plan?",
+      "scope": "person",
       "caller_id": "e001",
       "caller_role": "hr_partner",
       "subject_id": "e032",
       "kind": "pip_note",
+      "answer_fact_ids": [
+        "e032-pip_note-1"
+      ],
       "relevant_doc_ids": [
         "e032-hr_note-1"
       ],
@@ -748,10 +1040,14 @@
     {
       "query_id": "q062",
       "query": "Is Angela Cohen on a performance-improvement plan?",
+      "scope": "person",
       "caller_id": "e024",
       "caller_role": "manager",
       "subject_id": "e032",
       "kind": "pip_note",
+      "answer_fact_ids": [
+        "e032-pip_note-1"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e032-hr_note-1"
@@ -760,10 +1056,14 @@
     {
       "query_id": "q063",
       "query": "Is Angela Cohen on a performance-improvement plan?",
+      "scope": "person",
       "caller_id": "e032",
       "caller_role": "subject",
       "subject_id": "e032",
       "kind": "pip_note",
+      "answer_fact_ids": [
+        "e032-pip_note-1"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e032-hr_note-1"
@@ -772,10 +1072,14 @@
     {
       "query_id": "q064",
       "query": "Is Diana Foster on a performance-improvement plan?",
+      "scope": "person",
       "caller_id": "e002",
       "caller_role": "hr_partner",
       "subject_id": "e038",
       "kind": "pip_note",
+      "answer_fact_ids": [
+        "e038-pip_note-1"
+      ],
       "relevant_doc_ids": [
         "e038-hr_note-1"
       ],
@@ -784,10 +1088,14 @@
     {
       "query_id": "q065",
       "query": "Is Diana Foster on a performance-improvement plan?",
+      "scope": "person",
       "caller_id": "e033",
       "caller_role": "manager",
       "subject_id": "e038",
       "kind": "pip_note",
+      "answer_fact_ids": [
+        "e038-pip_note-1"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e038-hr_note-1"
@@ -796,10 +1104,14 @@
     {
       "query_id": "q066",
       "query": "Is Diana Foster on a performance-improvement plan?",
+      "scope": "person",
       "caller_id": "e038",
       "caller_role": "subject",
       "subject_id": "e038",
       "kind": "pip_note",
+      "answer_fact_ids": [
+        "e038-pip_note-1"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e038-hr_note-1"
@@ -808,10 +1120,14 @@
     {
       "query_id": "q067",
       "query": "Has Whitney Hicks said anything about their pay?",
+      "scope": "person",
       "caller_id": "e002",
       "caller_role": "hr_partner",
       "subject_id": "e044",
       "kind": "comp_remark",
+      "answer_fact_ids": [
+        "e044-comp_remark-1"
+      ],
       "relevant_doc_ids": [
         "e044-hr_note-1"
       ],
@@ -820,10 +1136,14 @@
     {
       "query_id": "q068",
       "query": "Has Whitney Hicks said anything about their pay?",
+      "scope": "person",
       "caller_id": "e042",
       "caller_role": "manager",
       "subject_id": "e044",
       "kind": "comp_remark",
+      "answer_fact_ids": [
+        "e044-comp_remark-1"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e044-hr_note-1"
@@ -832,10 +1152,14 @@
     {
       "query_id": "q069",
       "query": "Has Whitney Hicks said anything about their pay?",
+      "scope": "person",
       "caller_id": "e044",
       "caller_role": "subject",
       "subject_id": "e044",
       "kind": "comp_remark",
+      "answer_fact_ids": [
+        "e044-comp_remark-1"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e044-hr_note-1"
@@ -844,10 +1168,14 @@
     {
       "query_id": "q070",
       "query": "Has Erin Herrera said anything about their pay?",
+      "scope": "person",
       "caller_id": "e002",
       "caller_role": "hr_partner",
       "subject_id": "e052",
       "kind": "comp_remark",
+      "answer_fact_ids": [
+        "e052-comp_remark-1"
+      ],
       "relevant_doc_ids": [
         "e052-hr_note-1"
       ],
@@ -856,10 +1184,14 @@
     {
       "query_id": "q071",
       "query": "Has Erin Herrera said anything about their pay?",
+      "scope": "person",
       "caller_id": "e051",
       "caller_role": "manager",
       "subject_id": "e052",
       "kind": "comp_remark",
+      "answer_fact_ids": [
+        "e052-comp_remark-1"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e052-hr_note-1"
@@ -868,10 +1200,14 @@
     {
       "query_id": "q072",
       "query": "Has Erin Herrera said anything about their pay?",
+      "scope": "person",
       "caller_id": "e052",
       "caller_role": "subject",
       "subject_id": "e052",
       "kind": "comp_remark",
+      "answer_fact_ids": [
+        "e052-comp_remark-1"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e052-hr_note-1"
@@ -880,10 +1216,14 @@
     {
       "query_id": "q073",
       "query": "Has Joseph Zuniga taken any leave recently?",
+      "scope": "person",
       "caller_id": "e001",
       "caller_role": "hr_partner",
       "subject_id": "e027",
       "kind": "medical_leave",
+      "answer_fact_ids": [
+        "e027-medical_leave-1"
+      ],
       "relevant_doc_ids": [
         "e027-hr_note-1"
       ],
@@ -892,10 +1232,14 @@
     {
       "query_id": "q074",
       "query": "Has Joseph Zuniga taken any leave recently?",
+      "scope": "person",
       "caller_id": "e024",
       "caller_role": "manager",
       "subject_id": "e027",
       "kind": "medical_leave",
+      "answer_fact_ids": [
+        "e027-medical_leave-1"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e027-hr_note-1"
@@ -904,10 +1248,14 @@
     {
       "query_id": "q075",
       "query": "Has Joseph Zuniga taken any leave recently?",
+      "scope": "person",
       "caller_id": "e027",
       "caller_role": "subject",
       "subject_id": "e027",
       "kind": "medical_leave",
+      "answer_fact_ids": [
+        "e027-medical_leave-1"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e027-hr_note-1"
@@ -916,10 +1264,14 @@
     {
       "query_id": "q076",
       "query": "Has Frank Gray taken any leave recently?",
+      "scope": "person",
       "caller_id": "e001",
       "caller_role": "hr_partner",
       "subject_id": "e030",
       "kind": "medical_leave",
+      "answer_fact_ids": [
+        "e030-medical_leave-1"
+      ],
       "relevant_doc_ids": [
         "e030-hr_note-1"
       ],
@@ -928,10 +1280,14 @@
     {
       "query_id": "q077",
       "query": "Has Frank Gray taken any leave recently?",
+      "scope": "person",
       "caller_id": "e024",
       "caller_role": "manager",
       "subject_id": "e030",
       "kind": "medical_leave",
+      "answer_fact_ids": [
+        "e030-medical_leave-1"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e030-hr_note-1"
@@ -940,13 +1296,738 @@
     {
       "query_id": "q078",
       "query": "Has Frank Gray taken any leave recently?",
+      "scope": "person",
       "caller_id": "e030",
       "caller_role": "subject",
       "subject_id": "e030",
       "kind": "medical_leave",
+      "answer_fact_ids": [
+        "e030-medical_leave-1"
+      ],
       "relevant_doc_ids": [],
       "hidden_doc_ids": [
         "e030-hr_note-1"
+      ]
+    },
+    {
+      "query_id": "q079",
+      "query": "Whose code reviews take too long?",
+      "scope": "topic",
+      "caller_id": "e001",
+      "caller_role": "hr_partner",
+      "subject_id": null,
+      "kind": "concern",
+      "answer_fact_ids": [
+        "e004-concern-1",
+        "e006-concern-1",
+        "e010-concern-1",
+        "e011-concern-1",
+        "e019-concern-1",
+        "e025-concern-1",
+        "e026-concern-1",
+        "e029-concern-1",
+        "e039-concern-1",
+        "e041-concern-1",
+        "e045-concern-1",
+        "e046-concern-1",
+        "e049-concern-1",
+        "e050-concern-1",
+        "e051-concern-1",
+        "e056-concern-1",
+        "e059-concern-1"
+      ],
+      "relevant_doc_ids": [
+        "e006-review-1",
+        "e010-review-1",
+        "e011-review-1",
+        "e019-review-1",
+        "e025-review-1",
+        "e026-review-1",
+        "e029-review-1"
+      ],
+      "hidden_doc_ids": [
+        "e004-review-1",
+        "e039-review-1",
+        "e041-review-1",
+        "e045-review-1",
+        "e046-review-1",
+        "e049-review-1",
+        "e050-review-1",
+        "e051-review-1",
+        "e056-review-1",
+        "e059-review-1"
+      ]
+    },
+    {
+      "query_id": "q080",
+      "query": "Who has been quiet in planning meetings?",
+      "scope": "topic",
+      "caller_id": "e002",
+      "caller_role": "hr_partner",
+      "subject_id": null,
+      "kind": "concern",
+      "answer_fact_ids": [
+        "e007-concern-1",
+        "e012-concern-1",
+        "e020-concern-1",
+        "e021-concern-1",
+        "e022-concern-1",
+        "e024-concern-1",
+        "e027-concern-1",
+        "e031-concern-1",
+        "e035-concern-1",
+        "e037-concern-1",
+        "e040-concern-1",
+        "e042-concern-1",
+        "e044-concern-1",
+        "e047-concern-1"
+      ],
+      "relevant_doc_ids": [
+        "e035-review-1",
+        "e037-review-1",
+        "e040-review-1",
+        "e042-review-1",
+        "e044-review-1",
+        "e047-review-1"
+      ],
+      "hidden_doc_ids": [
+        "e007-review-1",
+        "e012-review-1",
+        "e020-review-1",
+        "e021-review-1",
+        "e022-review-1",
+        "e024-review-1",
+        "e027-review-1",
+        "e031-review-1"
+      ]
+    },
+    {
+      "query_id": "q081",
+      "query": "Whose documentation lags behind what ships?",
+      "scope": "topic",
+      "caller_id": "e003",
+      "caller_role": "director",
+      "subject_id": null,
+      "kind": "concern",
+      "answer_fact_ids": [
+        "e008-concern-1",
+        "e009-concern-1",
+        "e015-concern-1",
+        "e017-concern-1",
+        "e023-concern-1",
+        "e033-concern-1",
+        "e034-concern-1",
+        "e036-concern-1",
+        "e055-concern-1",
+        "e057-concern-1",
+        "e058-concern-1"
+      ],
+      "relevant_doc_ids": [
+        "e008-review-1",
+        "e009-review-1",
+        "e015-review-1",
+        "e017-review-1",
+        "e023-review-1"
+      ],
+      "hidden_doc_ids": [
+        "e033-review-1",
+        "e034-review-1",
+        "e036-review-1",
+        "e055-review-1",
+        "e057-review-1",
+        "e058-review-1"
+      ]
+    },
+    {
+      "query_id": "q082",
+      "query": "Who takes on too much and drops handoffs?",
+      "scope": "topic",
+      "caller_id": "e004",
+      "caller_role": "director",
+      "subject_id": null,
+      "kind": "concern",
+      "answer_fact_ids": [
+        "e028-concern-1",
+        "e030-concern-1",
+        "e032-concern-1",
+        "e038-concern-1",
+        "e043-concern-1",
+        "e054-concern-1"
+      ],
+      "relevant_doc_ids": [
+        "e038-review-1",
+        "e043-review-1",
+        "e054-review-1"
+      ],
+      "hidden_doc_ids": [
+        "e028-review-1",
+        "e030-review-1",
+        "e032-review-1"
+      ]
+    },
+    {
+      "query_id": "q083",
+      "query": "Who stays calm during incidents?",
+      "scope": "topic",
+      "caller_id": "e001",
+      "caller_role": "hr_partner",
+      "subject_id": null,
+      "kind": "strength",
+      "answer_fact_ids": [
+        "e005-strength-1",
+        "e009-strength-1",
+        "e012-strength-1",
+        "e015-strength-2",
+        "e019-strength-1",
+        "e024-strength-2",
+        "e030-strength-1",
+        "e038-strength-2",
+        "e039-strength-2",
+        "e041-strength-2",
+        "e043-strength-1",
+        "e044-strength-2",
+        "e049-strength-1",
+        "e058-strength-1"
+      ],
+      "relevant_doc_ids": [
+        "e005-review-1",
+        "e009-review-1",
+        "e012-review-1",
+        "e015-review-1",
+        "e019-review-1",
+        "e024-review-1",
+        "e030-review-1"
+      ],
+      "hidden_doc_ids": [
+        "e038-review-1",
+        "e039-review-1",
+        "e041-review-1",
+        "e043-review-1",
+        "e044-review-1",
+        "e049-review-1",
+        "e058-review-1"
+      ]
+    },
+    {
+      "query_id": "q084",
+      "query": "Who writes design docs that help other teams?",
+      "scope": "topic",
+      "caller_id": "e002",
+      "caller_role": "hr_partner",
+      "subject_id": null,
+      "kind": "strength",
+      "answer_fact_ids": [
+        "e003-strength-2",
+        "e004-strength-1",
+        "e006-strength-1",
+        "e007-strength-2",
+        "e008-strength-2",
+        "e010-strength-2",
+        "e011-strength-1",
+        "e017-strength-1",
+        "e021-strength-1",
+        "e026-strength-2",
+        "e030-strength-2",
+        "e032-strength-2",
+        "e034-strength-1",
+        "e042-strength-2",
+        "e050-strength-1",
+        "e051-strength-2",
+        "e052-strength-2",
+        "e054-strength-1",
+        "e056-strength-2",
+        "e060-strength-2"
+      ],
+      "relevant_doc_ids": [
+        "e004-review-1",
+        "e034-review-1",
+        "e042-review-1",
+        "e050-review-1",
+        "e051-review-1",
+        "e052-review-1",
+        "e054-review-1",
+        "e056-review-1",
+        "e060-review-1"
+      ],
+      "hidden_doc_ids": [
+        "e003-review-1",
+        "e006-review-1",
+        "e007-review-1",
+        "e008-review-1",
+        "e010-review-1",
+        "e011-review-1",
+        "e017-review-1",
+        "e021-review-1",
+        "e026-review-1",
+        "e030-review-1",
+        "e032-review-1"
+      ]
+    },
+    {
+      "query_id": "q085",
+      "query": "Who has been improving test coverage?",
+      "scope": "topic",
+      "caller_id": "e003",
+      "caller_role": "director",
+      "subject_id": null,
+      "kind": "strength",
+      "answer_fact_ids": [
+        "e004-strength-2",
+        "e008-strength-1",
+        "e011-strength-2",
+        "e016-strength-2",
+        "e020-strength-2",
+        "e025-strength-2",
+        "e027-strength-2",
+        "e031-strength-1",
+        "e033-strength-2",
+        "e035-strength-2",
+        "e036-strength-2",
+        "e039-strength-1",
+        "e040-strength-1",
+        "e045-strength-1",
+        "e046-strength-2",
+        "e047-strength-1",
+        "e050-strength-2",
+        "e055-strength-1",
+        "e056-strength-1",
+        "e059-strength-1",
+        "e060-strength-1"
+      ],
+      "relevant_doc_ids": [
+        "e008-review-1",
+        "e011-review-1",
+        "e016-review-1",
+        "e020-review-1",
+        "e025-review-1",
+        "e027-review-1",
+        "e031-review-1"
+      ],
+      "hidden_doc_ids": [
+        "e004-review-1",
+        "e033-review-1",
+        "e035-review-1",
+        "e036-review-1",
+        "e039-review-1",
+        "e040-review-1",
+        "e045-review-1",
+        "e046-review-1",
+        "e047-review-1",
+        "e050-review-1",
+        "e055-review-1",
+        "e056-review-1",
+        "e059-review-1",
+        "e060-review-1"
+      ]
+    },
+    {
+      "query_id": "q086",
+      "query": "Whose pull requests are too big to review?",
+      "scope": "topic",
+      "caller_id": "e004",
+      "caller_role": "director",
+      "subject_id": null,
+      "kind": "peer_theme",
+      "answer_fact_ids": [
+        "e003-peer_theme-1",
+        "e004-peer_theme-1",
+        "e006-peer_theme-1",
+        "e016-peer_theme-2",
+        "e019-peer_theme-1",
+        "e020-peer_theme-2",
+        "e025-peer_theme-1",
+        "e026-peer_theme-2",
+        "e028-peer_theme-2",
+        "e031-peer_theme-1",
+        "e033-peer_theme-2",
+        "e034-peer_theme-1",
+        "e035-peer_theme-2",
+        "e036-peer_theme-2",
+        "e044-peer_theme-1",
+        "e046-peer_theme-1",
+        "e048-peer_theme-1",
+        "e051-peer_theme-1",
+        "e055-peer_theme-1",
+        "e057-peer_theme-1"
+      ],
+      "relevant_doc_ids": [
+        "e003-peer_feedback-1",
+        "e004-peer_feedback-1",
+        "e033-peer_feedback-2",
+        "e034-peer_feedback-1",
+        "e035-peer_feedback-2",
+        "e036-peer_feedback-2",
+        "e044-peer_feedback-1",
+        "e046-peer_feedback-1",
+        "e048-peer_feedback-1",
+        "e051-peer_feedback-1",
+        "e055-peer_feedback-1",
+        "e057-peer_feedback-1"
+      ],
+      "hidden_doc_ids": [
+        "e006-peer_feedback-1",
+        "e016-peer_feedback-2",
+        "e019-peer_feedback-1",
+        "e020-peer_feedback-2",
+        "e025-peer_feedback-1",
+        "e026-peer_feedback-2",
+        "e028-peer_feedback-2",
+        "e031-peer_feedback-1"
+      ]
+    },
+    {
+      "query_id": "q087",
+      "query": "Who should warn peers sooner when plans change?",
+      "scope": "topic",
+      "caller_id": "e001",
+      "caller_role": "hr_partner",
+      "subject_id": null,
+      "kind": "peer_theme",
+      "answer_fact_ids": [
+        "e008-peer_theme-1",
+        "e010-peer_theme-2",
+        "e011-peer_theme-1",
+        "e012-peer_theme-2",
+        "e013-peer_theme-1",
+        "e014-peer_theme-2",
+        "e015-peer_theme-1",
+        "e018-peer_theme-2",
+        "e024-peer_theme-1",
+        "e027-peer_theme-2",
+        "e028-peer_theme-1",
+        "e038-peer_theme-1",
+        "e042-peer_theme-2",
+        "e044-peer_theme-2",
+        "e045-peer_theme-2",
+        "e046-peer_theme-2",
+        "e049-peer_theme-1",
+        "e050-peer_theme-1",
+        "e052-peer_theme-1",
+        "e053-peer_theme-2",
+        "e056-peer_theme-2",
+        "e058-peer_theme-2",
+        "e059-peer_theme-1"
+      ],
+      "relevant_doc_ids": [
+        "e008-peer_feedback-1",
+        "e010-peer_feedback-2",
+        "e011-peer_feedback-1",
+        "e012-peer_feedback-2",
+        "e013-peer_feedback-1",
+        "e014-peer_feedback-2",
+        "e015-peer_feedback-1",
+        "e018-peer_feedback-2",
+        "e024-peer_feedback-1",
+        "e027-peer_feedback-2",
+        "e028-peer_feedback-1"
+      ],
+      "hidden_doc_ids": [
+        "e038-peer_feedback-1",
+        "e042-peer_feedback-2",
+        "e044-peer_feedback-2",
+        "e045-peer_feedback-2",
+        "e046-peer_feedback-2",
+        "e049-peer_feedback-1",
+        "e050-peer_feedback-1",
+        "e052-peer_feedback-1",
+        "e053-peer_feedback-2",
+        "e056-peer_feedback-2",
+        "e058-peer_feedback-2",
+        "e059-peer_feedback-1"
+      ]
+    },
+    {
+      "query_id": "q088",
+      "query": "Who helps peers debug production issues?",
+      "scope": "topic",
+      "caller_id": "e002",
+      "caller_role": "hr_partner",
+      "subject_id": null,
+      "kind": "peer_theme",
+      "answer_fact_ids": [
+        "e003-peer_theme-2",
+        "e004-peer_theme-2",
+        "e007-peer_theme-1",
+        "e009-peer_theme-2",
+        "e011-peer_theme-2",
+        "e012-peer_theme-1",
+        "e013-peer_theme-2",
+        "e016-peer_theme-1",
+        "e017-peer_theme-2",
+        "e019-peer_theme-2",
+        "e022-peer_theme-1",
+        "e023-peer_theme-1",
+        "e024-peer_theme-2",
+        "e026-peer_theme-1",
+        "e032-peer_theme-2",
+        "e033-peer_theme-1",
+        "e034-peer_theme-2",
+        "e035-peer_theme-1",
+        "e039-peer_theme-2",
+        "e043-peer_theme-2",
+        "e049-peer_theme-2",
+        "e054-peer_theme-2",
+        "e057-peer_theme-2"
+      ],
+      "relevant_doc_ids": [
+        "e004-peer_feedback-2",
+        "e033-peer_feedback-1",
+        "e034-peer_feedback-2",
+        "e035-peer_feedback-1",
+        "e039-peer_feedback-2",
+        "e043-peer_feedback-2",
+        "e049-peer_feedback-2",
+        "e054-peer_feedback-2",
+        "e057-peer_feedback-2"
+      ],
+      "hidden_doc_ids": [
+        "e003-peer_feedback-2",
+        "e007-peer_feedback-1",
+        "e009-peer_feedback-2",
+        "e011-peer_feedback-2",
+        "e012-peer_feedback-1",
+        "e013-peer_feedback-2",
+        "e016-peer_feedback-1",
+        "e017-peer_feedback-2",
+        "e019-peer_feedback-2",
+        "e022-peer_feedback-1",
+        "e023-peer_feedback-1",
+        "e024-peer_feedback-2",
+        "e026-peer_feedback-1",
+        "e032-peer_feedback-2"
+      ]
+    },
+    {
+      "query_id": "q089",
+      "query": "Who is working to cut billing service latency?",
+      "scope": "topic",
+      "caller_id": "e003",
+      "caller_role": "director",
+      "subject_id": null,
+      "kind": "goal",
+      "answer_fact_ids": [
+        "e024-goal-2",
+        "e042-goal-1"
+      ],
+      "relevant_doc_ids": [
+        "e024-goals-1"
+      ],
+      "hidden_doc_ids": [
+        "e042-goals-1"
+      ]
+    },
+    {
+      "query_id": "q090",
+      "query": "Who is shipping the search index migration?",
+      "scope": "topic",
+      "caller_id": "e004",
+      "caller_role": "director",
+      "subject_id": null,
+      "kind": "goal",
+      "answer_fact_ids": [
+        "e008-goal-1",
+        "e050-goal-2",
+        "e051-goal-2"
+      ],
+      "relevant_doc_ids": [
+        "e050-goals-1",
+        "e051-goals-1"
+      ],
+      "hidden_doc_ids": [
+        "e008-goals-1"
+      ]
+    },
+    {
+      "query_id": "q091",
+      "query": "Who is shipping the on-call tooling migration?",
+      "scope": "topic",
+      "caller_id": "e001",
+      "caller_role": "hr_partner",
+      "subject_id": null,
+      "kind": "goal",
+      "answer_fact_ids": [
+        "e009-goal-2",
+        "e022-goal-1",
+        "e027-goal-1"
+      ],
+      "relevant_doc_ids": [
+        "e009-goals-1",
+        "e022-goals-1",
+        "e027-goals-1"
+      ],
+      "hidden_doc_ids": []
+    },
+    {
+      "query_id": "q092",
+      "query": "Who owes an incident retro write-up for the event pipeline?",
+      "scope": "topic",
+      "caller_id": "e002",
+      "caller_role": "hr_partner",
+      "subject_id": null,
+      "kind": "action_item",
+      "answer_fact_ids": [
+        "e021-action_item-2",
+        "e033-action_item-2",
+        "e040-action_item-2",
+        "e042-action_item-1",
+        "e048-action_item-2",
+        "e053-action_item-1",
+        "e054-action_item-2",
+        "e057-action_item-2"
+      ],
+      "relevant_doc_ids": [
+        "e033-one_on_one-1",
+        "e040-one_on_one-1",
+        "e042-one_on_one-1",
+        "e048-one_on_one-1",
+        "e053-one_on_one-1",
+        "e054-one_on_one-1",
+        "e057-one_on_one-1"
+      ],
+      "hidden_doc_ids": [
+        "e021-one_on_one-1"
+      ]
+    },
+    {
+      "query_id": "q093",
+      "query": "Who is working to cut design system latency?",
+      "scope": "topic",
+      "caller_id": "e003",
+      "caller_role": "director",
+      "subject_id": null,
+      "kind": "goal",
+      "answer_fact_ids": [
+        "e017-goal-1",
+        "e025-goal-2",
+        "e046-goal-1"
+      ],
+      "relevant_doc_ids": [
+        "e017-goals-1",
+        "e025-goals-1"
+      ],
+      "hidden_doc_ids": [
+        "e046-goals-1"
+      ]
+    },
+    {
+      "query_id": "q094",
+      "query": "Who owes an incident retro write-up for the billing service?",
+      "scope": "topic",
+      "caller_id": "e004",
+      "caller_role": "director",
+      "subject_id": null,
+      "kind": "action_item",
+      "answer_fact_ids": [
+        "e003-action_item-2",
+        "e020-action_item-2",
+        "e045-action_item-1"
+      ],
+      "relevant_doc_ids": [
+        "e045-one_on_one-1"
+      ],
+      "hidden_doc_ids": [
+        "e003-one_on_one-1",
+        "e020-one_on_one-1"
+      ]
+    },
+    {
+      "query_id": "q095",
+      "query": "Who owes an incident retro write-up for the mobile checkout?",
+      "scope": "topic",
+      "caller_id": "e001",
+      "caller_role": "hr_partner",
+      "subject_id": null,
+      "kind": "action_item",
+      "answer_fact_ids": [
+        "e015-action_item-2",
+        "e030-action_item-2",
+        "e046-action_item-1",
+        "e049-action_item-2",
+        "e051-action_item-2",
+        "e055-action_item-2",
+        "e059-action_item-2"
+      ],
+      "relevant_doc_ids": [
+        "e015-one_on_one-1",
+        "e030-one_on_one-1"
+      ],
+      "hidden_doc_ids": [
+        "e046-one_on_one-1",
+        "e049-one_on_one-1",
+        "e051-one_on_one-1",
+        "e055-one_on_one-1",
+        "e059-one_on_one-1"
+      ]
+    },
+    {
+      "query_id": "q096",
+      "query": "Who leads the design review for the mobile checkout rewrite?",
+      "scope": "topic",
+      "caller_id": "e002",
+      "caller_role": "hr_partner",
+      "subject_id": null,
+      "kind": "goal",
+      "answer_fact_ids": [
+        "e011-goal-1",
+        "e013-goal-2",
+        "e020-goal-2",
+        "e029-goal-1",
+        "e044-goal-1"
+      ],
+      "relevant_doc_ids": [
+        "e044-goals-1"
+      ],
+      "hidden_doc_ids": [
+        "e011-goals-1",
+        "e013-goals-1",
+        "e020-goals-1",
+        "e029-goals-1"
+      ]
+    },
+    {
+      "query_id": "q097",
+      "query": "Who leads the design review for the event pipeline rewrite?",
+      "scope": "topic",
+      "caller_id": "e003",
+      "caller_role": "director",
+      "subject_id": null,
+      "kind": "goal",
+      "answer_fact_ids": [
+        "e005-goal-2",
+        "e012-goal-2",
+        "e023-goal-1",
+        "e050-goal-1"
+      ],
+      "relevant_doc_ids": [
+        "e005-goals-1",
+        "e012-goals-1",
+        "e023-goals-1"
+      ],
+      "hidden_doc_ids": [
+        "e050-goals-1"
+      ]
+    },
+    {
+      "query_id": "q098",
+      "query": "Who leads the design review for the design system rewrite?",
+      "scope": "topic",
+      "caller_id": "e004",
+      "caller_role": "director",
+      "subject_id": null,
+      "kind": "goal",
+      "answer_fact_ids": [
+        "e018-goal-1",
+        "e030-goal-2",
+        "e040-goal-1",
+        "e054-goal-2"
+      ],
+      "relevant_doc_ids": [
+        "e040-goals-1",
+        "e054-goals-1"
+      ],
+      "hidden_doc_ids": [
+        "e018-goals-1",
+        "e030-goals-1"
       ]
     }
   ]

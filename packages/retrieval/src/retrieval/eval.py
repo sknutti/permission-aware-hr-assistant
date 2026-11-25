@@ -1,6 +1,7 @@
 """retrieval-eval: score every configuration of the LanceDB twin against the gold set.
 
-The matrix is 3 chunkings x 2 searches (vector, hybrid) x rerank on/off x pre-filter on/off.
+The matrix is 3 chunkings x 2 searches (vector, hybrid) x rerank on/off x 3 pre-filters
+(none, subject, exact: see filters.py), 36 runs.
 Each run retrieves CANDIDATES chunks, optionally reranks them with Cohere Rerank 3.5, then
 collapses chunks to documents (first appearance wins) before scoring, so chunked and
 whole-document runs are measured the same way.
@@ -13,9 +14,8 @@ Quality (queries with relevant documents only):
 Leaks (every query run): a document in the top 10 that the oracle denies to the caller.
     leak_queries          queries with at least one denied document in the top 10
     denied_at_10          denied documents in the top 10, averaged per query
-With the pre-filter on, every leak got *through* the filter: subject_employee_id is coarser than
-the oracle (a manager may see a report's review but not their HR note). That is the gap Phase 3's
-after-retrieval check has to close.
+With a pre-filter on, every leak got *through* the filter. The subject filter is coarser than the
+oracle; the exact filter should leak nothing. Phase 3's after-retrieval check closes what's left.
 """
 
 import json
@@ -27,6 +27,7 @@ from hr_synth.models import Frozen
 from hr_synth.oracle import allowed
 from retrieval.chunking import CHUNKINGS, Chunking
 from retrieval.embed import embed
+from retrieval.filters import PREFILTERS, Prefilter, prefilter_sql
 from retrieval.index import SEARCH_COLUMN, table_name
 from retrieval.lance import hybrid_search, vector_search
 
@@ -52,7 +53,7 @@ class RunConfig(Frozen):
     chunking: Chunking
     search: Search
     rerank: bool
-    prefilter: bool
+    prefilter: Prefilter
 
     @property
     def name(self) -> str:
@@ -61,14 +62,14 @@ class RunConfig(Frozen):
                 self.chunking,
                 self.search,
                 "rerank" if self.rerank else "no-rerank",
-                "filter" if self.prefilter else "no-filter",
+                f"filter-{self.prefilter}",
             ]
         )
 
 
 CONFIGS: tuple[RunConfig, ...] = tuple(
     RunConfig(chunking=c, search=s, rerank=r, prefilter=f)
-    for c, s, r, f in product(CHUNKINGS, SEARCHES, (False, True), (False, True))
+    for c, s, r, f in product(CHUNKINGS, SEARCHES, (False, True), PREFILTERS)
 )
 
 
@@ -115,14 +116,6 @@ def reciprocal_rank(ranked: Sequence[str], relevant: Sequence[str]) -> float:
 # --- retrieval -----------------------------------------------------------------------------
 
 
-def subject_filter(org: Org, caller_id: str, acls: Sequence[Acl]) -> str:
-    """The pre-filter: subjects with at least one document the caller may see (as Phase 3's
-    OpenFGA ListObjects will produce). Coarser than the oracle on purpose."""
-    caller = org.by_id()[caller_id]
-    subjects = sorted({a.subject_employee_id for a in acls if allowed(org, caller, a)})
-    return "subject_employee_id IN (" + ", ".join(f"'{s}'" for s in subjects) + ")"
-
-
 def retrieve(
     builder: LanceQueryBuilder, where: str | None, reranker: Reranker | None, query: str
 ) -> list[str]:
@@ -154,7 +147,7 @@ def run_config(
             if config.search == "vector"
             else hybrid_search(table, vector, q.query, SEARCH_COLUMN)
         )
-        where = subject_filter(org, q.caller_id, list(acls.values())) if config.prefilter else None
+        where = prefilter_sql(config.prefilter, org, q.caller_id, list(acls.values()))
         ranked = retrieve(builder, where, reranker if config.rerank else None, q.query)
         caller = by_id[q.caller_id]
         denied = tuple(d for d in ranked[:LEAK_K] if not allowed(org, caller, acls[d]))
@@ -217,7 +210,7 @@ def markdown_table(scores: Sequence[ConfigScore]) -> str:
     )
     lines = [
         f"| {s.config.chunking} | {s.config.search} | {'yes' if s.config.rerank else 'no'} "
-        f"| {'yes' if s.config.prefilter else 'no'} | {s.recall_at_5:.3f} | {s.recall_at_10:.3f} "
+        f"| {s.config.prefilter} | {s.recall_at_5:.3f} | {s.recall_at_10:.3f} "
         f"| {s.precision_at_5:.3f} | {s.mrr:.3f} | {s.leak_queries}/{s.queries_run} "
         f"| {s.denied_at_10:.2f} |"
         for s in scores

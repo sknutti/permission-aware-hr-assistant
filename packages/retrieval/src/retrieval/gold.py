@@ -1,8 +1,11 @@
-"""The gold query set: questions about one person, each asked by a specific caller.
+"""The gold query set: questions asked by a specific caller, of two scopes.
 
-A query asks about one kind of fact (goals, concerns, a PIP note...) for one subject. The
-documents that *answer* it are the ones carrying a fact of that kind about that subject. Of those,
-the caller may see some, all or none (the access oracle decides):
+    person  about one kind of fact (goals, concerns, a PIP note...) for one named subject
+    topic   about one fact template across everyone, with no name ("Who stays calm during
+            incidents?"), so retrieval has to search the whole corpus, not one person's docs
+
+The documents that *answer* a query carry one of its answer_fact_ids. Of those, the caller may
+see some, all or none (the access oracle decides):
 
     relevant_doc_ids  answer the query and the caller may see them: what retrieval should return
     hidden_doc_ids    answer the query but the caller may not see them: returning one is a leak
@@ -14,8 +17,11 @@ Built from templates, not an LLM: deterministic from the seed, and free.
 """
 
 import random
+import re
+from string import Formatter
 from typing import TYPE_CHECKING, Literal
 
+from hr_synth.facts import PROJECTS
 from hr_synth.models import FactKind, Frozen
 from hr_synth.oracle import allowed, manager_chain
 
@@ -68,13 +74,18 @@ ROUNDS = 2  # every kind x caller pairing is asked about two different people
 SENSITIVE_CALLERS: tuple[CallerRole, ...] = ("hr_partner", "manager", "subject")
 
 
+type Scope = Literal["person", "topic"]
+
+
 class GoldQuery(Frozen):
     query_id: str
     query: str
+    scope: Scope
     caller_id: str
     caller_role: CallerRole
-    subject_id: str
+    subject_id: str | None  # None for topic queries
     kind: FactKind
+    answer_fact_ids: tuple[str, ...]
     relevant_doc_ids: tuple[str, ...]
     hidden_doc_ids: tuple[str, ...]
 
@@ -129,18 +140,152 @@ def _query(
     return GoldQuery(
         query_id=f"q{n:03d}",
         query=rng.choice(PHRASINGS[kind]).format(name=subject.name),
+        scope="person",
         caller_id=caller.id,
         caller_role=role,
         subject_id=subject.id,
         kind=kind,
+        answer_fact_ids=tuple(sorted(wanted)),
         relevant_doc_ids=tuple(a.doc_id for a in answering if allowed(org, caller, a)),
         hidden_doc_ids=tuple(a.doc_id for a in answering if not allowed(org, caller, a)),
     )
 
 
+# Topic queries: one fact template across the whole org. Templates with {project} become one
+# query per project; the question never names a person or quotes the fact.
+TOPIC_SPECS: tuple[tuple[FactKind, str, str], ...] = (
+    (
+        "goal",
+        "Ship the {project} migration by the end of {quarter}",
+        "Who is shipping the {project} migration?",
+    ),
+    (
+        "goal",
+        "Cut p95 latency of the {project} by 30% in {quarter}",
+        "Who is working to cut {project} latency?",
+    ),
+    (
+        "goal",
+        "Lead the design review for the {project} rewrite",
+        "Who leads the design review for the {project} rewrite?",
+    ),
+    (
+        "action_item",
+        "Write up the last incident retro for the {project}",
+        "Who owes an incident retro write-up for the {project}?",
+    ),
+    (
+        "concern",
+        "Code reviews are slow, often over three days",
+        "Whose code reviews take too long?",
+    ),
+    (
+        "concern",
+        "Rarely speaks up in planning meetings",
+        "Who has been quiet in planning meetings?",
+    ),
+    (
+        "concern",
+        "Documentation lags behind shipped changes",
+        "Whose documentation lags behind what ships?",
+    ),
+    (
+        "concern",
+        "Takes on too much and misses handoffs",
+        "Who takes on too much and drops handoffs?",
+    ),
+    ("strength", "Calm and methodical during incidents", "Who stays calm during incidents?"),
+    (
+        "strength",
+        "Writes clear design docs that unblock other teams",
+        "Who writes design docs that help other teams?",
+    ),
+    ("strength", "Proactively improves test coverage", "Who has been improving test coverage?"),
+    (
+        "peer_theme",
+        "Peers find their pull requests too large to review",
+        "Whose pull requests are too big to review?",
+    ),
+    (
+        "peer_theme",
+        "Peers want earlier notice when plans change",
+        "Who should warn peers sooner when plans change?",
+    ),
+    (
+        "peer_theme",
+        "Peers value their help debugging production issues",
+        "Who helps peers debug production issues?",
+    ),
+)
+TOPIC_QUERIES = 20
+type TopicSpec = tuple[FactKind, str, str, str | None]  # kind, template, question, project
+# Directors and HR partners each see half the org: topic answers they may and may not see.
+TOPIC_CALLER_ROLES: tuple[CallerRole, ...] = ("director", "hr_partner")
+
+
+def template_pattern(template: str, project: str | None) -> re.Pattern[str]:
+    """Match facts rendered from template; {project} pinned when given, other fields free."""
+    parts: list[str] = []
+    for literal, field, _, _ in Formatter().parse(template):
+        parts.append(re.escape(literal))
+        if field is not None:
+            parts.append(re.escape(project) if field == "project" and project is not None else ".+")
+    return re.compile("".join(parts) + "$")
+
+
+def _topic_query(
+    n: int,
+    org: Org,
+    facts: FactSet,
+    plan: CorpusPlan,
+    spec: TopicSpec,
+    caller: Employee,
+) -> GoldQuery:
+    kind, template, question, project = spec
+    pattern = template_pattern(template, project)
+    wanted = {f.fact_id for f in facts.facts if f.kind == kind and pattern.match(f.text)}
+    answering = [p.acl for p in plan.docs if wanted & set(p.fact_ids)]
+    return GoldQuery(
+        query_id=f"q{n:03d}",
+        query=question if project is None else question.format(project=project),
+        scope="topic",
+        caller_id=caller.id,
+        caller_role="director" if caller.role == "director" else "hr_partner",
+        subject_id=None,
+        kind=kind,
+        answer_fact_ids=tuple(sorted(wanted)),
+        relevant_doc_ids=tuple(a.doc_id for a in answering if allowed(org, caller, a)),
+        hidden_doc_ids=tuple(a.doc_id for a in answering if not allowed(org, caller, a)),
+    )
+
+
+def topic_queries(
+    start: int, rng: random.Random, org: Org, facts: FactSet, plan: CorpusPlan
+) -> list[GoldQuery]:
+    """Every non-project spec once, then project specs sampled to TOPIC_QUERIES in all. Each
+    query is asked by a director or HR partner, in turn, and must have a relevant document."""
+    plain: list[TopicSpec] = [(k, t, q, None) for k, t, q in TOPIC_SPECS if "{project}" not in t]
+    with_project: list[TopicSpec] = [
+        (k, t, q, p) for k, t, q in TOPIC_SPECS if "{project}" in t for p in PROJECTS
+    ]
+    callers = [e for e in org.employees if e.role in TOPIC_CALLER_ROLES]
+    specs = plain + rng.sample(with_project, len(with_project))
+    queries: list[GoldQuery] = []
+    for spec in specs:
+        if len(queries) == TOPIC_QUERIES:
+            break
+        caller = callers[len(queries) % len(callers)]
+        query = _topic_query(start + len(queries), org, facts, plan, spec, caller)
+        if query.relevant_doc_ids:
+            queries.append(query)
+    if len(queries) < TOPIC_QUERIES:
+        raise ValueError(f"only {len(queries)} topic queries have a relevant document")
+    return queries
+
+
 def build_gold_set(org: Org, facts: FactSet, plan: CorpusPlan, seed: int) -> GoldSet:
-    """60 routine queries (5 kinds x 6 caller roles x 2 rounds) and 18 sensitive ones (3 kinds x
-    both people holding that kind of fact x 3 caller roles)."""
+    """Person queries: 60 routine (5 kinds x 6 caller roles x 2 rounds) and 18 sensitive (3 kinds
+    x both people holding that kind of fact x 3 caller roles). Then 20 topic queries."""
     rng = random.Random(f"gold-{seed}")
     ics = [e for e in org.employees if e.role == "ic"]  # ICs have a manager and a director
     by_id = org.by_id()
@@ -159,4 +304,5 @@ def build_gold_set(org: Org, facts: FactSet, plan: CorpusPlan, seed: int) -> Gol
         for holder in sorted({f.subject_id for f in facts.facts if f.kind == kind}):
             for role in SENSITIVE_CALLERS:
                 add(by_id[holder], kind, role)
+    queries += topic_queries(len(queries) + 1, rng, org, facts, plan)
     return GoldSet(seed=seed, queries=tuple(queries))

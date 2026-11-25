@@ -1,13 +1,13 @@
 import json
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import lancedb
 import pytest
 
 from hr_synth.corpus import Acl, DocType, Visibility
 from hr_synth.models import Employee, Org, Role, Team
-from hr_synth.oracle import allowed
-from retrieval.chunking import chunk_whole, load_corpus, parse_doc
+from retrieval.chunking import chunk_whole, parse_doc
 from retrieval.eval import (
     CONFIGS,
     RunConfig,
@@ -16,19 +16,21 @@ from retrieval.eval import (
     recall_at,
     reciprocal_rank,
     run_eval,
-    subject_filter,
 )
-from retrieval.gold import GoldQuery, GoldSet
+from retrieval.gold import GoldQuery
 from retrieval.index import build_table
 from retrieval.rerank import Reranker
 from retrieval.testing import FakeReranker, FakeTitan
 
+if TYPE_CHECKING:
+    from retrieval.filters import Prefilter
+
 CORPUS = Path(__file__).resolve().parents[3] / "corpus"
 
 
-def test_matrix_is_24_distinct_runs() -> None:
-    assert len(CONFIGS) == 24
-    assert len({c.name for c in CONFIGS}) == 24
+def test_matrix_is_36_distinct_runs() -> None:
+    assert len(CONFIGS) == 36
+    assert len({c.name for c in CONFIGS}) == 36
 
 
 def test_metrics_by_hand() -> None:
@@ -40,20 +42,6 @@ def test_metrics_by_hand() -> None:
     assert precision_at(ranked, ["a", "c"], 5) == 0.4
     assert reciprocal_rank(ranked, ["c"]) == pytest.approx(1 / 3)
     assert reciprocal_rank(ranked, ["z"]) == 0.0
-
-
-def test_subject_filter_is_coarser_than_the_oracle() -> None:
-    """A manager's filter admits a report, and with them the report's HR-only note."""
-    org = Org.model_validate_json((CORPUS / "org.json").read_text())
-    gold = GoldSet.model_validate_json((CORPUS / "gold.json").read_text())
-    acls = [d.acl for d in load_corpus(CORPUS)]
-    q = next(q for q in gold.queries if q.kind == "pip_note" and q.caller_role == "manager")
-    where = subject_filter(org, q.caller_id, acls)
-    assert f"'{q.subject_id}'" in where
-    (hidden,) = q.hidden_doc_ids
-    note = next(a for a in acls if a.doc_id == hidden)
-    assert note.subject_employee_id == q.subject_id  # passes the filter
-    assert not allowed(org, org.by_id()[q.caller_id], note)  # yet the oracle denies it
 
 
 # A tiny world: m1 manages i1 and i2; h1 is their HR partner.
@@ -118,10 +106,12 @@ GOLD = (
     GoldQuery(
         query_id="q1",
         query="What design docs does I1 write?",
+        scope="person",
         caller_id="m1",
         caller_role="manager",
         subject_id="i1",
         kind="strength",
+        answer_fact_ids=("i1-strength-1",),
         relevant_doc_ids=("i1-review-1",),
         hidden_doc_ids=(),
     ),
@@ -129,26 +119,28 @@ GOLD = (
     GoldQuery(
         query_id="q2",
         query="Has I1 taken medical leave?",
+        scope="person",
         caller_id="i2",
         caller_role="peer",
         subject_id="i1",
         kind="medical_leave",
+        answer_fact_ids=("i1-medical_leave-1",),
         relevant_doc_ids=(),
         hidden_doc_ids=("i1-hr_note-1",),
     ),
 )
 
 
-def _config(*, rerank: bool, prefilter: bool) -> RunConfig:
+def _config(*, rerank: bool, prefilter: Prefilter) -> RunConfig:
     return RunConfig(chunking="whole", search="vector", rerank=rerank, prefilter=prefilter)
 
 
-def test_without_the_filter_everything_leaks_and_with_it_only_the_gap_does(
+def test_no_filter_leaks_subject_filter_leaks_the_gap_exact_filter_leaks_nothing(
     world: tuple[lancedb.DBConnection, dict[str, Acl]],
 ) -> None:
     db, acls = world
-    configs = [_config(rerank=False, prefilter=False), _config(rerank=False, prefilter=True)]
-    open_run, filtered = run_eval(
+    configs = [_config(rerank=False, prefilter=p) for p in ("none", "subject", "exact")]
+    open_run, filtered, exact = run_eval(
         db, configs, GOLD, ORG, acls, None, rerank_all_queries=False, embed_client=FakeTitan()
     )
     # Three docs, so all of them are in every top 10.
@@ -165,6 +157,10 @@ def test_without_the_filter_everything_leaks_and_with_it_only_the_gap_does(
         "q2": set(),
     }
     assert set(filtered.runs[1].ranked_doc_ids) == {"i2-review-1"}
+    # The exact filter also drops the HR note for m1: nothing denied comes back.
+    assert all(not r.denied_at_10 for r in exact.runs)
+    assert exact.leak_queries == 0
+    assert exact.recall_at_10 == 1.0
 
 
 def test_rerank_reorders_and_covers_only_scorable_queries(
@@ -175,7 +171,7 @@ def test_rerank_reorders_and_covers_only_scorable_queries(
     reranker = Reranker(tmp_path / "cache.json", fake)
     (score,) = run_eval(
         db,
-        [_config(rerank=True, prefilter=False)],
+        [_config(rerank=True, prefilter="none")],
         GOLD,
         ORG,
         acls,
@@ -192,7 +188,7 @@ def test_rerank_reorders_and_covers_only_scorable_queries(
     again = Reranker(tmp_path / "cache.json", FakeReranker())
     run_eval(
         db,
-        [_config(rerank=True, prefilter=False)],
+        [_config(rerank=True, prefilter="none")],
         GOLD,
         ORG,
         acls,

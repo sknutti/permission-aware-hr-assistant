@@ -26,6 +26,10 @@ class _Searches(Protocol):
     ) -> LanceQueryBuilder: ...
 
 
+class _Scans(Protocol):
+    def search(self) -> LanceQueryBuilder: ...
+
+
 class _HybridBuilder(Protocol):
     def vector(self, vector: list[float]) -> _HybridBuilder: ...
     def text(self, text: str) -> LanceQueryBuilder: ...
@@ -60,3 +64,8 @@ def hybrid_search(table: Table, vector: list[float], text: str, column: str) -> 
     """Vector + BM25, fused with reciprocal rank fusion (LanceDB's default hybrid reranker)."""
     builder = cast("_Searches", table).search(query_type="hybrid", fts_columns=column)
     return cast("_HybridBuilder", builder).vector(vector).text(text)
+
+
+def scan(table: Table, where: str, limit: int) -> LanceQueryBuilder:
+    """A filter-only query: no vector, no text."""
+    return cast("_Scans", table).search().where(where).limit(limit)
