@@ -14,3 +14,6 @@ dist/
 *.tfstate.*
 *.tfvars
 *.egg-info/
+
+# LanceDB twin and embedding cache (rebuilt with `uv run retrieval index`)
+.lancedb/

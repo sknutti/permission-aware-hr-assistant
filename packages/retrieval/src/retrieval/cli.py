@@ -5,9 +5,10 @@ from pathlib import Path
 
 from hr_synth.corpus import plan_corpus
 from hr_synth.models import FactSet, Org
-from retrieval.chunking import load_corpus
+from retrieval.chunking import CHUNKINGS, load_corpus
 from retrieval.contextual import generate_contexts
 from retrieval.gold import build_gold_set
+from retrieval.index import build_index
 
 
 def write_gold(corpus: Path) -> Path:
@@ -30,6 +31,10 @@ def main(argv: list[str] | None = None) -> int:
     )
     ctx.add_argument("--corpus", type=Path, default=Path("corpus"))
     ctx.add_argument("--doc", action="append", help="only this doc_id (repeatable)")
+    idx = sub.add_parser("index", help="build the LanceDB tables (embeds with Titan v2)")
+    idx.add_argument("--corpus", type=Path, default=Path("corpus"))
+    idx.add_argument("--db", type=Path, default=Path(".lancedb"))
+    idx.add_argument("--chunking", choices=CHUNKINGS, action="append")
     args = parser.parse_args(argv)
     if args.command == "gold":
         print(f"wrote {write_gold(args.corpus)}")
@@ -40,4 +45,9 @@ def main(argv: list[str] | None = None) -> int:
         made, failed = generate_contexts(docs, args.corpus / "contexts.json")
         print(f"generated {made} contexts, {len(failed)} failed")
         return 1 if failed else 0
+    elif args.command == "index":
+        for how, count in build_index(
+            args.corpus, args.db, args.chunking or list(CHUNKINGS)
+        ).items():
+            print(f"chunks_{how}: {count} rows")
     return 0
