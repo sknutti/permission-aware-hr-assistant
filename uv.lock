@@ -361,12 +361,14 @@ name = "retrieval"
 version = "0.1.0"
 source = { editable = "packages/retrieval" }
 dependencies = [
+    { name = "boto3" },
     { name = "hr-synth" },
     { name = "pydantic" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "boto3", specifier = ">=1.44.6" },
     { name = "hr-synth", editable = "packages/hr-synth" },
     { name = "pydantic", specifier = ">=2.14.4" },
 ]

@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "boto3>=1.44.6",
     "hr-synth",
     "pydantic>=2.14.4",
 ]
