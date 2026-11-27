@@ -17,3 +17,6 @@ dist/
 
 # LanceDB twin and embedding cache (rebuilt with `uv run retrieval index`)
 .lancedb/
+
+# KB chunk export (rebuilt with `uv run retrieval kb-export`)
+build/

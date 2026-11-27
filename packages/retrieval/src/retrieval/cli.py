@@ -1,4 +1,4 @@
-"""`retrieval` command line. Subcommands are added as the lab grows: gold, then index and eval."""
+"""`retrieval` command line: gold, contexts, index, eval, kb-export, kb-probe."""
 
 import argparse
 from pathlib import Path
@@ -7,11 +7,13 @@ import lancedb
 
 from hr_synth.corpus import plan_corpus
 from hr_synth.models import FactSet, Org
-from retrieval.chunking import CHUNKINGS, load_corpus
-from retrieval.contextual import generate_contexts
+from retrieval.chunking import CHUNKINGS, chunk_corpus, load_corpus
+from retrieval.contextual import generate_contexts, load_contexts
 from retrieval.eval import CONFIGS, markdown_table, run_eval, to_json
 from retrieval.gold import GoldSet, build_gold_set
 from retrieval.index import build_index
+from retrieval.kb import export_chunks, make_client
+from retrieval.kb_probe import markdown, probe_exact, probe_hybrid, probe_operators
 from retrieval.rerank import Reranker
 
 
@@ -49,6 +51,27 @@ def evaluate(corpus: Path, db_path: Path, out: Path, *, rerank: bool, rerank_all
     return 0
 
 
+def kb_probe(corpus: Path, kb_id: str, out: Path) -> int:
+    org = Org.model_validate_json((corpus / "org.json").read_text())
+    gold = GoldSet.model_validate_json((corpus / "gold.json").read_text())
+    docs = load_corpus(corpus)
+    acls = {d.doc_id: d.acl for d in docs}
+    contexts = load_contexts(corpus / "contexts.json")
+    chunk_doc_ids = [c.doc_id for c in chunk_corpus(docs, "contextual", contexts)]
+    client = make_client()
+    results = [
+        *probe_operators(client, kb_id),
+        *probe_exact(client, kb_id, org, acls, gold.queries, chunk_doc_ids),
+        probe_hybrid(client, kb_id),
+    ]
+    table = markdown(results)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "kb-probe.md").write_text(table + "\n")
+    print(table)
+    exact_leaks = [r for r in results if r.case.startswith("exact") and r.status != "applied"]
+    return 1 if exact_leaks else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="retrieval")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -74,6 +97,19 @@ def main(argv: list[str] | None = None) -> int:
         default="scorable",
         help="reranked runs cover the queries with relevant docs (48) or all 78",
     )
+    kb = sub.add_parser(
+        "kb-export", help="write the contextual chunks as files + sidecars for the KB data source"
+    )
+    kb.add_argument("--corpus", type=Path, default=Path("corpus"))
+    kb.add_argument("--out", type=Path, default=Path("build/kb/contextual"))
+    probe = sub.add_parser(
+        "kb-probe", help="test filter operators, the exact filter and HYBRID on the live KB"
+    )
+    probe.add_argument(
+        "--kb-id", required=True, help="terraform -chdir=infra output -raw knowledge_base_id"
+    )
+    probe.add_argument("--corpus", type=Path, default=Path("corpus"))
+    probe.add_argument("--out", type=Path, default=Path("results"))
     args = parser.parse_args(argv)
     if args.command == "gold":
         print(f"wrote {write_gold(args.corpus)}")
@@ -97,4 +133,10 @@ def main(argv: list[str] | None = None) -> int:
             args.corpus, args.db, args.chunking or list(CHUNKINGS)
         ).items():
             print(f"chunks_{how}: {count} rows")
+    elif args.command == "kb-export":
+        contexts = load_contexts(args.corpus / "contexts.json")
+        chunks = chunk_corpus(load_corpus(args.corpus), "contextual", contexts)
+        print(f"wrote {export_chunks(chunks, args.out)} chunks to {args.out}")
+    elif args.command == "kb-probe":
+        return kb_probe(args.corpus, args.kb_id, args.out)
     return 0

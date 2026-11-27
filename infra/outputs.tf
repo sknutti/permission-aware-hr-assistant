@@ -5,3 +5,19 @@ output "vector_bucket_name" {
 output "index_arn" {
   value = aws_s3vectors_index.chunks.index_arn
 }
+
+output "chunks_bucket" {
+  value = one(aws_s3_bucket.chunks[*].bucket)
+}
+
+output "chunks_prefix" {
+  value = local.chunk_prefix
+}
+
+output "knowledge_base_id" {
+  value = one(aws_bedrockagent_knowledge_base.hr[*].id)
+}
+
+output "data_source_id" {
+  value = one(aws_bedrockagent_data_source.chunks[*].data_source_id)
+}
