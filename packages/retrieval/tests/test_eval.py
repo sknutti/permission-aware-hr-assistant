@@ -6,7 +6,6 @@ import lancedb
 import pytest
 
 from hr_synth.corpus import Acl, DocType, Visibility
-from hr_synth.models import Employee, Org, Role, Team
 from retrieval.chunking import chunk_whole, parse_doc
 from retrieval.eval import (
     CONFIGS,
@@ -20,6 +19,7 @@ from retrieval.eval import (
 from retrieval.gold import GoldQuery
 from retrieval.index import build_table
 from retrieval.rerank import Reranker
+from retrieval.testing import TINY_ORG as ORG
 from retrieval.testing import FakeReranker, FakeTitan
 
 if TYPE_CHECKING:
@@ -42,33 +42,6 @@ def test_metrics_by_hand() -> None:
     assert precision_at(ranked, ["a", "c"], 5) == 0.4
     assert reciprocal_rank(ranked, ["c"]) == pytest.approx(1 / 3)
     assert reciprocal_rank(ranked, ["z"]) == 0.0
-
-
-# A tiny world: m1 manages i1 and i2; h1 is their HR partner.
-def _emp(emp_id: str, role: Role, reports_to: str | None, hr: str | None) -> Employee:
-    return Employee(
-        id=emp_id,
-        name=emp_id.upper(),
-        email=f"{emp_id}@example.com",
-        title=role,
-        role=role,
-        team_id=None if role == "hr_partner" else "t1",
-        reports_to=reports_to,
-        hr_partner_id=hr,
-        peer_group="hr" if role == "hr_partner" else "team-t1",
-    )
-
-
-ORG = Org(
-    seed=0,
-    teams=(Team(id="t1", name="T1", manager_id="m1", director_id="m1"),),
-    employees=(
-        _emp("h1", "hr_partner", None, None),
-        _emp("m1", "manager", None, "h1"),
-        _emp("i1", "ic", "m1", "h1"),
-        _emp("i2", "ic", "m1", "h1"),
-    ),
-)
 
 
 DOCS: dict[str, tuple[str, str, DocType, Visibility, str]] = {

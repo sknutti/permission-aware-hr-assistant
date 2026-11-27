@@ -1,4 +1,5 @@
-"""Test doubles for Bedrock embeddings and rerank. Imported by tests; never by production code."""
+"""Test doubles for Bedrock embeddings, rerank and KB Retrieve. Imported by tests; never by
+production code."""
 
 import hashlib
 import io
@@ -6,7 +7,9 @@ import json
 import math
 from typing import Any
 
+from hr_synth.models import Employee, Org, Role, Team
 from retrieval.embed import DIMENSIONS, TITAN_V2
+from retrieval.kb import matches
 
 
 class FakeTitan:
@@ -52,3 +55,56 @@ class FakeReranker:
                 for i, t in enumerate(texts)
             ]
         }
+
+
+class FakeKB:
+    """Applies filters with kb.matches, except the operators in `ignores`, which it drops the way
+    an unsupported operator may be dropped."""
+
+    def __init__(self, rows: list[dict[str, str]], ignores: frozenset[str] = frozenset()) -> None:
+        self.rows = rows
+        self.ignores = ignores
+
+    def retrieve(
+        self,
+        *,
+        knowledgeBaseId: str,
+        retrievalQuery: dict[str, Any],
+        retrievalConfiguration: dict[str, Any],
+    ) -> dict[str, Any]:
+        search = retrievalConfiguration["vectorSearchConfiguration"]
+        f = search.get("filter")
+        keep = [r for r in self.rows if f is None or next(iter(f)) in self.ignores or matches(f, r)]
+        hits = keep[: search["numberOfResults"]]
+        return {
+            "retrievalResults": [
+                {"score": 1.0, "metadata": {**r, "x-amz-bedrock-kb-chunk-id": "x"}} for r in hits
+            ]
+        }
+
+
+# A tiny world: m1 manages i1 and i2; h1 is their HR partner.
+def _emp(emp_id: str, role: Role, reports_to: str | None, hr: str | None) -> Employee:
+    return Employee(
+        id=emp_id,
+        name=emp_id.upper(),
+        email=f"{emp_id}@example.com",
+        title=role,
+        role=role,
+        team_id=None if role == "hr_partner" else "t1",
+        reports_to=reports_to,
+        hr_partner_id=hr,
+        peer_group="hr" if role == "hr_partner" else "team-t1",
+    )
+
+
+TINY_ORG = Org(
+    seed=0,
+    teams=(Team(id="t1", name="T1", manager_id="m1", director_id="m1"),),
+    employees=(
+        _emp("h1", "hr_partner", None, None),
+        _emp("m1", "manager", None, "h1"),
+        _emp("i1", "ic", "m1", "h1"),
+        _emp("i2", "ic", "m1", "h1"),
+    ),
+)

@@ -1,4 +1,4 @@
-"""`retrieval` command line: gold, contexts, index, eval, kb-export, kb-probe."""
+"""`retrieval` command line: gold, contexts, index, eval, kb-export, kb-probe, kb-spotcheck."""
 
 import argparse
 from pathlib import Path
@@ -15,6 +15,8 @@ from retrieval.index import build_index
 from retrieval.kb import export_chunks, make_client
 from retrieval.kb_probe import markdown, probe_exact, probe_hybrid, probe_operators
 from retrieval.rerank import Reranker
+from retrieval.spotcheck import markdown as spot_markdown
+from retrieval.spotcheck import pick_queries, spot_check
 
 
 def write_gold(corpus: Path) -> Path:
@@ -110,6 +112,11 @@ def main(argv: list[str] | None = None) -> int:
     )
     probe.add_argument("--corpus", type=Path, default=Path("corpus"))
     probe.add_argument("--out", type=Path, default=Path("results"))
+    spot = sub.add_parser("kb-spotcheck", help="compare the KB with the twin on 10 gold queries")
+    spot.add_argument("--kb-id", required=True)
+    spot.add_argument("--corpus", type=Path, default=Path("corpus"))
+    spot.add_argument("--db", type=Path, default=Path(".lancedb"))
+    spot.add_argument("--out", type=Path, default=Path("results"))
     args = parser.parse_args(argv)
     if args.command == "gold":
         print(f"wrote {write_gold(args.corpus)}")
@@ -137,6 +144,15 @@ def main(argv: list[str] | None = None) -> int:
         contexts = load_contexts(args.corpus / "contexts.json")
         chunks = chunk_corpus(load_corpus(args.corpus), "contextual", contexts)
         print(f"wrote {export_chunks(chunks, args.out)} chunks to {args.out}")
+    elif args.command == "kb-spotcheck":
+        org = Org.model_validate_json((args.corpus / "org.json").read_text())
+        gold = GoldSet.model_validate_json((args.corpus / "gold.json").read_text())
+        db = lancedb.connect(args.db)
+        checks = spot_check(db, make_client(), args.kb_id, org, pick_queries(gold.queries))
+        table = spot_markdown(checks)
+        args.out.mkdir(parents=True, exist_ok=True)
+        (args.out / "kb-spotcheck.md").write_text(table + "\n")
+        print(table)
     elif args.command == "kb-probe":
         return kb_probe(args.corpus, args.kb_id, args.out)
     return 0

@@ -1,6 +1,5 @@
 import json
 from pathlib import Path
-from typing import Any
 
 import pytest
 
@@ -13,6 +12,7 @@ from retrieval.gold import GoldSet
 from retrieval.index import ACL_FIELDS
 from retrieval.kb import METADATA_LIMIT, exact_filter, export_chunks, matches, sidecar
 from retrieval.kb_probe import probe_exact, probe_operators
+from retrieval.testing import FakeKB
 
 DOC = parse_doc(
     "e001-review-1",
@@ -117,32 +117,6 @@ def test_exact_filter_fits_the_kb_shape(world: tuple[Org, list[Acl]]) -> None:
             assert op in leaves | {"andAll"}
             if op == "andAll":
                 assert len(arg) == 2 and all(next(iter(g)) in leaves for g in arg)
-
-
-class FakeKB:
-    """Applies filters with kb.matches, except the operators in `ignores`, which it drops the way
-    an unsupported operator may be dropped."""
-
-    def __init__(self, rows: list[dict[str, str]], ignores: frozenset[str] = frozenset()) -> None:
-        self.rows = rows
-        self.ignores = ignores
-
-    def retrieve(
-        self,
-        *,
-        knowledgeBaseId: str,
-        retrievalQuery: dict[str, Any],
-        retrievalConfiguration: dict[str, Any],
-    ) -> dict[str, Any]:
-        search = retrievalConfiguration["vectorSearchConfiguration"]
-        f = search.get("filter")
-        keep = [r for r in self.rows if f is None or next(iter(f)) in self.ignores or matches(f, r)]
-        hits = keep[: search["numberOfResults"]]
-        return {
-            "retrievalResults": [
-                {"score": 1.0, "metadata": {**r, "x-amz-bedrock-kb-chunk-id": "x"}} for r in hits
-            ]
-        }
 
 
 def test_probe_flags_an_ignored_operator(world: tuple[Org, list[Acl]]) -> None:
