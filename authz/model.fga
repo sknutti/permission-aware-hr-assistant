@@ -1,0 +1,27 @@
+model
+  schema 1.1
+
+type document
+  relations
+    define author: [employee]
+    define about_self: [employee]       # the loader writes the subject here if visibility=self
+    define about_mc: [employee]         # ... here if manager_chain
+    define about_hr: [employee]         # ... here if hr_only
+    define about_peer: [employee]       # ... here if peer_shared
+    define can_read_self: about_self
+    define can_read_mc:   about_mc   or chain from about_mc   or hr_partner from about_mc
+    define can_read_hr:   hr_partner from about_hr
+    define can_read_peer: about_peer or chain from about_peer or hr_partner from about_peer or peer from about_peer
+    define viewer: author or can_read_self or can_read_mc or can_read_hr or can_read_peer
+
+type employee
+  relations
+    define manager: [employee]                    # tuple: employee:e017#manager@employee:e005
+    define chain: manager or chain from manager   # manager, their manager, ... (transitive)
+    define hr_partner: [employee]
+    define peer_group: [peer_group]
+    define peer: member from peer_group           # everyone in my peer group
+
+type peer_group
+  relations
+    define member: [employee]

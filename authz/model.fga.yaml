@@ -1,0 +1,28 @@
+model_file: ./model.fga
+tuples:
+  - {user: employee:e2, relation: manager,    object: employee:e1}
+  - {user: employee:e3, relation: manager,    object: employee:e2}
+  - {user: employee:h1, relation: hr_partner, object: employee:e1}
+  - {user: employee:e1, relation: about_mc,   object: document:d1}
+  - {user: employee:e1, relation: about_hr,   object: document:d2}
+  - {user: peer_group:p1, relation: peer_group, object: employee:e1}
+  - {user: employee:e1, relation: member, object: peer_group:p1}
+  - {user: employee:e1, relation: about_self, object: document:d3}
+  - {user: employee:e1, relation: about_peer, object: document:d4}
+  - {user: employee:e4, relation: member, object: peer_group:p1}
+  - {user: employee:e9, relation: author, object: document:d2}
+tests:
+  - name: smoke
+    check:
+      - {user: employee:e3, object: document:d1, assertions: {viewer: true}}   # skip-level
+      - {user: employee:h1, object: document:d1, assertions: {viewer: true}}
+      - {user: employee:e1, object: document:d2, assertions: {viewer: false}}  # hr_only hides the subject
+      - {user: employee:h1, object: document:d2, assertions: {viewer: true}}
+      - {user: employee:e2, object: document:d2, assertions: {viewer: false}}
+      - {user: employee:e1, object: document:d3, assertions: {viewer: true}}
+      - {user: employee:e2, object: document:d4, assertions: {viewer: true}}
+      - {user: employee:h1, object: document:d4, assertions: {viewer: true}}
+      - {user: employee:e4, object: document:d4, assertions: {viewer: true}}
+      - {user: employee:e4, object: document:d1, assertions: {viewer: false}}
+      - {user: employee:e4, object: document:d2, assertions: {viewer: false}}
+      - {user: employee:e9, object: document:d2, assertions: {viewer: true}}
