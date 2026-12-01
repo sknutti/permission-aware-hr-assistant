@@ -152,6 +152,7 @@ class Hit(Frozen):
     doc_id: str
     score: float
     metadata: dict[str, str]  # our sidecar's attributes (the KB's own x-amz-* keys dropped)
+    text: str = ""  # the chunk; never printed by the probe or spot-check reports
 
 
 def retrieve(
@@ -163,7 +164,7 @@ def retrieve(
     n: int = 10,
     search_type: SearchType | None = None,
 ) -> list[Hit]:
-    """Top-n chunks for the query. Returns ids and metadata only, never the chunk text."""
+    """Top-n chunks for the query, with their text and metadata."""
     search: dict[str, Any] = {"numberOfResults": n}
     if filter is not None:
         search["filter"] = filter
@@ -178,6 +179,12 @@ def retrieve(
     for r in response["retrievalResults"]:
         meta = {k: str(v) for k, v in r["metadata"].items() if not k.startswith("x-amz-")}
         hits.append(
-            Hit(chunk_id=meta["chunk_id"], doc_id=meta["doc_id"], score=r["score"], metadata=meta)
+            Hit(
+                chunk_id=meta["chunk_id"],
+                doc_id=meta["doc_id"],
+                score=r["score"],
+                metadata=meta,
+                text=r.get("content", {}).get("text", ""),
+            )
         )
     return hits

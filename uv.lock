@@ -916,6 +916,7 @@ name = "retrieval"
 version = "0.1.0"
 source = { editable = "packages/retrieval" }
 dependencies = [
+    { name = "authz" },
     { name = "boto3" },
     { name = "hr-synth" },
     { name = "lancedb" },
@@ -924,6 +925,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
+    { name = "authz", editable = "packages/authz" },
     { name = "boto3", specifier = ">=1.44.6" },
     { name = "hr-synth", editable = "packages/hr-synth" },
     { name = "lancedb", specifier = ">=0.41.0" },

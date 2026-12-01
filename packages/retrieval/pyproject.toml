@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "authz",
     "boto3>=1.44.6",
     "hr-synth",
     "lancedb>=0.41.0",
@@ -22,4 +23,5 @@ requires = ["uv_build>=0.13.8,<0.14.0"]
 build-backend = "uv_build"
 
 [tool.uv.sources]
+authz = { workspace = true }
 hr-synth = { workspace = true }

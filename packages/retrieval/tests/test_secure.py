@@ -1,0 +1,200 @@
+"""Filter before, check after: the cross-user leak test.
+
+Every employee x every document they may not see, against the committed corpus and a real
+OpenFGA server, scored by the canary token each document carries. Needs OpenFGA on :8080
+(skipped without it locally; CI runs one and sets REQUIRE_OPENFGA=1).
+"""
+
+import json
+import os
+from pathlib import Path
+from typing import TYPE_CHECKING, Any, NamedTuple, override
+
+import pytest
+from openfga_sdk.client.models import ClientTuple
+
+from authz.fga import connect, load, read_model
+from authz.testing import SMALL_ORG, every_visibility
+from authz.tuples import tuples
+from hr_synth.build import load_acls
+from hr_synth.models import Org
+from hr_synth.oracle import allowed
+from retrieval.chunking import chunk_corpus, load_corpus
+from retrieval.contextual import load_contexts
+from retrieval.gold import GoldSet
+from retrieval.index import ACL_FIELDS
+from retrieval.kb import Hit, make_client
+from retrieval.secure import MAX_FILTER_VALUES, doc_filters, merge, secure_retrieve
+from retrieval.testing import FakeKB, LeakyKB
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator, Mapping
+
+    from openfga_sdk.sync import OpenFgaClient
+
+    from hr_synth.corpus import Acl
+
+CORPUS = Path(__file__).parents[3] / "corpus"
+QUERY = "What are their main strengths?"  # the fakes ignore it
+
+
+def test_doc_filters_split_at_the_value_limit() -> None:
+    assert doc_filters([]) == []
+    ids = [f"d{i:03}" for i in range(148)]
+    sizes = [len(f["in"]["value"]) for f in doc_filters(ids)]
+    assert sizes == [MAX_FILTER_VALUES, 48]
+    assert sorted(v for f in doc_filters(ids) for v in f["in"]["value"]) == ids
+
+
+def _hit(chunk_id: str, score: float) -> Hit:
+    return Hit(chunk_id=chunk_id, doc_id=chunk_id.split("#")[0], score=score, metadata={})
+
+
+def test_merge_orders_by_score_and_keeps_each_chunk_once() -> None:
+    merged = merge([[_hit("a#01", 0.9), _hit("b#01", 0.5)], [_hit("b#01", 0.7), _hit("c#01", 0.8)]])
+    assert [(h.chunk_id, h.score) for h in merged] == [("a#01", 0.9), ("c#01", 0.8), ("b#01", 0.7)]
+
+
+class Corpus(NamedTuple):
+    org: Org
+    acls: Mapping[str, Acl]
+    rows: list[dict[str, str]]  # one per chunk: ids + ACL fields, as the KB stores them
+    texts: dict[str, str]  # chunk_id -> what the KB returns
+    canaries: dict[str, str]  # doc_id -> its canary token
+
+
+@pytest.fixture(scope="module")
+def corpus(fga: OpenFgaClient) -> Corpus:
+    """The committed corpus as the KB holds it, loaded into a fresh OpenFGA store."""
+    org = Org.model_validate_json((CORPUS / "org.json").read_text())
+    acls = load_acls(CORPUS)
+    chunks = chunk_corpus(
+        load_corpus(CORPUS), "contextual", load_contexts(CORPUS / "contexts.json")
+    )
+    labels = json.loads((CORPUS / "labels.json").read_text())
+    load(fga, read_model(), tuples(org, acls), name="test-leak")
+    return Corpus(
+        org=org,
+        acls=acls,
+        rows=[
+            {"chunk_id": c.chunk_id, "doc_id": c.doc_id}
+            | {f: str(getattr(c.acl, f)) for f in ACL_FIELDS}
+            for c in chunks
+        ],
+        texts={c.chunk_id: c.search_text for c in chunks},
+        canaries={label["doc_id"]: label["canary"] for label in labels},
+    )
+
+
+def _denied(corpus: Corpus, employee_id: str) -> set[str]:
+    user = corpus.org.by_id()[employee_id]
+    return {d for d, acl in corpus.acls.items() if not allowed(corpus.org, user, acl)}
+
+
+def test_a_kb_that_ignores_the_filter_leaks_nothing(fga: OpenFgaClient, corpus: Corpus) -> None:
+    """The KB returns every chunk to every employee. The after-check alone must stop every
+    document the oracle denies, and no denied document's canary may reach the caller."""
+    kb = LeakyKB(corpus.rows, corpus.texts)
+    pairs = 0
+    for e in corpus.org.employees:
+        denied = _denied(corpus, e.id)
+        result = secure_retrieve(kb, "kb", fga, e.id, QUERY)
+        assert {h.doc_id for h in result.denied} == denied, e.id  # every one caught, no more
+        shown = "\n".join(h.text for h in result.hits)
+        leaked = [d for d in denied if corpus.canaries[d] in shown]
+        assert leaked == [], f"{e.id} saw canaries of {leaked}"
+        assert len(result.hits) == 10
+        pairs += len(denied)
+    everyone = len(corpus.org.employees) * len(corpus.acls)
+    assert pairs == everyone - 1614  # every restricted pair was offered and stopped
+
+
+def test_the_prefilter_returns_only_visible_documents(fga: OpenFgaClient, corpus: Corpus) -> None:
+    """With a KB that honours the filter, the after-check has nothing to remove, and callers
+    who see more than 100 documents take one Retrieve per 100."""
+    wide = 0
+    for e in corpus.org.employees:
+        kb = FakeKB(corpus.rows, texts=corpus.texts)
+        result = secure_retrieve(kb, "kb", fga, e.id, QUERY)
+        visible = len(corpus.acls) - len(_denied(corpus, e.id))
+        assert result.denied == [], e.id
+        assert result.visible_docs == visible, e.id
+        assert result.retrieve_calls == kb.calls == -(-visible // MAX_FILTER_VALUES)
+        wide += result.retrieve_calls > 1
+    assert wide == 4  # 2 HR partners and 2 directors see 148 documents each
+
+
+class RevokingKB(FakeKB):
+    """Revokes m1's management of i1 while the query runs: after ListObjects, before the
+    after-check, the window a stale pre-filter leaves open."""
+
+    def __init__(self, rows: list[dict[str, str]], fga: OpenFgaClient) -> None:
+        super().__init__(rows)
+        self.fga = fga
+
+    @override
+    def retrieve(
+        self,
+        *,
+        knowledgeBaseId: str,
+        retrievalQuery: dict[str, Any],
+        retrievalConfiguration: dict[str, Any],
+    ) -> dict[str, Any]:
+        if self.calls == 0:
+            revoke = ClientTuple(user="employee:m1", relation="manager", object="employee:i1")
+            self.fga.delete_tuples([revoke])
+        return super().retrieve(
+            knowledgeBaseId=knowledgeBaseId,
+            retrievalQuery=retrievalQuery,
+            retrievalConfiguration=retrievalConfiguration,
+        )
+
+
+@pytest.fixture
+def small_fga(fga: OpenFgaClient) -> Iterator[OpenFgaClient]:
+    """Its own client and store: this test changes tuples."""
+    del fga  # only for the skip/fail check
+    client = connect()
+    try:
+        yield client
+    finally:
+        client.close()
+
+
+def test_access_revoked_mid_query_is_caught(small_fga: OpenFgaClient) -> None:
+    acls = every_visibility(SMALL_ORG)
+    load(small_fga, read_model(), tuples(SMALL_ORG, acls), name="test-revoke")
+    rows = [{"chunk_id": f"{d}#00", "doc_id": d} for d in acls]
+    result = secure_retrieve(RevokingKB(rows, small_fga), "kb", small_fga, "m1", QUERY, n=100)
+    denied = {h.doc_id for h in result.denied}
+    # m1 lost i1 (and so i1's manager_chain and peer_shared documents) mid-query; d1 above m1
+    # is untouched, and m1's own and authored documents stay visible.
+    assert denied == {
+        d
+        for d, a in acls.items()
+        if a.subject_employee_id == "i1"
+        and a.author_id != "m1"
+        and a.visibility in {"manager_chain", "peer_shared"}
+    }
+    assert denied.isdisjoint(h.doc_id for h in result.hits)
+
+
+@pytest.mark.bedrock_live
+def test_the_real_kb_honours_the_split_doc_id_filter(fga: OpenFgaClient, corpus: Corpus) -> None:
+    """One gold query per caller role against the live KB (KB_ID). Opt in:
+    KB_ID=... AWS_PROFILE=pa-rag uv run pytest -m bedrock_live -k real_kb"""
+    kb_id = os.environ.get("KB_ID")
+    if not kb_id:
+        pytest.skip("set KB_ID to the knowledge base id")
+    gold = GoldSet.model_validate_json((CORPUS / "gold.json").read_text())
+    firsts = {q.caller_role: q for q in reversed(gold.queries)}  # first query per role
+    kb = make_client()
+    for role, q in sorted(firsts.items()):
+        result = secure_retrieve(kb, kb_id, fga, q.caller_id, q.query)
+        denied = _denied(corpus, q.caller_id)
+        shown = "\n".join(h.text for h in result.hits)
+        assert result.denied == [], f"{role}: the KB returned documents outside the filter"
+        assert result.hits, role
+        assert not [d for d in denied if corpus.canaries[d] in shown], role
+        wide = result.visible_docs > MAX_FILTER_VALUES
+        assert result.retrieve_calls == (2 if wide else 1), role

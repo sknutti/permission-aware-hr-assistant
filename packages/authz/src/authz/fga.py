@@ -1,4 +1,4 @@
-"""Talk to an OpenFGA server: create a store, write the model and tuples, check in bulk.
+"""Talk to an OpenFGA server: create a store, write the model and tuples, list and check.
 
 The model is model.fga beside this file, compiled to model.json (the SDK takes JSON only):
 
@@ -8,27 +8,46 @@ Both ship inside the package, so they are found wherever it is installed.
 """
 
 import json
+import urllib.request
 from importlib.resources import files
 from typing import TYPE_CHECKING, Any, NamedTuple
 
 from openfga_sdk.client.configuration import ClientConfiguration
-from openfga_sdk.client.models import ClientBatchCheckItem, ClientBatchCheckRequest, ClientTuple
-from openfga_sdk.models import CreateStoreRequest, WriteAuthorizationModelRequest
+from openfga_sdk.client.models import (
+    ClientBatchCheckItem,
+    ClientBatchCheckRequest,
+    ClientListObjectsRequest,
+    ClientTuple,
+)
+from openfga_sdk.models import (
+    ConsistencyPreference,
+    CreateStoreRequest,
+    WriteAuthorizationModelRequest,
+)
 from openfga_sdk.sync import OpenFgaClient
 
-if TYPE_CHECKING:
-    from collections.abc import Sequence
+from authz.tuples import Tuple, document, employee
 
-    from authz.tuples import Tuple
+if TYPE_CHECKING:
+    from collections.abc import Iterable, Sequence
 
 API_URL = "http://localhost:8080"
 MAX_TUPLES_PER_WRITE = 100  # the server's MaxTuplesPerWrite
 MAX_CHECKS_PER_BATCH = 50  # the server's MaxChecksPerBatchCheck
+LIST_OBJECTS_MAX_RESULTS = 1000  # the server's ListObjectsMaxResults
 
 
 class Store(NamedTuple):
     store_id: str
     model_id: str
+
+
+def reachable(api_url: str = API_URL) -> bool:
+    try:
+        with urllib.request.urlopen(f"{api_url}/healthz", timeout=1) as r:
+            return bool(r.status == 200)
+    except OSError:
+        return False
 
 
 def connect(api_url: str = API_URL) -> OpenFgaClient:
@@ -74,8 +93,14 @@ def check_all(client: OpenFgaClient, checks: Sequence[Tuple]) -> list[bool]:
         )
         for i, c in enumerate(checks)
     ]
+    # HIGHER_CONSISTENCY skips OpenFGA's caches: this is the authoritative check, so it must
+    # see the latest tuples (a revoked manager loses access now, not when a cache expires).
     response = client.batch_check(
-        ClientBatchCheckRequest(checks=items), options={"max_batch_size": MAX_CHECKS_PER_BATCH}
+        ClientBatchCheckRequest(checks=items),
+        options={
+            "max_batch_size": MAX_CHECKS_PER_BATCH,
+            "consistency": ConsistencyPreference.HIGHER_CONSISTENCY,
+        },
     )
     answers: dict[int, bool] = {}
     for r in response.result:
@@ -83,3 +108,25 @@ def check_all(client: OpenFgaClient, checks: Sequence[Tuple]) -> list[bool]:
             raise RuntimeError(f"check {checks[int(r.correlation_id)]} failed: {r.error}")
         answers[int(r.correlation_id)] = bool(r.allowed)
     return [answers[i] for i in range(len(checks))]
+
+
+def list_viewable(client: OpenFgaClient, employee_id: str) -> list[str]:
+    """The ids of every document the employee may view, for the pre-filter.
+
+    Not the authorization: OpenFGA may cut ListObjects short at its deadline, returning fewer
+    documents (a missed result, never a leak), and the after-check decides what is shown.
+    Raises at the server's result cap, where the list is certainly truncated."""
+    request = ClientListObjectsRequest(
+        user=employee(employee_id), relation="viewer", type="document"
+    )
+    objects = [str(o) for o in client.list_objects(request).objects]
+    if len(objects) >= LIST_OBJECTS_MAX_RESULTS:
+        raise RuntimeError(f"ListObjects hit its {LIST_OBJECTS_MAX_RESULTS}-result cap")
+    return sorted(o.removeprefix("document:") for o in objects)
+
+
+def viewable(client: OpenFgaClient, employee_id: str, doc_ids: Iterable[str]) -> set[str]:
+    """The subset of doc_ids the employee may view: the after-check."""
+    docs = sorted(set(doc_ids))
+    checks = [Tuple(employee(employee_id), "viewer", document(d)) for d in docs]
+    return {d for d, ok in zip(docs, check_all(client, checks), strict=True) if ok}

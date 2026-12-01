@@ -5,11 +5,14 @@ import hashlib
 import io
 import json
 import math
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from hr_synth.models import Employee, Org, Role, Team
 from retrieval.embed import DIMENSIONS, TITAN_V2
 from retrieval.kb import matches
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
 
 
 class FakeTitan:
@@ -59,11 +62,18 @@ class FakeReranker:
 
 class FakeKB:
     """Applies filters with kb.matches, except the operators in `ignores`, which it drops the way
-    an unsupported operator may be dropped."""
+    an unsupported operator may be dropped. `texts` maps chunk_id to the text it returns."""
 
-    def __init__(self, rows: list[dict[str, str]], ignores: frozenset[str] = frozenset()) -> None:
+    def __init__(
+        self,
+        rows: list[dict[str, str]],
+        ignores: frozenset[str] = frozenset(),
+        texts: Mapping[str, str] | None = None,
+    ) -> None:
         self.rows = rows
         self.ignores = ignores
+        self.texts = texts or {}
+        self.calls = 0
 
     def retrieve(
         self,
@@ -72,13 +82,19 @@ class FakeKB:
         retrievalQuery: dict[str, Any],
         retrievalConfiguration: dict[str, Any],
     ) -> dict[str, Any]:
+        self.calls += 1
         search = retrievalConfiguration["vectorSearchConfiguration"]
         f = search.get("filter")
         keep = [r for r in self.rows if f is None or next(iter(f)) in self.ignores or matches(f, r)]
         hits = keep[: search["numberOfResults"]]
         return {
             "retrievalResults": [
-                {"score": 1.0, "metadata": {**r, "x-amz-bedrock-kb-chunk-id": "x"}} for r in hits
+                {
+                    "score": 1.0,
+                    "content": {"text": self.texts.get(r["chunk_id"], "")},
+                    "metadata": {**r, "x-amz-bedrock-kb-chunk-id": "x"},
+                }
+                for r in hits
             ]
         }
 
@@ -108,3 +124,30 @@ TINY_ORG = Org(
         _emp("i2", "ic", "m1", "h1"),
     ),
 )
+
+
+class LeakyKB:
+    """The worst KB: ignores the filter and the result cap and returns every chunk, best
+    score first in row order. Whatever reaches the caller got there past the after-check."""
+
+    def __init__(self, rows: list[dict[str, str]], texts: Mapping[str, str]) -> None:
+        self.rows = rows
+        self.texts = texts
+
+    def retrieve(
+        self,
+        *,
+        knowledgeBaseId: str,
+        retrievalQuery: dict[str, Any],
+        retrievalConfiguration: dict[str, Any],
+    ) -> dict[str, Any]:
+        return {
+            "retrievalResults": [
+                {
+                    "score": 1.0 - i / len(self.rows),
+                    "content": {"text": self.texts[r["chunk_id"]]},
+                    "metadata": r,
+                }
+                for i, r in enumerate(self.rows)
+            ]
+        }
