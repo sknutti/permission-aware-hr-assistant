@@ -183,8 +183,8 @@ def test_access_revoked_mid_query_is_caught(small_fga: OpenFgaClient) -> None:
 def test_the_real_kb_honours_the_split_doc_id_filter(fga: OpenFgaClient, corpus: Corpus) -> None:
     """One gold query per caller role against the live KB (KB_ID). Opt in:
     KB_ID=... AWS_PROFILE=pa-rag uv run pytest -m bedrock_live -k real_kb"""
-    kb_id = os.environ.get("KB_ID")
-    if not kb_id:
+    kb_id = os.environ.get("KB_ID", "")
+    if kb_id == "":
         pytest.skip("set KB_ID to the knowledge base id")
     gold = GoldSet.model_validate_json((CORPUS / "gold.json").read_text())
     firsts = {q.caller_role: q for q in reversed(gold.queries)}  # first query per role
