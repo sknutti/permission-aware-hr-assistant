@@ -56,20 +56,24 @@ the org chart into per-document user lists, refreshed only on sync. That is exac
 stale-copy problem the design removes. At most it could replace the pre-filter; the after-check
 against OpenFGA would still be the authorization.
 
-*If pushed:* it would also change retrieval, not just access. A Managed KB uses its own managed
-retrieval and reranker, where ours is the configuration Week 2 measured as best (contextual
-chunks, vector search, no rerank, MRR 0.985); reranking cost our contextual chunks (MRR 0.946).
-([AWS: Managed KB ACLs](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html))
+*If pushed:* it would also change retrieval, not just access. A Managed KB always uses hybrid
+search (semantic-only isn't available) and turns on a managed reranker by default. Week 2
+measured vector search with no rerank as best on our corpus: hybrid added nothing, and reranking
+cut contextual chunks from MRR 0.985 to 0.946.
+([AWS: Managed KB ACLs](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-managed-acl.html),
+[Retrieve](https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html))
 
 ## 5. What do you log?
 
 Decisions and ids, never HR text. Per request: a request id, the caller from the verified token,
 the target employee, how many documents were visible, the Retrieve call count, the returned and
-denied document ids, the cited document ids, and model id, tokens and latency. Not logged: document
-text, prompts, completions, or the query text, which can itself be sensitive ("concerns about
-Priya's delivery"). Bedrock invocation logging stays off, or goes to CloudWatch with a
-data-protection policy, because a log full of prompts is a second copy of the corpus with a
-weaker ACL.
+denied document ids, the cited document ids, and model id, tokens and latency. Never logged:
+document text, the prompt sent to the model, or its completion; Bedrock invocation logging stays
+off, or goes to CloudWatch with a data-protection policy, because a log full of prompts is a
+second copy of the corpus with a weaker ACL. The user's own question is a judgment call, since
+it can be sensitive ("concerns about Priya's delivery") but is needed to debug retrieval: the
+app log keeps only its length and a hash, and the raw text goes to the trace store, with access
+control and short retention.
 
 *If pushed:* any denial in the after-check is a security signal, not noise. With a working
 pre-filter it should be zero, so a nonzero count means either the KB misapplied a filter or
