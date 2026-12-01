@@ -11,6 +11,7 @@ Layout under the output directory:
 import json
 from typing import TYPE_CHECKING
 
+from hr_synth.corpus import Acl
 from hr_synth.models import Frozen
 from hr_synth.render import Doc
 
@@ -118,6 +119,15 @@ def write_doc(out: Path, plan: DocPlan, org: Org, output: RenderedText) -> DocLa
     path.write_text(assemble(plan, org, output))
     path.with_name(path.name + ".metadata.json").write_text(metadata(plan))
     return label(plan, output)
+
+
+def load_acls(corpus: Path) -> dict[str, Acl]:
+    """Every document's ACL, read back from its metadata sidecar, by doc_id."""
+    acls = (
+        Acl.model_validate(json.loads(p.read_text())["metadataAttributes"])
+        for p in sorted((corpus / "docs").glob("*.md.metadata.json"))
+    )
+    return {a.doc_id: a for a in acls}
 
 
 def write_labels(out: Path, new: list[DocLabel]) -> int:
