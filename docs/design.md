@@ -27,7 +27,7 @@ flowchart LR
 
 | Part | Role | Status |
 |---|---|---|
-| OpenFGA | The only source of access decisions | Built; hosting on AWS decided at the start of Week 4 |
+| OpenFGA | The only source of access decisions | Built; on AWS a Lightsail container, Week 4 ([ADR-003](adr-003-openfga-hosting.md)) |
 | Bedrock KB on S3 Vectors | Finds relevant chunks; filtered on `doc_id` | Built ([ADR-002](adr-002-bedrock-kb-vs-pgvector.md)) |
 | `retrieval.secure.secure_retrieve` | Filter before, check after | Built; leak test in CI |
 | FastAPI on Lambda, Cognito | Verified caller identity, the API | Week 4 |
@@ -242,8 +242,6 @@ are never used for authorization. Their documented gaps:
 
 ## Open questions
 
-- **Where OpenFGA runs on AWS.** Leaning toward Fargate with SQLite; managed Auth0 FGA to be
-  priced first. Decided at the start of Week 4.
 - **`ListObjects` limits.** At most 1,000 results within a 3-second deadline on server defaults.
   `list_viewable` fails loudly at the cap rather than truncating. Fine at 148, not at 10,000.
 - **Canary coverage.** Only the chunk holding a document's `Reference:` line carries its canary,
