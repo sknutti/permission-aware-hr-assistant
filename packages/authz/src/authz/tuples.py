@@ -37,6 +37,7 @@ def document(doc_id: str) -> str:
 def org_tuples(org: Org) -> Iterable[Tuple]:
     for e in org.employees:
         me = employee(e.id)
+        yield Tuple(me, "itself", me)  # OpenFGA can't compare users; can_summarize needs this
         if e.reports_to is not None:
             yield Tuple(employee(e.reports_to), "manager", me)
         if e.hr_partner_id is not None:

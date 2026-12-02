@@ -77,12 +77,20 @@ type employee
     define chain: manager or chain from manager   # every manager above, transitively
     define hr_partner: [employee]
     define peer: member from peer_group
+    define itself: [employee]                     # one tuple per employee: e017#itself@e017
+    define can_summarize: itself or chain or hr_partner
 
 type document
   relations
     define can_read_mc: about_mc or chain from about_mc or hr_partner from about_mc
     define viewer: author or can_read_self or can_read_mc or can_read_hr or can_read_peer
 ```
+
+Who may *ask* for a summary is a separate, narrower rule: `can_summarize` allows the employee,
+their manager chain and their HR partner. A peer may read someone's `peer_shared` feedback but
+gets 403 when asking for a summary of it. The API checks `can_summarize` before any retrieval,
+and what the summary may draw on is still decided per document. OpenFGA cannot compare a user
+with an object, so "the employee themselves" is an `itself` tuple written for every employee.
 
 **Why relationship-based (ReBAC):** the rule is a relationship ("someone above the subject in
 the reporting chain"), not a role or a fixed attribute.
@@ -150,7 +158,7 @@ the last sync. This design takes the index's ACL copy out of the authorization p
 
 OpenFGA is the only place the app reads access from, so its tuples must track the org and the
 documents as they change. Today `authz.fga.load()` builds a fresh store from `org.json` and the
-document metadata (826 tuples). That serves the tests, and a deployed app needs the six rules
+document metadata (886 tuples). That serves the tests, and a deployed app needs the six rules
 below. The reconcile job is built in Week 4; hosting is decided at the start of Week 4.
 
 1. **Sources of truth.**

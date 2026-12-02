@@ -21,6 +21,8 @@ type employee
     define hr_partner: [employee]
     define peer_group: [peer_group]
     define peer: member from peer_group           # everyone in my peer group
+    define itself: [employee]                     # tuple: employee:e017#itself@employee:e017
+    define can_summarize: itself or chain or hr_partner  # may request a summary of my feedback
 
 type peer_group
   relations

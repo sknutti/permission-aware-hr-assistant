@@ -43,6 +43,10 @@ jobs:
         run: >-
           uv run --isolated --no-dev --package authz python -c
           "import authz.cli, authz.fga, authz.testing"
+      - name: Import api without dev dependencies
+        run: >-
+          uv run --isolated --no-dev --package api python -c
+          "import api.app, api.identity"
 
   terraform:
     runs-on: ubuntu-latest

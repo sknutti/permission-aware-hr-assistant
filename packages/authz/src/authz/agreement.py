@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, NamedTuple
 
 from authz.fga import check_all
 from authz.tuples import Tuple, document, employee
-from hr_synth.oracle import allowed
+from hr_synth.oracle import allowed, may_summarize
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -25,6 +25,13 @@ class Disagreement(NamedTuple):
     oracle: bool
     fga: bool
     visibility: str
+
+
+class SummaryDisagreement(NamedTuple):
+    user_id: str
+    subject_id: str
+    oracle: bool
+    fga: bool
 
 
 class Agreement(NamedTuple):
@@ -44,3 +51,15 @@ def agreement(client: OpenFgaClient, org: Org, acls: Mapping[str, Acl]) -> Agree
         if want != have
     ]
     return Agreement(len(pairs), sum(expected), disagreements)
+
+
+def summary_agreement(client: OpenFgaClient, org: Org) -> list[SummaryDisagreement]:
+    """Every employee x employee pair where OpenFGA's `can_summarize` differs from the oracle."""
+    pairs = [(u.id, s.id) for u in org.employees for s in org.employees]
+    checks = [Tuple(employee(u), "can_summarize", employee(s)) for u, s in pairs]
+    got = check_all(client, checks)
+    return [
+        SummaryDisagreement(u, s, want, have)
+        for (u, s), have in zip(pairs, got, strict=True)
+        if (want := may_summarize(org, u, s)) != have
+    ]

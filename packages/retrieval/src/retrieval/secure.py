@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING
 
 from authz.fga import list_viewable, viewable
 from hr_synth.models import Frozen
-from retrieval.kb import Hit, in_, retrieve
+from retrieval.kb import Hit, and_all, equals, in_, retrieve
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -36,12 +36,17 @@ class SecureResult(Frozen):
     retrieve_calls: int
 
 
-def doc_filters(doc_ids: Sequence[str]) -> list[Filter]:
-    """`doc_id in [...]` filters of at most MAX_FILTER_VALUES ids each."""
-    return [
+def doc_filters(doc_ids: Sequence[str], subject_id: str | None = None) -> list[Filter]:
+    """`doc_id in [...]` filters of at most MAX_FILTER_VALUES ids each, narrowed to documents
+    about one employee when subject_id is given."""
+    groups = [
         in_("doc_id", doc_ids[i : i + MAX_FILTER_VALUES])
         for i in range(0, len(doc_ids), MAX_FILTER_VALUES)
     ]
+    if subject_id is None:
+        return groups
+    about = equals("subject_employee_id", subject_id)
+    return [and_all(g, about) for g in groups]
 
 
 def merge(groups: Sequence[Sequence[Hit]]) -> list[Hit]:
@@ -60,10 +65,16 @@ def secure_retrieve(
     employee_id: str,
     query: str,
     n: int = 10,
+    subject_id: str | None = None,
 ) -> SecureResult:
+    """subject_id narrows the search to documents about that employee. That is relevance,
+    not authorization: the subject comes from the KB's metadata, so a hit about someone else
+    is dropped here as well, and the after-check still decides what the caller may see."""
     visible = list_viewable(fga, employee_id)
-    filters = doc_filters(visible)
+    filters = doc_filters(visible, subject_id)
     hits = merge([retrieve(kb, kb_id, query, filter=f, n=n) for f in filters])
+    if subject_id is not None:
+        hits = [h for h in hits if h.metadata.get("subject_employee_id") == subject_id]
     # Check every returned document, not just the top n: a denied chunk must not take a slot
     # from an allowed one, and every denial is reported.
     ok = viewable(fga, employee_id, {h.doc_id for h in hits})

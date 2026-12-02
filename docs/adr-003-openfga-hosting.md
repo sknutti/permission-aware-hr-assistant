@@ -25,7 +25,7 @@ the deployed Lambda needs one it can call over the network. Our constraints:
   endpoints with IAM.
 - **The design's guarantees:** the after-check reads at `HIGHER_CONSISTENCY`, and access revoked
   mid-request is caught (`test_access_revoked_mid_query_is_caught`).
-- **Scale:** 60 employees, 296 documents, 826 tuples.
+- **Scale:** 60 employees, 296 documents, 886 tuples.
 
 ## Options
 

@@ -48,3 +48,15 @@ def allowed(org: Org, user: Employee, doc: Acl) -> bool:
         case "peer_shared":
             is_peer = user.peer_group == subject.peer_group
             return is_subject or in_chain or is_hr_partner or is_peer
+
+
+def may_summarize(org: Org, user_id: str, subject_id: str) -> bool:
+    """Who may ask for a summary of an employee's feedback: the employee, anyone above them,
+    and their HR partner. Peers may read peer_shared documents but may not ask for a summary.
+    What the summary may draw on is still decided per document by `allowed`."""
+    subject = org.by_id()[subject_id]
+    return (
+        user_id == subject.id
+        or user_id == subject.hr_partner_id
+        or user_id in manager_chain(org, subject.id)
+    )

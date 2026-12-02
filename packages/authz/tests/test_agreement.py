@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, Any
 
 import pytest
 
-from authz.agreement import agreement
+from authz.agreement import agreement, summary_agreement
 from authz.fga import load, read_model
 from authz.testing import SMALL_ORG, every_visibility
 from authz.tuples import tuples
@@ -29,6 +29,7 @@ def test_small_org_agrees_on_every_pair(fga: OpenFgaClient) -> None:
     result = agreement(fga, SMALL_ORG, acls)
     assert result.disagreements == []
     assert 0 < result.allowed < result.pairs  # some yes, some no: not vacuous
+    assert summary_agreement(fga, SMALL_ORG) == []
 
 
 def _without_peer_term(model: dict[str, Any]) -> dict[str, Any]:
@@ -61,6 +62,7 @@ def test_corpus_agrees_on_every_pair(fga: OpenFgaClient) -> None:
     result = agreement(fga, org, acls)
     assert result.pairs == len(org.employees) * len(acls)
     assert result.disagreements == []
+    assert summary_agreement(fga, org) == []
 
 
 @pytest.mark.skipif(shutil.which("fga") is None, reason="fga CLI not installed")

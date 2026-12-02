@@ -25,7 +25,8 @@ def test_org_tuples_follow_the_employee_records() -> None:
         e.hr_partner_id is not None for e in SMALL_ORG.employees
     )
     # Peer groups need both directions: employee -> group (tupleset) and group -> member.
-    assert by_relation["peer_group"] == by_relation["member"] == people
+    assert by_relation["peer_group"] == by_relation["member"] == by_relation["itself"] == people
+    assert Tuple("employee:i1", "itself", "employee:i1") in ts
     assert Tuple("employee:m1", "manager", "employee:i1") in ts
     assert Tuple("employee:d1", "manager", "employee:m1") in ts
     assert Tuple("employee:i1", "member", "peer_group:team-t1") in ts

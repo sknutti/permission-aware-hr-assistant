@@ -46,6 +46,14 @@ def test_doc_filters_split_at_the_value_limit() -> None:
     assert sorted(v for f in doc_filters(ids) for v in f["in"]["value"]) == ids
 
 
+def test_doc_filters_narrow_each_group_to_the_subject() -> None:
+    ids = [f"d{i:03}" for i in range(148)]
+    filters = doc_filters(ids, subject_id="e017")
+    assert len(filters) == 2
+    for f, group in zip(filters, doc_filters(ids), strict=True):
+        assert f == {"andAll": [group, {"equals": {"key": "subject_employee_id", "value": "e017"}}]}
+
+
 def _hit(chunk_id: str, score: float) -> Hit:
     return Hit(chunk_id=chunk_id, doc_id=chunk_id.split("#")[0], score=score, metadata={})
 
@@ -198,3 +206,20 @@ def test_the_real_kb_honours_the_split_doc_id_filter(fga: OpenFgaClient, corpus:
         assert not [d for d in denied if corpus.canaries[d] in shown], role
         wide = result.visible_docs > MAX_FILTER_VALUES
         assert result.retrieve_calls == (2 if wide else 1), role
+
+
+def test_a_subject_search_returns_only_that_subjects_visible_documents(
+    fga: OpenFgaClient, corpus: Corpus
+) -> None:
+    """m1-style callers asking about one report: every hit is about that report and visible,
+    even from a KB that ignores the filter."""
+    for e in corpus.org.employees:
+        if e.reports_to is None:
+            continue
+        boss = e.reports_to
+        for kb in (FakeKB(corpus.rows), LeakyKB(corpus.rows, corpus.texts)):
+            result = secure_retrieve(kb, "kb", fga, boss, QUERY, n=100, subject_id=e.id)
+            shown = {h.doc_id for h in result.hits}
+            assert shown, (boss, e.id)
+            assert all(corpus.acls[d].subject_employee_id == e.id for d in shown)
+            assert shown.isdisjoint(_denied(corpus, boss))

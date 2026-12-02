@@ -130,3 +130,10 @@ def viewable(client: OpenFgaClient, employee_id: str, doc_ids: Iterable[str]) ->
     docs = sorted(set(doc_ids))
     checks = [Tuple(employee(employee_id), "viewer", document(d)) for d in docs]
     return {d for d, ok in zip(docs, check_all(client, checks), strict=True) if ok}
+
+
+def can_summarize(client: OpenFgaClient, user_id: str, subject_id: str) -> bool:
+    """May the user ask for a summary of the subject's feedback? Read at higher consistency,
+    like every authorization check."""
+    (ok,) = check_all(client, [Tuple(employee(user_id), "can_summarize", employee(subject_id))])
+    return ok

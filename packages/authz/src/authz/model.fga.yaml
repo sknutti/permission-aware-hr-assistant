@@ -26,3 +26,16 @@ tests:
       - {user: employee:e4, object: document:d1, assertions: {viewer: false}}
       - {user: employee:e4, object: document:d2, assertions: {viewer: false}}
       - {user: employee:e9, object: document:d2, assertions: {viewer: true}}
+  - name: can_summarize
+    tuples:
+      - {user: employee:e1, relation: itself, object: employee:e1}
+      - {user: employee:e4, relation: itself, object: employee:e4}
+    check:
+      - {user: employee:e1, object: employee:e1, assertions: {can_summarize: true}}   # self
+      - {user: employee:e2, object: employee:e1, assertions: {can_summarize: true}}   # manager
+      - {user: employee:e3, object: employee:e1, assertions: {can_summarize: true}}   # skip-level
+      - {user: employee:h1, object: employee:e1, assertions: {can_summarize: true}}   # HR partner
+      - {user: employee:e4, object: employee:e1, assertions: {can_summarize: false}}  # peer
+      - {user: employee:e9, object: employee:e1, assertions: {can_summarize: false}}  # author, unrelated
+      - {user: employee:e1, object: employee:e2, assertions: {can_summarize: false}}  # not upward
+      - {user: employee:e1, object: employee:e4, assertions: {can_summarize: false}}  # not a peer

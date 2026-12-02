@@ -5,6 +5,7 @@ members = ["packages/*"]
 dev = [
     "boto3-stubs-lite[bedrock-runtime]>=1.44.6",
     "botocore[crt]>=1.44.6",
+    "httpx2>=2.17.0",
     "pyarrow-stubs>=20.0.0.20260819",
     "pyright",
     "pytest",
@@ -26,7 +27,7 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "ANN", "TC"]
 runtime-evaluated-base-classes = ["pydantic.BaseModel", "hr_synth.models.Frozen"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["authz", "hr_synth", "retrieval"]
+known-first-party = ["api", "authz", "hr_synth", "retrieval"]
 
 [tool.ty.environment]
 python-version = "3.14"
