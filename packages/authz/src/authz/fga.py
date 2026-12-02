@@ -19,6 +19,7 @@ from openfga_sdk.client.models import (
     ClientListObjectsRequest,
     ClientTuple,
 )
+from openfga_sdk.credentials import CredentialConfiguration, Credentials
 from openfga_sdk.models import (
     ConsistencyPreference,
     CreateStoreRequest,
@@ -51,8 +52,15 @@ def reachable(api_url: str = API_URL) -> bool:
         return False
 
 
-def connect(api_url: str = API_URL) -> OpenFgaClient:
-    return OpenFgaClient(ClientConfiguration(api_url=api_url))
+def connect(api_url: str = API_URL, api_token: str = "") -> OpenFgaClient:
+    """A client for the server at api_url. api_token is the preshared key a deployed server
+    requires (ADR-003), sent as a bearer token; empty for the local server, which needs none."""
+    credentials = (
+        Credentials(method="api_token", configuration=CredentialConfiguration(api_token=api_token))
+        if api_token
+        else None
+    )
+    return OpenFgaClient(ClientConfiguration(api_url=api_url, credentials=credentials))
 
 
 def read_model() -> dict[str, Any]:

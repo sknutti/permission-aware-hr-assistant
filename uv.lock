@@ -12,7 +12,7 @@ members = [
 
 [manifest.dependency-groups]
 dev = [
-    { name = "boto3-stubs-lite", extras = ["bedrock-runtime"], specifier = ">=1.44.6" },
+    { name = "boto3-stubs-lite", extras = ["bedrock-runtime", "cognito-idp", "ssm"], specifier = ">=1.44.6" },
     { name = "botocore", extras = ["crt"], specifier = ">=1.44.6" },
     { name = "httpx2", specifier = ">=2.17.0" },
     { name = "pyarrow-stubs", specifier = ">=20.0.0.20260819" },
@@ -182,6 +182,7 @@ source = { editable = "packages/api" }
 dependencies = [
     { name = "authz" },
     { name = "fastapi" },
+    { name = "mangum" },
     { name = "openfga-sdk" },
     { name = "retrieval" },
 ]
@@ -190,6 +191,7 @@ dependencies = [
 requires-dist = [
     { name = "authz", editable = "packages/authz" },
     { name = "fastapi", specifier = ">=0.165.0" },
+    { name = "mangum", specifier = ">=0.22.0" },
     { name = "openfga-sdk", specifier = ">=0.10.6" },
     { name = "retrieval", editable = "packages/retrieval" },
 ]
@@ -275,6 +277,12 @@ wheels = [
 [package.optional-dependencies]
 bedrock-runtime = [
     { name = "mypy-boto3-bedrock-runtime" },
+]
+cognito-idp = [
+    { name = "mypy-boto3-cognito-idp" },
+]
+ssm = [
+    { name = "mypy-boto3-ssm" },
 ]
 
 [[package]]
@@ -537,6 +545,18 @@ wheels = [
 ]
 
 [[package]]
+name = "mangum"
+version = "0.22.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/82/c8/1579c705908d02a4526a748e8d0f0419151d4498c59033840f5df3a14822/mangum-0.22.0.tar.gz", hash = "sha256:701936891aaed8ed66479b871c2bda87ba288fd01c7d5dd6ba6c8e9ba1c239d1", size = 118290, upload-time = "2026-08-22T12:54:48.396Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ca/a2/21ee5d457ae79a2587ff0d4652990670b7cac84ba0eaab6e6865a3bd2515/mangum-0.22.0-py3-none-any.whl", hash = "sha256:a0595e3cc7a8091b22d8b3997bab5b2ad6aae7a5e40865e19c2015f5c959a93b", size = 17143, upload-time = "2026-08-22T12:54:46.924Z" },
+]
+
+[[package]]
 name = "multidict"
 version = "7.2.1"
 source = { registry = "https://pypi.org/simple" }
@@ -638,6 +658,24 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d6/3b/75f2d8a617be76bc1052d223ef616fec5dc4f69b663b704a96a0207bc7dc/mypy_boto3_bedrock_runtime-1.44.0.tar.gz", hash = "sha256:e0ac6448e60c3be446681b992fb38aae548ee2e4edb74bfb2bc6660b285862d1", size = 31678, upload-time = "2026-11-10T21:49:52.471Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/f9/1c/765420a8b965f77284d9054cae07dc75c24c3e5ccf22630268e81a3b1db6/mypy_boto3_bedrock_runtime-1.44.0-py3-none-any.whl", hash = "sha256:f40c0da41a6e8e17902e5f0174dc5e68bb411197a0d12bf8a14aa4cbd8d25213", size = 37968, upload-time = "2026-11-10T21:49:50.766Z" },
+]
+
+[[package]]
+name = "mypy-boto3-cognito-idp"
+version = "1.44.7"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/92/aa/36f0af7b4e1932afefa6d990a549c7066bf95784a88a7f58af93b9c27d42/mypy_boto3_cognito_idp-1.44.7.tar.gz", hash = "sha256:a83cea3414bac9a47b8680d4e8d0add78099dbf9e959ef938290a900db810847", size = 62541, upload-time = "2026-11-19T23:47:13.023Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/be/76/b05323479355bdbbdbf442e181b234c74d72d016042f1349ac3b9e29faca/mypy_boto3_cognito_idp-1.44.7-py3-none-any.whl", hash = "sha256:0448b93e24c3b7de485e2b5ceeb5f4cd6322facd3e6e06fb8a5c05449ca41433", size = 69451, upload-time = "2026-11-19T23:47:11.156Z" },
+]
+
+[[package]]
+name = "mypy-boto3-ssm"
+version = "1.44.8"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/91/49/f09970adbc644a29c386d80faeb8f9ad22b86ee789aa092e04c70d88c622/mypy_boto3_ssm-1.44.8.tar.gz", hash = "sha256:ba457ff145015694e53f09e6a13140dd21c134688cb8246e7814ae48b7f83589", size = 99446, upload-time = "2026-11-20T21:39:06.675Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/31/ed/9899d61f420538f9fd9dacb0130498f1d3c7ce113a2f2be68e931ec5fd88/mypy_boto3_ssm-1.44.8-py3-none-any.whl", hash = "sha256:443d1fc3e1f55a7a109d2eb1fe346a0a9fb76b683cc7576406b1836bb55134dd", size = 101082, upload-time = "2026-11-20T21:39:05.181Z" },
 ]
 
 [[package]]

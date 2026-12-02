@@ -66,8 +66,11 @@ Also ruled out:
 
 - **No persistent storage.** Lightsail documents no local-storage guarantee across a restart or
   redeploy, so we assume every restart starts with an empty store. The datastore engine is
-  `sqlite` on the container's disk; it is still labeled beta in the OpenFGA README, and on
-  ephemeral disk it is no more durable than `memory`.
+  `memory`. *Amended 2026-12-02:* this first said `sqlite` on the container's disk. Tested
+  locally, sqlite serves nothing until `openfga migrate` has run ("requires migrations: at
+  revision '0', but requires '4'"), the official image has no shell to run migrate before
+  `run`, and a Lightsail container service has no init step. On ephemeral disk sqlite was no
+  more durable than `memory` anyway, and 886 tuples take a few MB of Nano's 512 MB.
   - **It fails closed.** An empty store has no tuples, so `ListObjects` returns nothing and every
     check is denied. Nobody sees a document they shouldn't; everyone sees nothing until the
     tuples are loaded.

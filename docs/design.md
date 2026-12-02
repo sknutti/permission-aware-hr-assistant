@@ -200,9 +200,13 @@ below.
 
 ## Never let the model decide access
 
-- **Identity comes from the verified token.** The caller is the JWT subject validated by API
-  Gateway, never a field in the request body and never an argument the model produces. This
-  closes the confused-deputy path where injected text asks for someone else's documents.
+- **Identity comes from the verified token.** The caller is the `username` of a Cognito access
+  token validated by API Gateway, never a field in the request body and never an argument the
+  model produces. Users are seeded with their employee id as username, which Cognito never lets
+  change; an ID token (`token_use` "id") gets 401. A custom attribute was rejected: it sits in
+  the ID token only, and users can rewrite their own custom attributes unless the app client
+  forbids it. This closes the confused-deputy path where injected text asks for someone else's
+  documents.
 - **Authorize before augmenting the prompt.** The model only ever sees chunks the caller may
   read, so nothing it is tricked into repeating exceeds the caller's own access.
 - **Citations are checked in code.** Every `doc_id` the model cites must be in the authorized,

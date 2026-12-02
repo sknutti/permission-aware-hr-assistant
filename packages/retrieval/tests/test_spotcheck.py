@@ -5,8 +5,9 @@ import lancedb
 from hr_synth.corpus import Acl
 from retrieval.chunking import Chunk, chunk_contextual, parse_doc
 from retrieval.embed import embed
+from retrieval.filters import ACL_FIELDS
 from retrieval.gold import GoldQuery
-from retrieval.index import ACL_FIELDS, build_table, table_name
+from retrieval.index import build_table, table_name
 from retrieval.lance import vector_search
 from retrieval.spotcheck import pick_queries, spot_check
 from retrieval.testing import TINY_ORG, FakeKB, FakeTitan

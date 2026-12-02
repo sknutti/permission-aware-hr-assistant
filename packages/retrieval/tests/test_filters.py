@@ -8,9 +8,8 @@ from hr_synth.corpus import Acl
 from hr_synth.models import Org
 from hr_synth.oracle import allowed
 from retrieval.chunking import load_corpus
-from retrieval.filters import access_scope, exact_allows, exact_sql, subject_sql
+from retrieval.filters import ACL_FIELDS, access_scope, exact_allows, exact_sql, subject_sql
 from retrieval.gold import GoldSet
-from retrieval.index import ACL_FIELDS
 from retrieval.lance import create_table, scan
 
 CORPUS = Path(__file__).resolve().parents[3] / "corpus"

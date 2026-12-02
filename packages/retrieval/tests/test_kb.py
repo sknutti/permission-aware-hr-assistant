@@ -7,9 +7,8 @@ from hr_synth.corpus import Acl
 from hr_synth.models import Org
 from hr_synth.oracle import allowed
 from retrieval.chunking import chunk_contextual, load_corpus, parse_doc
-from retrieval.filters import access_scope
+from retrieval.filters import ACL_FIELDS, access_scope
 from retrieval.gold import GoldSet
-from retrieval.index import ACL_FIELDS
 from retrieval.kb import METADATA_LIMIT, exact_filter, export_chunks, matches, sidecar
 from retrieval.kb_probe import probe_exact, probe_operators
 from retrieval.testing import FakeKB

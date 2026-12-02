@@ -21,8 +21,8 @@ from hr_synth.models import Org
 from hr_synth.oracle import allowed
 from retrieval.chunking import chunk_corpus, load_corpus
 from retrieval.contextual import load_contexts
+from retrieval.filters import ACL_FIELDS
 from retrieval.gold import GoldSet
-from retrieval.index import ACL_FIELDS
 from retrieval.kb import Hit, make_client
 from retrieval.secure import MAX_FILTER_VALUES, doc_filters, merge, secure_retrieve
 from retrieval.testing import FakeKB, LeakyKB

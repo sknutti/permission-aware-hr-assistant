@@ -22,6 +22,7 @@ import uuid
 from functools import cache
 from typing import TYPE_CHECKING, Annotated
 
+import boto3
 from fastapi import Depends, FastAPI, HTTPException, Path, Request, Response, status
 from fastapi.responses import JSONResponse
 from openfga_sdk.exceptions import ApiException
@@ -30,7 +31,7 @@ from pydantic import BaseModel, Field
 from api.identity import EMPLOYEE_ID, event_field, verified_caller
 from api.summary import Claim
 from api.summary import summarize as cited_summary
-from authz.fga import STORE_NAME, can_summarize, connect
+from authz.fga import API_URL, STORE_NAME, can_summarize, connect
 from authz.reconcile import find_store, latest_model
 from hr_synth.bedrock import make_client as make_converse_client
 from retrieval.kb import make_client
@@ -69,12 +70,23 @@ class SummaryResponse(BaseModel):
 # override them with app.dependency_overrides.
 
 
+def openfga_api_token() -> str:
+    """The deployed OpenFGA server's preshared key, read from the SSM SecureString named in
+    OPENFGA_API_TOKEN_PARAM (ADR-003). Kept out of the Lambda's environment, where anyone who
+    may read the function's configuration would see it. Empty when unset: the local server."""
+    param = os.environ.get("OPENFGA_API_TOKEN_PARAM", "")
+    if param == "":
+        return ""
+    ssm = boto3.client("ssm")
+    return str(ssm.get_parameter(Name=param, WithDecryption=True)["Parameter"]["Value"])
+
+
 @cache
 def fga_client() -> OpenFgaClient:
     """OpenFGA, pointed at the store `authz reconcile` keeps current, found by name (its id
     changes whenever the host restarts), and at that store's latest model. Both are read once
     per process. No store or no model raises, so the request fails with a 500: closed."""
-    client = connect(os.environ.get("OPENFGA_API_URL", "http://localhost:8080"))
+    client = connect(os.environ.get("OPENFGA_API_URL", API_URL), openfga_api_token())
     name = os.environ.get("OPENFGA_STORE_NAME", STORE_NAME)
     store_id = find_store(client, name)
     if store_id is None:

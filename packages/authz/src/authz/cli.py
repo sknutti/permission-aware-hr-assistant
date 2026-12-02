@@ -9,6 +9,7 @@ is drift, for a nightly check.
 """
 
 import argparse
+import os
 from collections import Counter
 from pathlib import Path
 
@@ -58,7 +59,10 @@ def report(r: Reconciled, store: str) -> None:
 def run_reconcile(corpus: Path, api_url: str, store: str, *, dry_run: bool) -> int:
     org = Org.model_validate_json((corpus / "org.json").read_text())
     desired = tuples(org, load_acls(corpus))
-    with connect(api_url) as client:
+    # The deployed server's preshared key, if it needs one: fetch it from SSM into the env,
+    # never onto the command line, e.g.
+    #   OPENFGA_API_TOKEN=$(aws ssm get-parameter --with-decryption ...) uv run authz reconcile
+    with connect(api_url, os.environ.get("OPENFGA_API_TOKEN", "")) as client:
         r = reconcile(client, store, read_model(), desired, dry_run=dry_run)
     report(r, store)
     drifted = bool(r.drift.missing or r.drift.extra or r.new_model)

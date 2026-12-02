@@ -21,3 +21,23 @@ output "knowledge_base_id" {
 output "data_source_id" {
   value = one(aws_bedrockagent_data_source.chunks[*].data_source_id)
 }
+
+output "api_url" {
+  value = aws_apigatewayv2_stage.default.invoke_url
+}
+
+output "user_pool_id" {
+  value = aws_cognito_user_pool.users.id
+}
+
+output "user_pool_client_id" {
+  value = aws_cognito_user_pool_client.web.id
+}
+
+output "openfga_api_url" {
+  value = local.openfga_api_url
+}
+
+output "openfga_token_param" {
+  value = local.floci ? null : local.openfga_token_param
+}

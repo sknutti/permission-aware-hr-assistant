@@ -19,3 +19,15 @@ variable "name" {
   type        = string
   default     = "pa-hr"
 }
+
+variable "openfga_version" {
+  description = "OpenFGA image tag on Lightsail; keep in step with CI's service container."
+  type        = string
+  default     = "v1.23.0"
+}
+
+variable "floci_openfga_url" {
+  description = "The local OpenFGA container, as a Lambda running in Floci's containers sees it."
+  type        = string
+  default     = "http://host.containers.internal:8080"
+}

@@ -1,5 +1,4 @@
-"""Retrieval lab: gold set, chunking, the LanceDB twin and retrieval-eval."""
+"""Retrieval lab: gold set, chunking, the LanceDB twin and retrieval-eval.
 
-from retrieval.cli import main
-
-__all__ = ["main"]
+Imports nothing: the Lambda imports single modules from here, and the CLI (`retrieval.cli`)
+pulls in heavy dependencies it must not load."""

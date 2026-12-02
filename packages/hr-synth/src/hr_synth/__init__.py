@@ -1,5 +1,4 @@
-"""Seeded synthetic org and document corpus generator. Synthetic data only."""
+"""Seeded synthetic org and document corpus generator. Synthetic data only.
 
-from hr_synth.cli import main
-
-__all__ = ["main"]
+Imports nothing: the Lambda imports single modules from here, and the CLI (`hr_synth.cli`)
+pulls in heavy dependencies it must not load."""

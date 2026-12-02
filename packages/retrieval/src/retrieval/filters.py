@@ -27,6 +27,9 @@ if TYPE_CHECKING:
     from hr_synth.corpus import Acl
     from hr_synth.models import Org
 
+# The ACL columns every index stores beside each chunk, filterable: the twin, the KB sidecars.
+ACL_FIELDS = ("subject_employee_id", "author_id", "doc_type", "visibility", "org_unit")
+
 type Prefilter = Literal["none", "subject", "exact"]
 PREFILTERS: tuple[Prefilter, ...] = ("none", "subject", "exact")
 

@@ -16,6 +16,7 @@ from lancedb.index import FTS
 from retrieval.chunking import chunk_corpus, load_corpus
 from retrieval.contextual import load_contexts
 from retrieval.embed import DIMENSIONS, embed
+from retrieval.filters import ACL_FIELDS
 from retrieval.lance import create_table
 
 if TYPE_CHECKING:
@@ -27,7 +28,6 @@ if TYPE_CHECKING:
     from retrieval.embed import InvokeClient
 
 SEARCH_COLUMN = "search_text"  # BM25 (English stemming, stop words removed)
-ACL_FIELDS = ("subject_employee_id", "author_id", "doc_type", "visibility", "org_unit")
 SCHEMA = pa.schema(
     [
         ("chunk_id", pa.string()),

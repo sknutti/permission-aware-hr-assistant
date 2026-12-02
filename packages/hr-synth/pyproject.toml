@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.scripts]
-hr-synth = "hr_synth:main"
+hr-synth = "hr_synth.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.13.8,<0.14.0"]

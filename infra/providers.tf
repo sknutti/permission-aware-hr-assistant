@@ -20,10 +20,16 @@ provider "aws" {
   skip_metadata_api_check     = local.floci
 
   endpoints {
-    s3vectors = local.floci_endpoint
-    s3        = local.floci_endpoint
-    iam       = local.floci_endpoint
-    sts       = local.floci_endpoint
+    s3vectors    = local.floci_endpoint
+    s3           = local.floci_endpoint
+    iam          = local.floci_endpoint
+    sts          = local.floci_endpoint
+    lambda       = local.floci_endpoint
+    apigatewayv2 = local.floci_endpoint
+    cognitoidp   = local.floci_endpoint
+    logs         = local.floci_endpoint
+    ssm          = local.floci_endpoint
+    lightsail    = local.floci_endpoint
   }
 
   default_tags {

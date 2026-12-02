@@ -58,12 +58,15 @@ class FakeLlm:
         return [c.prompt for c in self.calls if c.schema == DocClaims.__name__]
 
 
-def with_event(asgi: ASGIApp, employee_id: str | None) -> ASGIApp:
+def with_event(
+    asgi: ASGIApp, employee_id: str | None, claims: dict[str, str] | None = None
+) -> ASGIApp:
     """The app as Mangum runs it: the Lambda event in the scope, carrying the claims API
-    Gateway's JWT authorizer verified. None means no authorizer claims at all."""
-    authorizer: dict[str, Any] = (
-        {} if employee_id is None else {"jwt": {"claims": {"custom:employee_id": employee_id}}}
-    )
+    Gateway's JWT authorizer verified: an access token's, for that username. None means no
+    authorizer claims at all; `claims` replaces the access token's claims outright."""
+    if claims is None and employee_id is not None:
+        claims = {"username": employee_id, "token_use": "access"}
+    authorizer: dict[str, Any] = {} if claims is None else {"jwt": {"claims": claims}}
     event = {"requestContext": {"requestId": "req-1", "authorizer": authorizer}}
 
     async def wrapped(scope: Scope, receive: Receive, send: Send) -> None:

@@ -19,8 +19,7 @@ import boto3
 from botocore.config import Config
 
 from hr_synth.models import Frozen
-from retrieval.filters import exact_clauses
-from retrieval.index import ACL_FIELDS
+from retrieval.filters import ACL_FIELDS, exact_clauses
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping, Sequence

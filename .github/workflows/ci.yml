@@ -46,7 +46,7 @@ jobs:
       - name: Import api without dev dependencies
         run: >-
           uv run --isolated --no-dev --package api python -c
-          "import api.app, api.identity, api.summary, api.testing"
+          "import api.app, api.identity, api.lambda_handler, api.summary, api.testing, api.users"
 
   terraform:
     runs-on: ubuntu-latest

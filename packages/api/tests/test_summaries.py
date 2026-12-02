@@ -10,6 +10,8 @@ from typing import TYPE_CHECKING
 import pytest
 from fastapi.testclient import TestClient
 
+from api.app import app
+from api.testing import with_event
 from authz.testing import SMALL_ORG
 from hr_synth.oracle import allowed
 
@@ -99,6 +101,21 @@ def test_no_verified_caller_is_401(client: Client) -> None:
 @pytest.mark.parametrize("claim", ["", "I1", "i1#viewer", "employee:i1", "i" * 17])
 def test_a_malformed_caller_claim_is_401(client: Client, claim: str) -> None:
     assert client(claim).post("/summaries/i1", json={}).status_code == 401
+
+
+@pytest.mark.parametrize(
+    "claims",
+    [
+        {"cognito:username": "m1", "token_use": "id"},  # an ID token
+        {"username": "m1", "token_use": "id"},  # an ID token claiming a username
+        {"username": "m1"},  # no token_use
+        {"custom:employee_id": "m1", "token_use": "access"},  # the old claim
+    ],
+)
+def test_only_an_access_token_username_is_a_caller(client: Client, claims: dict[str, str]) -> None:
+    client("m1")  # installs the dependency overrides
+    http = TestClient(with_event(app, None, claims))
+    assert http.post("/summaries/i1", json={}).status_code == 401
 
 
 @pytest.mark.parametrize("target", ["I1", "i1%23viewer", "employee:i1"])
