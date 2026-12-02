@@ -63,12 +63,13 @@ def converse_structured[T: BaseModel](
     output: type[T],
     *,
     max_tokens: int = 1024,
+    system: str | None = None,
 ) -> T:
-    response = client.converse(
-        modelId=model_id,
-        messages=[{"role": "user", "content": [{"text": prompt}]}],
-        inferenceConfig={"maxTokens": max_tokens},
-        outputConfig={
+    request: ConverseRequestTypeDef = {
+        "modelId": model_id,
+        "messages": [{"role": "user", "content": [{"text": prompt}]}],
+        "inferenceConfig": {"maxTokens": max_tokens},
+        "outputConfig": {
             "textFormat": {
                 "type": "json_schema",
                 "structure": {
@@ -79,7 +80,10 @@ def converse_structured[T: BaseModel](
                 },
             }
         },
-    )
+    }
+    if system is not None:
+        request["system"] = [{"text": system}]
+    response = client.converse(**request)
     message = response["output"].get("message")
     if message is None:
         raise ValueError(f"no message in response, stopReason={response['stopReason']}")

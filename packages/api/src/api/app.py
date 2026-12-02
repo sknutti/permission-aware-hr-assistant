@@ -6,8 +6,8 @@
    API never reveals who exists.
 3. The permission-aware retriever (filter before, check after), narrowed to documents about
    that employee.
-
-Today the response carries the citations only. The cited summary is Week 4, Tuesday.
+4. The cited summary (api.summary): one model call per document, one to merge, and a
+   citation check in code. The model only ever sees chunks that passed step 3.
 
 Logging follows docs/design.md: ids and counts, never document text; the question only as
 its length and a hash. Any after-check denial is logged as a warning, because with a working
@@ -26,13 +26,17 @@ from fastapi import Depends, FastAPI, HTTPException, Path, Request, status
 from pydantic import BaseModel, Field
 
 from api.identity import EMPLOYEE_ID, event_field, verified_caller
+from api.summary import Claim
+from api.summary import summarize as cited_summary
 from authz.fga import can_summarize, connect
+from hr_synth.bedrock import make_client as make_converse_client
 from retrieval.kb import make_client
 from retrieval.secure import secure_retrieve
 
 if TYPE_CHECKING:
     from openfga_sdk.sync import OpenFgaClient
 
+    from hr_synth.bedrock import ConverseClient
     from retrieval.kb import RetrieveClient
 
 log = logging.getLogger("api")
@@ -54,7 +58,8 @@ class Citation(BaseModel):
 
 class SummaryResponse(BaseModel):
     employee_id: str
-    citations: list[Citation]
+    summary: list[Claim]  # plain-text claims, each citing documents in `citations`
+    citations: list[Citation]  # the chunks the summary was drawn from
 
 
 # --- Dependencies: one client each per process, configured from the environment. Tests
@@ -77,6 +82,11 @@ def kb_client() -> RetrieveClient:
     return make_client()
 
 
+@cache
+def converse_client() -> ConverseClient:
+    return make_converse_client()
+
+
 def kb_id() -> str:
     return os.environ["KB_ID"]
 
@@ -90,6 +100,7 @@ def request_id(request: Request) -> str:
 Caller = Annotated[str, Depends(verified_caller)]
 Fga = Annotated["OpenFgaClient", Depends(fga_client)]
 Kb = Annotated["RetrieveClient", Depends(kb_client)]
+Llm = Annotated["ConverseClient", Depends(converse_client)]
 KbId = Annotated[str, Depends(kb_id)]
 RequestId = Annotated[str, Depends(request_id)]
 EmployeeId = Annotated[str, Path(pattern=f"^{EMPLOYEE_ID.pattern}$")]
@@ -102,6 +113,7 @@ def summarize(
     fga: Fga,
     kb: Kb,
     kb_id: KbId,
+    llm: Llm,
     rid: RequestId,
     body: SummaryRequest | None = None,
 ) -> SummaryResponse:
@@ -117,16 +129,25 @@ def summarize(
         log.info(json.dumps(record | {"decision": "deny"}))
         raise HTTPException(status.HTTP_403_FORBIDDEN, "not allowed")
     result = secure_retrieve(kb, kb_id, fga, caller, question, subject_id=employee_id)
+    summary = cited_summary(llm, question, result.hits)
     record |= {
         "decision": "allow",
         "visible_docs": result.visible_docs,
         "retrieve_calls": result.retrieve_calls,
-        "cited_doc_ids": sorted({h.doc_id for h in result.hits}),
+        "retrieved_doc_ids": sorted({h.doc_id for h in result.hits}),
         "denied_doc_ids": sorted({h.doc_id for h in result.denied}),
+        "cited_doc_ids": sorted({d for c in summary.claims for d in c.doc_ids}),
+        "model_calls": summary.model_calls,
+        "dropped_citations": summary.dropped_citations,
+        "dropped_claims": summary.dropped_claims,
     }
-    log.log(logging.WARNING if result.denied else logging.INFO, json.dumps(record))
+    # Either signal means something upstream misbehaved: a KB that ignored its filter or
+    # access that changed mid-request, or a model citing a document it was never shown.
+    alarm = result.denied or summary.dropped_citations
+    log.log(logging.WARNING if alarm else logging.INFO, json.dumps(record))
     return SummaryResponse(
         employee_id=employee_id,
+        summary=summary.claims,
         citations=[
             Citation(doc_id=h.doc_id, chunk_id=h.chunk_id, score=h.score) for h in result.hits
         ],

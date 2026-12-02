@@ -4,7 +4,8 @@ from typing import TYPE_CHECKING, Any
 import pytest
 from fastapi.testclient import TestClient
 
-from api.app import app, fga_client, kb_client, kb_id
+from api.app import app, converse_client, fga_client, kb_client, kb_id
+from api.testing import FakeLlm
 from authz.fga import API_URL, connect, load, reachable, read_model
 from authz.testing import SMALL_ORG, every_visibility
 from authz.tuples import tuples
@@ -48,7 +49,12 @@ def kb(acls: Mapping[str, Acl]) -> FakeKB:
         {"chunk_id": f"{d}#00", "doc_id": d, "subject_employee_id": a.subject_employee_id}
         for d, a in acls.items()
     ]
-    return FakeKB(rows)
+    return FakeKB(rows, texts={r["chunk_id"]: f"text of {r['doc_id']}" for r in rows})
+
+
+@pytest.fixture
+def llm() -> FakeLlm:
+    return FakeLlm()
 
 
 def with_event(asgi: ASGIApp, employee_id: str | None) -> ASGIApp:
@@ -66,12 +72,15 @@ def with_event(asgi: ASGIApp, employee_id: str | None) -> ASGIApp:
 
 
 @pytest.fixture
-def client(fga: OpenFgaClient, kb: FakeKB) -> Iterator[Callable[[str | None], TestClient]]:
+def client(
+    fga: OpenFgaClient, kb: FakeKB, llm: FakeLlm
+) -> Iterator[Callable[[str | None], TestClient]]:
     """client(caller) -> a TestClient whose requests arrive as that verified employee."""
     app.dependency_overrides = {
         fga_client: lambda: fga,
         kb_client: lambda: kb,
         kb_id: lambda: "kb",
+        converse_client: lambda: llm,
     }
     try:
         yield lambda caller: TestClient(with_event(app, caller))

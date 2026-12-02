@@ -16,6 +16,7 @@ from hr_synth.oracle import allowed
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
+    from api.testing import FakeLlm
     from hr_synth.corpus import Acl
     from retrieval.testing import FakeKB
 
@@ -45,8 +46,10 @@ def test_allowed_callers_get_only_documents_about_i1_they_may_read(
 ) -> None:
     r = client(caller).post("/summaries/i1", json={})
     assert r.status_code == 200, r.text
-    cited = {c["doc_id"] for c in r.json()["citations"]}
-    assert cited == _visible_about(acls, caller, "i1")
+    visible = _visible_about(acls, caller, "i1")
+    assert {c["doc_id"] for c in r.json()["citations"]} == visible
+    summary = r.json()["summary"]
+    assert {d for c in summary for d in c["doc_ids"]} == visible
 
 
 @pytest.mark.parametrize(
@@ -62,9 +65,31 @@ def test_everyone_else_gets_403_before_any_retrieval(client: Client, caller: str
     assert r.status_code == 403
 
 
-def test_a_403_never_reaches_the_kb(client: Client, kb: FakeKB) -> None:
+def test_a_403_never_reaches_the_kb_or_the_model(client: Client, kb: FakeKB, llm: FakeLlm) -> None:
     assert client("i2").post("/summaries/i1", json={}).status_code == 403
     assert kb.calls == 0
+    assert llm.calls == []
+
+
+def test_the_model_only_ever_sees_documents_the_caller_may_read(
+    client: Client, acls: Mapping[str, Acl], llm: FakeLlm
+) -> None:
+    assert client("m1").post("/summaries/i1", json={}).status_code == 200
+    shown = {p.split('"')[1] for p in llm.map_prompts()}
+    assert shown == _visible_about(acls, "m1", "i1")
+
+
+def test_a_citation_outside_the_allowed_set_is_dropped_and_alarms(
+    client: Client, llm: FakeLlm, caplog: pytest.LogCaptureFixture
+) -> None:
+    llm.also_cite = ("i1-hr_only-by-j1",)  # m1 may not read it
+    with caplog.at_level(logging.INFO, logger="api"):
+        r = client("m1").post("/summaries/i1", json={})
+    assert r.status_code == 200
+    assert all("i1-hr_only-by-j1" not in c["doc_ids"] for c in r.json()["summary"])
+    (rec,) = [rec for rec in caplog.records if rec.name == "api"]
+    assert rec.levelno == logging.WARNING
+    assert '"dropped_citations": ' in rec.getMessage()
 
 
 def test_no_verified_caller_is_401(client: Client) -> None:
