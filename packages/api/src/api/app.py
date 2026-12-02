@@ -22,13 +22,16 @@ import uuid
 from functools import cache
 from typing import TYPE_CHECKING, Annotated
 
-from fastapi import Depends, FastAPI, HTTPException, Path, Request, status
+from fastapi import Depends, FastAPI, HTTPException, Path, Request, Response, status
+from fastapi.responses import JSONResponse
+from openfga_sdk.exceptions import ApiException
 from pydantic import BaseModel, Field
 
 from api.identity import EMPLOYEE_ID, event_field, verified_caller
 from api.summary import Claim
 from api.summary import summarize as cited_summary
-from authz.fga import can_summarize, connect
+from authz.fga import STORE_NAME, can_summarize, connect
+from authz.reconcile import find_store, latest_model
 from hr_synth.bedrock import make_client as make_converse_client
 from retrieval.kb import make_client
 from retrieval.secure import secure_retrieve
@@ -68,13 +71,44 @@ class SummaryResponse(BaseModel):
 
 @cache
 def fga_client() -> OpenFgaClient:
-    """OpenFGA, pointed at the store and model the deployment loaded."""
+    """OpenFGA, pointed at the store `authz reconcile` keeps current, found by name (its id
+    changes whenever the host restarts), and at that store's latest model. Both are read once
+    per process. No store or no model raises, so the request fails with a 500: closed."""
     client = connect(os.environ.get("OPENFGA_API_URL", "http://localhost:8080"))
-    client.set_store_id(os.environ["OPENFGA_STORE_ID"])  # pyright: ignore[reportUnknownMemberType]
-    client.set_authorization_model_id(  # pyright: ignore[reportUnknownMemberType]
-        os.environ["OPENFGA_MODEL_ID"]
-    )
+    name = os.environ.get("OPENFGA_STORE_NAME", STORE_NAME)
+    store_id = find_store(client, name)
+    if store_id is None:
+        raise RuntimeError(f"no OpenFGA store named {name!r}; run `authz reconcile`")
+    client.set_store_id(store_id)  # pyright: ignore[reportUnknownMemberType]
+    latest = latest_model(client)
+    if latest is None:
+        raise RuntimeError(f"OpenFGA store {name!r} has no model; run `authz reconcile`")
+    client.set_authorization_model_id(latest[0])  # pyright: ignore[reportUnknownMemberType]
     return client
+
+
+# The errors OpenFGA returns once the cached ids no longer exist: the host restarted, its store
+# came back under a new id, and this warm process still holds the old one.
+STALE_STORE_CODES = frozenset(
+    {"authorization_model_not_found", "latest_authorization_model_not_found", "store_id_not_found"}
+)
+
+
+@app.exception_handler(ApiException)
+async def openfga_error(request: Request, exc: ApiException) -> Response:
+    """A stale store: forget the cached client and answer 503, so the next request finds the
+    store by name again. Nothing is retried within the request and nothing is shown: closed.
+    Any other OpenFGA error stays a 500."""
+    code = str(getattr(exc, "code", ""))  # unannotated in the SDK
+    if code not in STALE_STORE_CODES:
+        raise exc
+    fga_client.cache_clear()
+    log.warning(json.dumps({"event": "openfga_store_stale", "code": code}))
+    return JSONResponse(
+        {"detail": "authorization service restarting; retry"},
+        status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+        headers={"Retry-After": "1"},
+    )
 
 
 @cache

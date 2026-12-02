@@ -32,6 +32,7 @@ if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
 
 API_URL = "http://localhost:8080"
+STORE_NAME = "hr-assistant"  # the deployed store; `authz reconcile` keeps it current
 MAX_TUPLES_PER_WRITE = 100  # the server's MaxTuplesPerWrite
 MAX_CHECKS_PER_BATCH = 50  # the server's MaxChecksPerBatchCheck
 LIST_OBJECTS_MAX_RESULTS = 1000  # the server's ListObjectsMaxResults

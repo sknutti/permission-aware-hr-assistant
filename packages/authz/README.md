@@ -7,6 +7,8 @@ with the access oracle (`hr_synth.oracle.allowed`) on every employee x document 
 ```sh
 podman run -p 8080:8080 openfga/openfga run          # in-memory store
 uv run authz agree                                   # exits 1 on any disagreement
+uv run authz reconcile --dry-run                     # report drift in `hr-assistant`; exits 1 on any
+uv run authz reconcile                               # fix it: model, then deletes, then writes
 ```
 
 After editing the model, recompile it and run its own tests (no server needed):

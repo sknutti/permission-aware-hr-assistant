@@ -73,9 +73,12 @@ Also ruled out:
     tuples are loaded.
   - **`authz reconcile` restores it** from the source of truth (`org.json` and the document ACLs),
     run after every deployment.
-  - **The store id changes on every reload.** The app finds the store by name, or reconcile
-    publishes the id where the app reads it. That gets decided when reconcile is built (Week 4,
-    Tuesday).
+  - **The store id changes on every reload.** The app finds the store by name (`hr-assistant`)
+    and reads its latest model when a Lambda container starts; nothing copies ids between
+    deploys. A warm container still holding the old ids gets `authorization_model_not_found`:
+    the app drops its cached client and answers 503 with `Retry-After: 1`, and the next request
+    looks the store up again. Decided 2026-12-02, when reconcile was built (design.md, Managing
+    tuples).
 - **A public endpoint.** Anyone can reach the URL, so authentication is required:
   - `OPENFGA_AUTHN_METHOD=preshared` with a key in `OPENFGA_AUTHN_PRESHARED_KEYS`. The Lambda
     reads the key from SSM Parameter Store as a SecureString.

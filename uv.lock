@@ -182,6 +182,7 @@ source = { editable = "packages/api" }
 dependencies = [
     { name = "authz" },
     { name = "fastapi" },
+    { name = "openfga-sdk" },
     { name = "retrieval" },
 ]
 
@@ -189,6 +190,7 @@ dependencies = [
 requires-dist = [
     { name = "authz", editable = "packages/authz" },
     { name = "fastapi", specifier = ">=0.165.0" },
+    { name = "openfga-sdk", specifier = ">=0.10.6" },
     { name = "retrieval", editable = "packages/retrieval" },
 ]
 

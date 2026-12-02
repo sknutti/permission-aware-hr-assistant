@@ -1,11 +1,11 @@
 import os
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 import pytest
 from fastapi.testclient import TestClient
 
 from api.app import app, converse_client, fga_client, kb_client, kb_id
-from api.testing import FakeLlm
+from api.testing import FakeLlm, with_event
 from authz.fga import API_URL, connect, load, reachable, read_model
 from authz.testing import SMALL_ORG, every_visibility
 from authz.tuples import tuples
@@ -15,7 +15,6 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Iterator, Mapping
 
     from openfga_sdk.sync import OpenFgaClient
-    from starlette.types import ASGIApp, Receive, Scope, Send
 
     from hr_synth.corpus import Acl
 
@@ -55,20 +54,6 @@ def kb(acls: Mapping[str, Acl]) -> FakeKB:
 @pytest.fixture
 def llm() -> FakeLlm:
     return FakeLlm()
-
-
-def with_event(asgi: ASGIApp, employee_id: str | None) -> ASGIApp:
-    """The app as Mangum runs it: the Lambda event in the scope, carrying the claims API
-    Gateway's JWT authorizer verified. None means no authorizer claims at all."""
-    authorizer: dict[str, Any] = (
-        {} if employee_id is None else {"jwt": {"claims": {"custom:employee_id": employee_id}}}
-    )
-    event = {"requestContext": {"requestId": "req-1", "authorizer": authorizer}}
-
-    async def wrapped(scope: Scope, receive: Receive, send: Send) -> None:
-        await asgi({**scope, "aws.event": event}, receive, send)
-
-    return wrapped
 
 
 @pytest.fixture

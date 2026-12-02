@@ -42,7 +42,7 @@ jobs:
       - name: Import authz without dev dependencies
         run: >-
           uv run --isolated --no-dev --package authz python -c
-          "import authz.cli, authz.fga, authz.testing"
+          "import authz.cli, authz.fga, authz.reconcile, authz.testing"
       - name: Import api without dev dependencies
         run: >-
           uv run --isolated --no-dev --package api python -c

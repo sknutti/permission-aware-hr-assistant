@@ -1,4 +1,5 @@
-"""A fake Haiku for the summarizer. Imported by tests; never by production code."""
+"""Test helpers: a fake Haiku for the summarizer, and the app wrapped as Mangum runs it.
+Imported by tests; never by production code."""
 
 import re
 import threading
@@ -12,6 +13,7 @@ if TYPE_CHECKING:
         ConverseRequestTypeDef,
         ConverseResponseTypeDef,
     )
+    from starlette.types import ASGIApp, Receive, Scope, Send
 
 DOC = re.compile(r'<document id="([^"]+)">')
 ALLOWED = re.compile(r"Document ids you may cite: (.*)")
@@ -54,3 +56,17 @@ class FakeLlm:
 
     def map_prompts(self) -> list[str]:
         return [c.prompt for c in self.calls if c.schema == DocClaims.__name__]
+
+
+def with_event(asgi: ASGIApp, employee_id: str | None) -> ASGIApp:
+    """The app as Mangum runs it: the Lambda event in the scope, carrying the claims API
+    Gateway's JWT authorizer verified. None means no authorizer claims at all."""
+    authorizer: dict[str, Any] = (
+        {} if employee_id is None else {"jwt": {"claims": {"custom:employee_id": employee_id}}}
+    )
+    event = {"requestContext": {"requestId": "req-1", "authorizer": authorizer}}
+
+    async def wrapped(scope: Scope, receive: Receive, send: Send) -> None:
+        await asgi({**scope, "aws.event": event}, receive, send)
+
+    return wrapped

@@ -157,9 +157,10 @@ the last sync. This design takes the index's ACL copy out of the authorization p
 ## Managing tuples
 
 OpenFGA is the only place the app reads access from, so its tuples must track the org and the
-documents as they change. Today `authz.fga.load()` builds a fresh store from `org.json` and the
-document metadata (886 tuples). That serves the tests, and a deployed app needs the six rules
-below. The reconcile job is built in Week 4; hosting is decided at the start of Week 4.
+documents as they change. The tests build a fresh store with `authz.fga.load()`. A deployed
+app reads the store named `hr-assistant`, which `authz reconcile` keeps at the current model and
+the 886 tuples computed from `org.json` and the document metadata. It follows the six rules
+below.
 
 1. **Sources of truth.**
    - Org relations (`manager`, `hr_partner`, peer-group membership) belong to the HR system,
@@ -177,14 +178,21 @@ below. The reconcile job is built in Week 4; hosting is decided at the start of 
    Everyone above the new manager gains access and everyone above the old one loses it, because
    `chain` is computed, not stored: one tuple changes, not one ACL per document. A peer-group
    change works the same way, on `member`.
-4. **Reconciliation catches drift.** `tuples(org, acls)` already computes the desired state. An
-   `authz reconcile` command reads every tuple in the store, compares the two sets, writes what
-   is missing and deletes what is extra, in batches of 100. It reports each change, so drift is
-   visible, not silently fixed. It runs nightly and after every HR import.
-5. **Model changes are pinned and tested.** A new `model.fga` is written as a new
-   authorization model version. The app pins its model id in configuration and moves to the new
-   id only after the oracle agreement test passes against it. Rolling back means pinning the old
-   id; no tuples move.
+4. **Reconciliation catches drift.** `tuples(org, acls)` computes the desired state.
+   `authz reconcile` finds the store by name (creating it if missing), writes `model.json` as a
+   new model version if it differs from the store's latest, reads every tuple, and compares the
+   two sets. It deletes what is extra, then writes what is missing, at most 100 changes per
+   `Write`. Deletes go first, so a run that fails part way leaves less access, never more; a
+   small drift, such as a manager change, lands in one atomic `Write`. It prints every change
+   (counts by relation past 50), so drift is visible, not silently fixed. `--dry-run` changes
+   nothing and exits 1 on drift. It runs after every deploy or OpenFGA restart
+   ([ADR-003](adr-003-openfga-hosting.md)), nightly, and after every HR import.
+5. **Model changes are tested before they reach the store.** The store loses its model ids on
+   every restart (ADR-003), so an id pinned in configuration would not survive. The model on
+   `main` is the deployed model instead: CI runs `fga model test` and the oracle agreement
+   tests against `model.json` before merge, reconcile writes it, and the app reads the store's
+   latest model when a Lambda container starts. Rolling back means reverting `model.fga` and
+   running reconcile; no tuples move.
 6. **Audit.** OpenFGA's `ReadChanges` API is an ordered log of every tuple written or deleted,
    with its time. It does not record who made the change, so the app and the reconcile job log
    the actor and reason for each write they make. Together they answer "who lost access to
