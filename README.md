@@ -1,13 +1,102 @@
 # permission-aware-hr-assistant
 
-A permission-aware RAG assistant for HR-style data. Synthetic data only, with no real people.
+A RAG assistant that summarizes HR feedback about an employee, built so that it can't leak a
+document to someone who may not read it. A manager asking about a direct report gets a cited
+summary drawn only from documents they may see; a peer asking the same question is refused.
+Access is decided by OpenFGA on every request: never by the search index, and never by the
+model. All data is synthetic, with no real people.
 
-## Development
+![The manager signs in and gets a cited summary of e005, and a citation opens its source; a peer asks for the same summary and is refused.](docs/demo.gif)
+
+## How a request flows
+
+```mermaid
+flowchart LR
+    browser([Browser]) -->|page| cf[CloudFront]
+    cf --> s3[(S3: the React page)]
+    browser -->|sign in: code + PKCE| cognito[Cognito managed login]
+    browser -->|"POST /summaries/{id}<br/>GET /documents/{doc_id}<br/>access token"| cf
+    cf --> gw[API Gateway<br/>JWT authorizer]
+    gw --> app[FastAPI on Lambda]
+    app -->|"1 can_summarize?<br/>2 ListObjects<br/>4 BatchCheck"| fga[(OpenFGA<br/>on Lightsail)]
+    app -->|"3 Retrieve, filter doc_id in [...]"| kb[Bedrock Knowledge Base<br/>on S3 Vectors]
+    app -->|5 Converse| llm[Claude Haiku 4.5]
+```
+
+For `POST /summaries/{employee_id}`:
+
+1. **Who is asking** comes from the verified access token's `username` claim, never from the
+   request body.
+2. **May they ask at all?** OpenFGA `can_summarize`: the employee, their manager chain and their
+   HR partner may. Anyone else gets 403 before any retrieval, and so does an unknown employee id,
+   so the API never reveals who exists.
+3. **Filter before retrieval:** ListObjects gives the documents the caller may view, and the
+   Knowledge Base search is filtered to those `doc_id`s.
+4. **Check after retrieval:** every returned document is checked again with BatchCheck. With a
+   working filter this removes nothing; it is there because the filter is not a security boundary.
+5. **A cited summary:** Haiku 4.5 summarizes each document, then merges the claims, with
+   structured output `[{claim, doc_ids}]`. Code then drops any citation outside the authorized
+   set, and any claim left without one. The model never decides access.
+
+`GET /documents/{doc_id}` is the source behind a citation: OpenFGA `viewer` decides before the
+document is read, and an unknown id gets the same 403 as a forbidden one.
+
+The design, the authorization model and the threat model are in [docs/design.md](docs/design.md).
+
+## What it guarantees, and how that is tested
+
+| Property | Evidence |
+|---|---|
+| OpenFGA's decisions match the access rules | It agrees with an independent Python oracle on all 17,760 user x document pairs; a deliberately broken model fails that test. |
+| Retrieval never returns what the caller may not read | The leak test: 16,146 restricted user x document pairs, 0 leaks, with a fake index that ignores the filter (so the after-check stands on its own). In CI, against a real OpenFGA. |
+| Every claim is cited, and every citation is authorized | The citation check in code, asserted in the API tests; a fake model that cites a document it was never shown has that citation dropped. |
+| A peer gets nothing | 403 before any retrieval or model call (tested); the smoke test checks it on AWS. |
+| No document text in the logs | Logs hold ids, counts and a hash of the question (tested). |
+| Planted attacks are visible | A canary token in every document, and prompt injections in 5% of the peer feedback (below). |
+
+Retrieval choices were measured, not assumed: contextual sentence chunks with vector search and
+the exact pre-filter scored MRR 0.985 on a 98-query gold set ([docs/retrieval.md](docs/retrieval.md)).
+
+## Run it
+
+Everything is in Terraform, run from the `Makefile`. Locally against Floci
+(an AWS emulator) and a local OpenFGA:
+
+```sh
+make deploy-local smoke-local     # needs Floci and OpenFGA running
+```
+
+On AWS (profile `pa-rag`, `us-east-1`; Bedrock access to Titan v2 and Haiku 4.5):
+
+```sh
+make plan                         # what would change
+make deploy smoke                 # deploy, load the Knowledge Base, seed four users, smoke test
+make web-dev                      # optional: the page on localhost:5173 against the deployed API
+make destroy                      # everything, the Knowledge Base included
+```
+
+`make deploy` prints the page's URL. Sign in as e003 (the manager) or e014 (a peer); the
+passwords are in `.cognito-users-aws`. Running it costs about $7 a month for OpenFGA on
+Lightsail, plus cents per summary for Bedrock. Details, and Floci's gaps, are in
+[infra/README.md](infra/README.md).
+
+Checks, as CI runs them:
 
 ```sh
 uv sync --all-packages
 uv run ruff check . && uv run ty check && uv run pyright && uv run pytest
+cd web && npm ci && npm test && npm run build
 ```
+
+`make package` builds the Lambda zip; `scripts/record_demo.py` re-records the GIF above.
+
+## Docs
+
+- [docs/design.md](docs/design.md): architecture, authorization model, threat model
+- [docs/retrieval.md](docs/retrieval.md): the retrieval experiments and what was chosen
+- [docs/adr-002-bedrock-kb-vs-pgvector.md](docs/adr-002-bedrock-kb-vs-pgvector.md) and
+  [docs/adr-003-openfga-hosting.md](docs/adr-003-openfga-hosting.md)
+- [infra/README.md](infra/README.md): deploying, and what each target creates
 
 ## The synthetic corpus (`hr-synth`)
 

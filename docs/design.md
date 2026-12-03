@@ -3,9 +3,9 @@
 A manager asks for a summary of a direct report's feedback and gets a cited answer built only
 from documents they may see; a peer asking the same question gets nothing they may not see. Access
 is decided by OpenFGA on every request, never by the index and never by the model. Built and
-tested so far: the authorization model, the permission-aware retriever and the leak test
-(16,146 restricted user x document pairs, 0 leaks, in CI). The API, login and summarizer are
-Week 4.
+tested: the authorization model, the permission-aware retriever and the leak test (16,146
+restricted user x document pairs, 0 leaks, in CI), and since Week 4 the API, login, the cited
+summarizer and the page, deployed on AWS.
 
 ## Architecture
 
@@ -27,11 +27,12 @@ flowchart LR
 
 | Part | Role | Status |
 |---|---|---|
-| OpenFGA | The only source of access decisions | Built; on AWS a Lightsail container, Week 4 ([ADR-003](adr-003-openfga-hosting.md)) |
+| OpenFGA | The only source of access decisions | Built; on AWS a Lightsail container ([ADR-003](adr-003-openfga-hosting.md)) |
 | Bedrock KB on S3 Vectors | Finds relevant chunks; filtered on `doc_id` | Built ([ADR-002](adr-002-bedrock-kb-vs-pgvector.md)) |
 | `retrieval.secure.secure_retrieve` | Filter before, check after | Built; leak test in CI |
-| FastAPI on Lambda, Cognito | Verified caller identity, the API | Week 4 |
-| Haiku 4.5 summarizer | Cited summary of authorized chunks | Week 4 |
+| FastAPI on Lambda, Cognito | Verified caller identity, the API | Built; deployed with managed login |
+| Haiku 4.5 summarizer | Cited summary of authorized chunks | Built; citation check in code |
+| React page on S3 + CloudFront | Summary with citations that open their sources | Built |
 
 One request, end to end:
 
