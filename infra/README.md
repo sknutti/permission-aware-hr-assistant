@@ -60,12 +60,12 @@ the request passes authorization and then fails at the missing Knowledge Base.
 `.cognito-users-aws`): the manager e003 gets a summary of e005 whose citations open their sources;
 the peer e014 is refused. The first deploy of CloudFront takes several minutes.
 
-`make destroy` took about a minute before the page was added; CloudFront disables a distribution
-before deleting it, which adds several minutes (not yet timed). It leaves nothing behind (checked 2026-12-02: no state,
-and no Lightsail service, user pool, KB, vector bucket, Lambda, API, parameter, bucket, role or
-log group named `pa-hr`). Lightsail finishes deleting the container service in the background,
-though, and refuses a new one with the same name until it has: wait a few minutes before
-deploying again. A redeploy re-ingests all 1,580 chunks (about 6 minutes, a few cents).
+`make destroy` takes about 3.5 minutes, nearly all of it CloudFront disabling and then deleting
+the distribution (checked 2026-12-03: 38 resources in 213 s). It leaves nothing behind: no
+state, and no Lightsail service, user pool, KB, vector bucket, Lambda, API, parameter, bucket,
+role, log group, CloudFront distribution or headers policy named `pa-hr`. Lightsail finishes
+deleting the container service in the background, though, and refuses a new one with the same
+name until it has: wait a few minutes before deploying again. A redeploy re-ingests all 1,580 chunks (about 6 minutes, a few cents).
 
 OpenFGA on Lightsail keeps its store in memory, so after every deploy or restart the store is
 empty and every request is denied until reconcile refills it. `make deploy` always reconciles;
