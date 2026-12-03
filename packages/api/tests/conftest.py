@@ -4,8 +4,8 @@ from typing import TYPE_CHECKING
 import pytest
 from fastapi.testclient import TestClient
 
-from api.app import app, converse_client, fga_client, kb_client, kb_id
-from api.testing import FakeLlm, with_event
+from api.app import app, converse_client, documents, fga_client, kb_client, kb_id
+from api.testing import FakeDocuments, FakeLlm, with_event
 from authz.fga import API_URL, connect, load, reachable, read_model
 from authz.testing import SMALL_ORG, every_visibility
 from authz.tuples import tuples
@@ -52,13 +52,19 @@ def kb(acls: Mapping[str, Acl]) -> FakeKB:
 
 
 @pytest.fixture
+def docs(acls: Mapping[str, Acl]) -> FakeDocuments:
+    """One source document per ACL'd document id."""
+    return FakeDocuments({d: f"source of {d}" for d in acls})
+
+
+@pytest.fixture
 def llm() -> FakeLlm:
     return FakeLlm()
 
 
 @pytest.fixture
 def client(
-    fga: OpenFgaClient, kb: FakeKB, llm: FakeLlm
+    fga: OpenFgaClient, kb: FakeKB, llm: FakeLlm, docs: FakeDocuments
 ) -> Iterator[Callable[[str | None], TestClient]]:
     """client(caller) -> a TestClient whose requests arrive as that verified employee."""
     app.dependency_overrides = {
@@ -66,6 +72,7 @@ def client(
         kb_client: lambda: kb,
         kb_id: lambda: "kb",
         converse_client: lambda: llm,
+        documents: lambda: docs,
     }
     try:
         yield lambda caller: TestClient(with_event(app, caller))

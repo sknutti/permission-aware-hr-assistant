@@ -6,13 +6,14 @@
 #   make deploy-local smoke-local     # Floci first
 #   make plan                         # what `make deploy` would change on AWS
 #   make deploy smoke                 # AWS: Lightsail bills from here on ($7 a month)
+#   make web-dev                      # the page on localhost:5173, against the AWS API
 #   make destroy                      # AWS: everything, the Knowledge Base included
 #
 # `make deploy` asks before it applies; APPLY_FLAGS=-auto-approve skips the question.
 
 SHELL := bash
 .SHELLFLAGS := -euo pipefail -c
-.PHONY: package deploy-local smoke-local destroy-local plan deploy smoke destroy
+.PHONY: package web deploy-local smoke-local destroy-local plan deploy smoke web-dev destroy
 
 TF := terraform -chdir=infra
 FLOCI_URL := http://localhost:4566
@@ -26,6 +27,10 @@ AWS_USERS := --users-file .cognito-users-aws
 
 package:
 	scripts/package_lambda.sh
+
+# The page (web/): test, typecheck and build into web/dist.
+web:
+	cd web && npm ci --silent && npm test --silent && npm run build --silent
 
 # --- Floci -------------------------------------------------------------------------------
 # -refresh=false: Floci 2.5.0 can't read S3 Vectors resources by ARN (infra/README.md).
@@ -53,7 +58,7 @@ plan: package
 	$(AWS) $(TF) plan
 
 # The store is in memory: every deploy can restart OpenFGA empty, so reconcile always runs.
-deploy: package
+deploy: package web
 	$(AWS) $(TF) apply $(APPLY_FLAGS)
 	scripts/kb_load.sh
 	OPENFGA_API_TOKEN="$$($(AWS) aws ssm get-parameter --with-decryption \
@@ -62,12 +67,23 @@ deploy: package
 	  uv run authz reconcile --api-url "$$($(AWS) $(TF) output -raw openfga_api_url)"
 	$(AWS) uv run python -m api.users seed $(AWS_USERS) \
 	  --pool "$$($(AWS) $(TF) output -raw user_pool_id)"
+	$(AWS) aws s3 sync web/dist "s3://$$($(AWS) $(TF) output -raw web_bucket)" \
+	  --delete --exclude config.json --only-show-errors
+	$(AWS) aws cloudfront create-invalidation --paths '/*' --query Invalidation.Id --output text \
+	  --distribution-id "$$($(AWS) $(TF) output -raw web_distribution_id)"
+	@echo "page: $$($(AWS) $(TF) output -raw web_url)"
 
 smoke:
 	$(AWS) uv run python -m api.users smoke $(AWS_USERS) \
 	  --pool "$$($(AWS) $(TF) output -raw user_pool_id)" \
 	  --client "$$($(AWS) $(TF) output -raw user_pool_client_id)" \
 	  --api "$$($(AWS) $(TF) output -raw api_url)"
+
+# The page from Vite's dev server, signing in through the deployed Cognito and calling the
+# deployed API through Vite's proxy (web/vite.config.ts), as CloudFront does.
+web-dev:
+	$(AWS) $(TF) output -json web_config > web/public/config.json
+	cd web && API_URL="$$($(AWS) $(TF) output -raw api_url)" npm run dev
 
 destroy:
 	$(AWS) $(TF) destroy $(APPLY_FLAGS)

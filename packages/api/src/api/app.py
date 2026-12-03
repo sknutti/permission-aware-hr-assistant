@@ -1,4 +1,9 @@
-"""POST /summaries/{employee_id}: may the caller ask, and what may the answer draw on?
+"""Two routes, both behind the verified caller.
+
+GET /documents/{doc_id}: the source behind a citation. OpenFGA `viewer` decides before the
+corpus is read; an unknown id gets the same 403 as a forbidden one.
+
+POST /summaries/{employee_id}: may the caller ask, and what may the answer draw on?
 
 1. The caller is the verified JWT subject (api.identity), never a field in the request.
 2. OpenFGA `can_summarize`: the employee, their manager chain and their HR partner may ask.
@@ -20,6 +25,7 @@ import logging
 import os
 import uuid
 from functools import cache
+from pathlib import Path as FilePath
 from typing import TYPE_CHECKING, Annotated
 
 import boto3
@@ -28,10 +34,11 @@ from fastapi.responses import JSONResponse
 from openfga_sdk.exceptions import ApiException
 from pydantic import BaseModel, Field
 
+from api.documents import CorpusDir, Documents
 from api.identity import EMPLOYEE_ID, event_field, verified_caller
 from api.summary import Claim
 from api.summary import summarize as cited_summary
-from authz.fga import API_URL, STORE_NAME, can_summarize, connect
+from authz.fga import API_URL, STORE_NAME, can_summarize, connect, viewable
 from authz.reconcile import find_store, latest_model
 from hr_synth.bedrock import make_client as make_converse_client
 from retrieval.kb import make_client
@@ -52,6 +59,11 @@ app = FastAPI(title="Permission-aware HR assistant")
 
 class SummaryRequest(BaseModel):
     question: str = Field(default=DEFAULT_QUESTION, min_length=1, max_length=500)
+
+
+class DocumentResponse(BaseModel):
+    doc_id: str
+    text: str  # the rendered Markdown, as written
 
 
 class Citation(BaseModel):
@@ -133,6 +145,11 @@ def converse_client() -> ConverseClient:
     return make_converse_client()
 
 
+@cache
+def documents() -> Documents:
+    return CorpusDir(FilePath(os.environ.get("CORPUS_DIR", "corpus/docs")))
+
+
 def kb_id() -> str:
     return os.environ["KB_ID"]
 
@@ -150,6 +167,9 @@ Llm = Annotated["ConverseClient", Depends(converse_client)]
 KbId = Annotated[str, Depends(kb_id)]
 RequestId = Annotated[str, Depends(request_id)]
 EmployeeId = Annotated[str, Path(pattern=f"^{EMPLOYEE_ID.pattern}$")]
+Docs = Annotated[Documents, Depends(documents)]
+# Letters, digits, '_' and '-': no '.' or '/', so an id never names a path outside the corpus.
+DocId = Annotated[str, Path(pattern=r"^[a-z0-9][a-z0-9_-]{0,63}$")]
 
 
 @app.post("/summaries/{employee_id}")
@@ -198,3 +218,22 @@ def summarize(
             Citation(doc_id=h.doc_id, chunk_id=h.chunk_id, score=h.score) for h in result.hits
         ],
     )
+
+
+@app.get("/documents/{doc_id}")
+def read_document(
+    doc_id: DocId, caller: Caller, fga: Fga, docs: Docs, rid: RequestId
+) -> DocumentResponse:
+    """The source behind a citation. OpenFGA's `viewer` decides, before the corpus is read, so
+    an id the caller may not view gets the same 403 whether or not it exists. Logged as ids
+    and the decision, never the text."""
+    record = {"request_id": rid, "caller": caller, "doc_id": doc_id}
+    if doc_id not in viewable(fga, caller, [doc_id]):
+        log.info(json.dumps(record | {"decision": "deny"}))
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "not allowed")
+    text = docs.read(doc_id)
+    if text is None:  # in OpenFGA but not in the corpus: the caller may know it exists
+        log.warning(json.dumps(record | {"decision": "not_found"}))
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "no such document")
+    log.info(json.dumps(record | {"decision": "allow"}))
+    return DocumentResponse(doc_id=doc_id, text=text)

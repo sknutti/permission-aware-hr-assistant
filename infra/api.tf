@@ -5,6 +5,9 @@
 resource "aws_apigatewayv2_api" "http" {
   name          = "${var.name}-api"
   protocol_type = "HTTP"
+
+  # No CORS: the page reaches the API through its own CloudFront distribution (infra/web.tf),
+  # one origin, so the browser never makes a cross-origin call.
 }
 
 resource "aws_apigatewayv2_authorizer" "cognito" {
@@ -34,6 +37,14 @@ resource "aws_apigatewayv2_integration" "lambda" {
 resource "aws_apigatewayv2_route" "summaries" {
   api_id             = aws_apigatewayv2_api.http.id
   route_key          = "POST /summaries/{employee_id}"
+  target             = "integrations/${aws_apigatewayv2_integration.lambda.id}"
+  authorization_type = "JWT"
+  authorizer_id      = aws_apigatewayv2_authorizer.cognito.id
+}
+
+resource "aws_apigatewayv2_route" "documents" {
+  api_id             = aws_apigatewayv2_api.http.id
+  route_key          = "GET /documents/{doc_id}"
   target             = "integrations/${aws_apigatewayv2_integration.lambda.id}"
   authorization_type = "JWT"
   authorizer_id      = aws_apigatewayv2_authorizer.cognito.id
@@ -70,11 +81,19 @@ resource "aws_apigatewayv2_stage" "default" {
   }
 }
 
-# Only this API may invoke the function, and only through its one route.
+# Only this API may invoke the function, and only through its two routes.
 resource "aws_lambda_permission" "api" {
   statement_id  = "AllowHttpApi"
   action        = "lambda:InvokeFunction"
   function_name = aws_lambda_function.api.function_name
   principal     = "apigateway.amazonaws.com"
   source_arn    = "${aws_apigatewayv2_api.http.execution_arn}/*/POST/summaries/*"
+}
+
+resource "aws_lambda_permission" "api_documents" {
+  statement_id  = "AllowHttpApiDocuments"
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.api.function_name
+  principal     = "apigateway.amazonaws.com"
+  source_arn    = "${aws_apigatewayv2_api.http.execution_arn}/*/GET/documents/*"
 }

@@ -1,0 +1,47 @@
+// The two API routes, called on the page's own origin (CloudFront, or Vite's proxy in dev).
+// The caller is whoever the access token names; the page never sends an identity of its own.
+
+export type Claim = { claim: string; doc_ids: string[] };
+
+export type Summary = {
+  employee_id: string;
+  summary: Claim[];
+};
+
+export type SourceDocument = { doc_id: string; text: string };
+
+export class ApiError extends Error {
+  readonly status: number;
+
+  constructor(status: number) {
+    super(`request failed: ${status}`);
+    this.status = status;
+  }
+}
+
+export type Api = {
+  summarize(employeeId: string): Promise<Summary>;
+  document(docId: string): Promise<SourceDocument>;
+};
+
+export function makeApi(accessToken: () => Promise<string>): Api {
+  async function call<T>(path: string, init: RequestInit = {}): Promise<T> {
+    const headers = new Headers(init.headers);
+    headers.set("Authorization", `Bearer ${await accessToken()}`);
+    const response = await fetch(path, { ...init, headers });
+    if (!response.ok) {
+      throw new ApiError(response.status);
+    }
+    return (await response.json()) as T;
+  }
+
+  return {
+    summarize: (employeeId) =>
+      call<Summary>(`/summaries/${encodeURIComponent(employeeId)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: "{}",
+      }),
+    document: (docId) => call<SourceDocument>(`/documents/${encodeURIComponent(docId)}`),
+  };
+}

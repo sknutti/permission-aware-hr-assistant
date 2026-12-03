@@ -89,6 +89,29 @@ def test_the_handler_answers_an_api_gateway_event(
         assert json.loads(response["body"])["employee_id"] == "i1"
 
 
+def _get_document(claims: dict[str, str], doc_id: str) -> dict[str, Any]:
+    """The same event shape for GET /documents/{doc_id}."""
+    event = _event(claims)
+    route = "GET /documents/{doc_id}"
+    event |= {"routeKey": route, "rawPath": f"/documents/{doc_id}", "body": None}
+    event["pathParameters"] = {"doc_id": doc_id}
+    event["requestContext"] |= {"routeKey": route}
+    event["requestContext"]["http"] |= {"method": "GET", "path": f"/documents/{doc_id}"}
+    return event
+
+
+@pytest.mark.parametrize(("caller", "expected"), [("m1", 200), ("i2", 403)])
+def test_the_handler_serves_a_source_document_to_a_viewer_only(
+    client: Client, caller: str, expected: int
+) -> None:
+    client("m1")  # installs the dependency overrides (a fake corpus)
+    doc = "i1-manager_chain-by-m1"  # m1 manages i1; i2, a peer, may not view it
+    response = handler(_get_document(_access(caller), doc), _Context())
+    assert response["statusCode"] == expected, response["body"]
+    if expected == 200:
+        assert json.loads(response["body"]) == {"doc_id": doc, "text": f"source of {doc}"}
+
+
 # Left out of the Lambda zip (scripts/package_lambda.sh prunes them): the twin and the generator.
 NOT_IN_LAMBDA = ("lancedb", "pyarrow", "numpy", "faker", "tqdm")
 

@@ -1,4 +1,5 @@
-"""Test helpers: a fake Haiku for the summarizer, and the app wrapped as Mangum runs it.
+"""Test helpers: a fake Haiku for the summarizer, a fake corpus for the document route, and
+the app wrapped as Mangum runs it.
 Imported by tests; never by production code."""
 
 import re
@@ -17,6 +18,19 @@ if TYPE_CHECKING:
 
 DOC = re.compile(r'<document id="([^"]+)">')
 ALLOWED = re.compile(r"Document ids you may cite: (.*)")
+
+
+class FakeDocuments:
+    """The source documents, from a dict. `reads` records every id looked up, so a test can
+    show that a denied request never touched the corpus."""
+
+    def __init__(self, texts: dict[str, str]) -> None:
+        self.texts = texts
+        self.reads: list[str] = []
+
+    def read(self, doc_id: str) -> str | None:
+        self.reads.append(doc_id)
+        return self.texts.get(doc_id)
 
 
 class Call(NamedTuple):

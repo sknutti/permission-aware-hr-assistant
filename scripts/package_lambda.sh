@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# dist/lambda.zip: the api package and its runtime dependencies, for the Lambda python3.14
-# runtime on arm64 (Amazon Linux 2023, glibc 2.34). Follows uv's "Using uv with AWS Lambda".
+# dist/lambda.zip: the api package, its runtime dependencies and the rendered corpus, for the
+# Lambda python3.14 runtime on arm64 (Amazon Linux 2023, glibc 2.34). Follows uv's "Using uv
+# with AWS Lambda".
 #
 # lancedb (the local twin) and faker (the corpus generator) are pruned: the handler never imports
 # them (packages/api/tests/test_lambda_handler.py checks), and with them the zip would pass
@@ -30,6 +31,11 @@ for pkg in "${workspace[@]}"; do
     exit 1
   fi
 done
+
+# The source documents behind citations (GET /documents/{doc_id}), Markdown only: CORPUS_DIR in
+# infra/lambda.tf points here. The .metadata.json sidecars stay out; OpenFGA holds the ACLs.
+mkdir -p "$staging/pkg/corpus/docs"
+cp corpus/docs/*.md "$staging/pkg/corpus/docs/"
 
 mkdir -p dist
 # Reproducible: sorted entries, one fixed timestamp. The same tree gives the same zip, so a

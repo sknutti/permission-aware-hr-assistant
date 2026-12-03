@@ -45,3 +45,19 @@ output "openfga_token_param" {
 output "function_name" {
   value = aws_lambda_function.api.function_name
 }
+
+output "web_url" {
+  value = local.web_url
+}
+
+output "web_bucket" {
+  value = one(aws_s3_bucket.web[*].bucket)
+}
+
+output "web_distribution_id" {
+  value = one(aws_cloudfront_distribution.web[*].id)
+}
+
+output "web_config" {
+  value = local.web_config
+}

@@ -4,7 +4,7 @@ Terraform for the AWS side: the retrieval stack and the API. One root module, tw
 workspace picks the target and keeps each target's state separate.
 
 ```sh
-scripts/package_lambda.sh          # first: the Lambda zip (23 MB; 53 MB unzipped)
+scripts/package_lambda.sh          # first: the Lambda zip (24 MB; 54 MB unzipped, corpus included)
 cd infra && terraform init
 terraform workspace select floci   # Floci at http://localhost:4566 (create once: workspace new)
 terraform workspace select aws     # real AWS, profile pa-rag, us-east-1
@@ -21,9 +21,15 @@ What it creates:
   `contextual/` prefix.
 - both targets: the API. A Cognito user pool (admin-created users only, username = employee id)
   and a public app client; the Lambda (`python3.14`, arm64, FastAPI behind Mangum) with a role
-  limited to its log group, the KB, Haiku 4.5 and one SSM parameter; an HTTP API whose one route,
-  `POST /summaries/{employee_id}`, sits behind Cognito's JWT authorizer, with throttling and
-  access logs of ids and status codes.
+  limited to its log group, the KB, Haiku 4.5 and one SSM parameter; an HTTP API whose two routes,
+  `POST /summaries/{employee_id}` and `GET /documents/{doc_id}` (the source behind a citation),
+  sit behind Cognito's JWT authorizer, with throttling and access logs of ids and status codes.
+- `aws` only (Floci 2.5.0 has no CloudFront): the page (`web/`, React) in a private S3 bucket
+  behind CloudFront, and Cognito managed login (v2) for sign-in, authorization code + PKCE. The
+  API is served from the same distribution (`/summaries/*`, `/documents/*`, never cached), so the
+  page calls its own origin: no CORS, and its Content-Security-Policy lets it connect only to
+  itself and Cognito. `http://localhost:5173` is also an allowed callback, for `make web-dev`;
+  set `web_dev_origin = ""` to drop it.
 - `aws` only: OpenFGA on a Lightsail container service, Nano, `memory` datastore, preshared key
   in SSM (ADR-003). On `floci` the Lambda uses the local OpenFGA container instead.
 
@@ -38,7 +44,9 @@ The `Makefile` at the repo root runs the whole sequence for either target:
 ```sh
 make deploy-local smoke-local   # Floci: package, apply, reconcile, seed; then the smoke test
 make plan                       # AWS: what would change
-make deploy smoke               # AWS: package, apply, load the KB, reconcile, seed; smoke test
+make deploy smoke               # AWS: package, build the page, apply, load the KB, reconcile,
+                                # seed, upload the page; smoke test
+make web-dev                    # the page on localhost:5173 against the deployed API and Cognito
 make destroy                    # AWS: everything, the Knowledge Base included
 ```
 
@@ -48,7 +56,12 @@ expects 200, 200, 200, 403, then 401 for an ID token and 401 for no token. On Fl
 test invokes the Lambda directly (see the caveat below), and an allowed caller gets 500, because
 the request passes authorization and then fails at the missing Knowledge Base.
 
-`make destroy` takes about a minute and leaves nothing behind (checked 2026-12-02: no state,
+`make deploy` prints the page's URL. Sign in there as any seeded user (passwords in
+`.cognito-users-aws`): the manager e003 gets a summary of e005 whose citations open their sources;
+the peer e014 is refused. The first deploy of CloudFront takes several minutes.
+
+`make destroy` took about a minute before the page was added; CloudFront disables a distribution
+before deleting it, which adds several minutes (not yet timed). It leaves nothing behind (checked 2026-12-02: no state,
 and no Lightsail service, user pool, KB, vector bucket, Lambda, API, parameter, bucket, role or
 log group named `pa-hr`). Lightsail finishes deleting the container service in the background,
 though, and refuses a new one with the same name until it has: wait a few minutes before

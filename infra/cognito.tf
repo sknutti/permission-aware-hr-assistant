@@ -31,8 +31,10 @@ resource "aws_cognito_user_pool" "users" {
   }
 }
 
-# The browser page's client: public, so no secret. ADMIN_USER_PASSWORD_AUTH lets the deploy test
-# sign seeded users in from the CLI with IAM credentials (Thursday's end-to-end check).
+# The browser page's client: public, so no secret. The page signs in through managed login with
+# the authorization code grant and PKCE (infra/web.tf), scope `openid`: the access token it gets
+# carries `username`, which is all the API reads. ADMIN_USER_PASSWORD_AUTH lets the smoke test
+# sign seeded users in from the CLI with IAM credentials.
 resource "aws_cognito_user_pool_client" "web" {
   name         = "${var.name}-web"
   user_pool_id = aws_cognito_user_pool.users.id
@@ -43,6 +45,14 @@ resource "aws_cognito_user_pool_client" "web" {
     "ALLOW_REFRESH_TOKEN_AUTH",
     "ALLOW_ADMIN_USER_PASSWORD_AUTH",
   ]
+  # aws only: Floci has no managed login. Callbacks: the CloudFront page and the dev server.
+  allowed_oauth_flows_user_pool_client = local.web
+  allowed_oauth_flows                  = local.web ? ["code"] : null
+  allowed_oauth_scopes                 = local.web ? ["openid"] : null
+  supported_identity_providers         = local.web ? ["COGNITO"] : null
+  callback_urls                        = local.web ? [for o in local.web_origins : "${o}/"] : null
+  logout_urls                          = local.web ? [for o in local.web_origins : "${o}/"] : null
+
   prevent_user_existence_errors = "ENABLED"
   enable_token_revocation       = true
 

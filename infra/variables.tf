@@ -31,3 +31,9 @@ variable "floci_openfga_url" {
   type        = string
   default     = "http://host.containers.internal:8080"
 }
+
+variable "web_dev_origin" {
+  description = "The page's dev server (npm run dev in web/), allowed as a sign-in callback and a CORS origin next to CloudFront. Empty to allow CloudFront only."
+  type        = string
+  default     = "http://localhost:5173"
+}
