@@ -8,6 +8,8 @@ model. All data is synthetic, with no real people.
 
 ![The manager signs in and gets a cited summary of e005, and a citation opens its source; a peer asks for the same summary and is refused.](docs/demo.gif)
 
+**Live:** <https://d5mrycd9x21yu.cloudfront.net> (while deployed; demo sign-in on request)
+
 ## How a request flows
 
 ```mermaid
