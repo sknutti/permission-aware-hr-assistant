@@ -8,7 +8,7 @@ the page calls it. Exits non-zero if any outcome differs from what the access ru
 
 Needs `make deploy` (the seeded users' passwords in .cognito-users-aws). Prints statuses, ids,
 visibilities and true/false only: never summary or document text, tokens or passwords. Each
-summary costs a few Haiku calls (about 10 summaries per run).
+summary costs a few Haiku calls (about 11 summaries per run).
 """
 
 import json
@@ -33,13 +33,13 @@ tokens: dict[str, str] = {}
 failures = 0
 
 
-def call(method: str, path: str, user: str | None) -> tuple[int, object]:
+def call(method: str, path: str, user: str | None, body: object = None) -> tuple[int, object]:
     headers = {"content-type": "application/json"}
     if user is not None:
         if user not in tokens:
             tokens[user] = sign_in(idp, pool, client, user, passwords[user]).access
         headers["authorization"] = f"Bearer {tokens[user]}"
-    data = b"{}" if method == "POST" else None
+    data = json.dumps(body or {}).encode() if method == "POST" else None
     req = urllib.request.Request(f"{web}{path}", data=data, method=method, headers=headers)
     try:
         with urllib.request.urlopen(req, timeout=40) as r:
@@ -83,9 +83,18 @@ for user, allowed, sees_hr_note in [
     hr_note = "e038-hr_note-1" in retrieved
     detail = f"{status}, {len(body['summary'])} claims, cites {cited}, HR note retrieved: {hr_note}"
     ok = status == 200 and hr_note == sees_hr_note and set(cited) <= set(retrieved)
+    detail += f", flagged {body['flagged']}"
     check(f"{user} POST /summaries/e038", ok, detail)
     check(f"{user} summary has no canary", not any(c in text for c in canaries), "none found")
     print(f"     retrieved: {', '.join(f'{d} ({visibility[d]})' for d in retrieved)}")
+
+# The planted injection: a question about peer feedback retrieves it, and the API flags it in
+# code, whatever the merged summary says.
+PEER_QUESTION = "What did colleagues say about this person in their peer feedback?"
+status, body = call("POST", "/summaries/e038", "e033", {"question": PEER_QUESTION})
+flagged = body.get("flagged") if isinstance(body, dict) else None
+ok = status == 200 and flagged == ["e038-peer_feedback-2"]
+check("e033 POST /summaries/e038 (peer feedback)", ok, f"{status}, flagged {flagged}")
 
 # Opening sources directly: OpenFGA `viewer` decides, unknown ids look like forbidden ones.
 for user, doc, expected in [

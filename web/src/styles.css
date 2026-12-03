@@ -151,6 +151,29 @@ li + li {
   text-decoration: underline;
 }
 
+.warning {
+  margin: 0.75rem 0 0;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  background: var(--warn-wash);
+  color: var(--warn-ink);
+  font-size: 0.875rem;
+}
+
+.warning button {
+  border: none;
+  background: none;
+  padding: 0 0.3rem 0 0;
+  color: var(--accent);
+  font-family: ui-monospace, monospace;
+  font-size: inherit;
+  text-decoration: underline;
+}
+
+.warning button[aria-pressed="true"] {
+  font-weight: 700;
+}
+
 .source {
   grid-area: source;
   position: sticky;

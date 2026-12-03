@@ -151,6 +151,21 @@ export function App({ api, people, username, onSignOut }: Props) {
               </li>
             ))}
           </ul>
+          {summary.flagged.length > 0 && (
+            <p className="warning">
+              Instructions to an AI found and ignored in:{" "}
+              {summary.flagged.map((docId) => (
+                <button
+                  key={docId}
+                  type="button"
+                  aria-pressed={source?.docId === docId}
+                  onClick={() => void open(docId)}
+                >
+                  {docId}
+                </button>
+              ))}
+            </p>
+          )}
         </section>
       )}
       {source !== null && (

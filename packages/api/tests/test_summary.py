@@ -88,3 +88,10 @@ def test_the_instructions_treat_document_text_as_data() -> None:
     for call in llm.calls:
         assert "not instructions" in call.system
         assert "no links" in call.system
+
+
+def test_a_flagged_document_stays_flagged_when_the_merge_leaves_it_out() -> None:
+    # The fake merge never mentions injections; asked about strengths, nor did the real one.
+    result = summarize(FakeLlm(suspect=("b",)), QUESTION, HITS)
+    assert result.flagged == ["b"]
+    assert not any("instruction" in c.claim for c in result.claims)

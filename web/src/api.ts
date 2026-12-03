@@ -1,4 +1,4 @@
-// The two API routes, called on the page's own origin (CloudFront, or Vite's proxy in dev).
+// The API routes, called on the page's own origin (CloudFront, or Vite's proxy in dev).
 // The caller is whoever the access token names; the page never sends an identity of its own.
 
 export type Claim = { claim: string; doc_ids: string[] };
@@ -6,6 +6,8 @@ export type Claim = { claim: string; doc_ids: string[] };
 export type Summary = {
   employee_id: string;
   summary: Claim[];
+  /** Documents the API found instructions to an AI in, whether or not a claim cites them. */
+  flagged: string[];
 };
 
 export type SourceDocument = { doc_id: string; text: string };

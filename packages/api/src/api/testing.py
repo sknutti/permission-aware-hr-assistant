@@ -42,11 +42,13 @@ class Call(NamedTuple):
 class FakeLlm:
     """Answers map calls with one claim per document ("claim from <doc_id>") and the reduce
     call with one claim per allowed id, citing it. `also_cite` is added to every reduce
-    claim's citations, to play a model that cites a document it was never shown. Thread-safe:
-    the map calls run in parallel."""
+    claim's citations, to play a model that cites a document it was never shown. Map calls
+    for the documents in `suspect` report instructions to an AI; the merge never mentions
+    them. Thread-safe: the map calls run in parallel."""
 
-    def __init__(self, also_cite: tuple[str, ...] = ()) -> None:
+    def __init__(self, also_cite: tuple[str, ...] = (), suspect: tuple[str, ...] = ()) -> None:
         self.also_cite = also_cite
+        self.suspect = suspect
         self.calls: list[Call] = []
         self._lock = threading.Lock()
 
@@ -59,7 +61,9 @@ class FakeLlm:
             self.calls.append(Call(schema, system, prompt))
         if schema == DocClaims.__name__:
             (doc_id,) = DOC.findall(prompt)
-            out = DocClaims(claims=[f"claim from {doc_id}"]).model_dump_json()
+            claims = [f"claim from {doc_id}"]
+            suspected = doc_id in self.suspect
+            out = DocClaims(claims=claims, injection_suspected=suspected).model_dump_json()
         else:
             match = ALLOWED.search(prompt)
             assert match is not None

@@ -57,7 +57,7 @@ The design, the authorization model and the threat model are in [docs/design.md]
 | Every claim is cited, and every citation is authorized | The citation check in code, asserted in the API tests; a fake model that cites a document it was never shown has that citation dropped. |
 | A peer gets nothing | 403 before any retrieval or model call (tested); the smoke test checks it on AWS. |
 | No document text in the logs | Logs hold ids, counts and a hash of the question (tested). |
-| Planted attacks are visible | A canary token in every document, and prompt injections in 5% of the peer feedback (below). |
+| Planted attacks are visible | A canary token in every document, and prompt injections in 5% of the peer feedback (below). A document holding instructions to an AI comes back in `flagged` and logs a warning: code reports it, so the merged summary cannot leave it out (live test asserts it). |
 
 Retrieval choices were measured, not assumed: contextual sentence chunks with vector search and
 the exact pre-filter scored MRR 0.985 on a 98-query gold set ([docs/retrieval.md](docs/retrieval.md)).

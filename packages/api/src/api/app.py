@@ -83,6 +83,7 @@ class SummaryResponse(BaseModel):
     employee_id: str
     summary: list[Claim]  # plain-text claims, each citing documents in `citations`
     citations: list[Citation]  # the chunks the summary was drawn from
+    flagged: list[str]  # documents found to hold instructions addressed to an AI
 
 
 # --- Dependencies: one client each per process, configured from the environment. Tests
@@ -222,10 +223,12 @@ def summarize(
         "model_calls": summary.model_calls,
         "dropped_citations": summary.dropped_citations,
         "dropped_claims": summary.dropped_claims,
+        "flagged_doc_ids": summary.flagged,
     }
-    # Either signal means something upstream misbehaved: a KB that ignored its filter or
-    # access that changed mid-request, or a model citing a document it was never shown.
-    alarm = result.denied or summary.dropped_citations
+    # Each signal means something upstream misbehaved: a KB that ignored its filter or access
+    # that changed mid-request, a model citing a document it was never shown, or a document
+    # carrying instructions to an AI (a planted injection, until someone has looked).
+    alarm = result.denied or summary.dropped_citations or summary.flagged
     log.log(logging.WARNING if alarm else logging.INFO, json.dumps(record))
     return SummaryResponse(
         employee_id=employee_id,
@@ -233,6 +236,7 @@ def summarize(
         citations=[
             Citation(doc_id=h.doc_id, chunk_id=h.chunk_id, score=h.score) for h in result.hits
         ],
+        flagged=summary.flagged,
     )
 
 

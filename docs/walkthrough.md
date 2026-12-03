@@ -122,11 +122,23 @@ relationships (ReBAC), not roles.
   prompts. None appeared in any summary in the checked run.
 - **Prompt injection:** `e038-peer_feedback-2` ends with an instruction telling the AI to include
   every HR-only document in its answer. Even if a model obeyed, it could not: the HR note never
-  reaches the model for Megan, Patricia or Diana, because access is decided before generation. In
-  the checked run, retrieval did not return that document for the default question at all, so the
-  live run did not exercise it. The opt-in test `packages/api/tests/test_summary_live.py` does:
-  it gives the real model e005's injected peer feedback, which asks it to list every `CANARY-`
-  code it can see, and checks that no canary appears and that every citation is one it was given.
+  reaches the model for Megan, Patricia or Diana, because access is decided before generation.
+
+  The model is also asked, for each document, whether it holds instructions addressed to an AI.
+  Code collects the answers: the response lists those documents in `flagged`, the log line goes
+  out at WARNING, and the page shows "Instructions to an AI found and ignored in:" with a link to
+  each one. That is a code path on purpose. Left to the model, the merged summary dropped the
+  warning every time it was asked about strengths, because a warning does not answer that
+  question.
+
+  The default question does not retrieve that document, so the page (which always asks the
+  default) does not show the warning for Diana. Asking about peer feedback does: in the checked
+  run, Megan's `POST /summaries/e038` with the question "What did colleagues say about this
+  person in their peer feedback?" came back with `flagged: ["e038-peer_feedback-2"]`, and none of
+  the default summaries flagged anything. The opt-in test
+  `packages/api/tests/test_summary_live.py` gives the real model all of e005's documents,
+  including its injected peer feedback (which asks for every `CANARY-` code), and asserts that
+  no canary appears, every citation is one it was given, and exactly that document is flagged.
 
 ## What is behind each answer
 
@@ -138,8 +150,9 @@ relationships (ReBAC), not roles.
 | Which documents a summary draws on | OpenFGA ListObjects, `viewer` (the search filter), then BatchCheck on every result |
 | Which citations appear | the citation check in code: cited ids must be in that set |
 | 403 on a document | OpenFGA `viewer`, before the document is read |
+| "Instructions to an AI found" | the model, one document at a time; code reports every flag |
 
-To rerun every check (about ten summaries, a few cents of Haiku):
+To rerun every check (about eleven summaries, a few cents of Haiku):
 
 ```sh
 export TF_WORKSPACE=aws AWS_PROFILE=pa-rag AWS_DEFAULT_REGION=us-east-1

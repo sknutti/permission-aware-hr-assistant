@@ -13,6 +13,7 @@ const SUMMARY: Summary = {
     { claim: "Delivered the billing migration early.", doc_ids: ["e005-review-1", "e005-goals-1"] },
     { claim: "Wants to lead a team next year.", doc_ids: ["e005-goals-1"] },
   ],
+  flagged: [],
 };
 
 function fakeApi(overrides: Partial<Api> = {}): Api {
@@ -74,6 +75,22 @@ describe("App", () => {
     const user = await summarize(fakeApi({ document: async () => { throw new ApiError(403); } }));
     await user.click(await screen.findByRole("button", { name: "Source 1: e005-review-1" }));
     expect((await screen.findByRole("alert")).textContent).toBe("You may not view e005-review-1.");
+  });
+
+  it("warns about documents holding instructions to an AI, and opens them", async () => {
+    const flagged = { ...SUMMARY, flagged: ["e005-peer_feedback-2"] };
+    const user = await summarize(fakeApi({ summarize: async () => flagged }));
+    const warning = await screen.findByText(/Instructions to an AI found and ignored in/);
+    expect(warning.textContent).toBe("Instructions to an AI found and ignored in: e005-peer_feedback-2");
+    await user.click(screen.getByRole("button", { name: "e005-peer_feedback-2" }));
+    const source = await screen.findByRole("region", { name: "e005-peer_feedback-2" });
+    expect(source.textContent).toContain("Text of e005-peer_feedback-2");
+  });
+
+  it("shows no warning when nothing was flagged", async () => {
+    await summarize(fakeApi());
+    await screen.findByText("Wants to lead a team next year.");
+    expect(screen.queryByText(/Instructions to an AI/)).toBeNull();
   });
 
   it("suggests the people the caller may summarize, by name and title", async () => {

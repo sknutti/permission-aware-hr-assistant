@@ -94,6 +94,20 @@ def test_a_citation_outside_the_allowed_set_is_dropped_and_alarms(
     assert '"dropped_citations": ' in rec.getMessage()
 
 
+def test_a_flagged_document_is_reported_and_alarms(
+    client: Client, acls: Mapping[str, Acl], llm: FakeLlm, caplog: pytest.LogCaptureFixture
+) -> None:
+    doc = sorted(_visible_about(acls, "m1", "i1"))[0]
+    llm.suspect = (doc,)
+    with caplog.at_level(logging.INFO, logger="api"):
+        r = client("m1").post("/summaries/i1", json={})
+    assert r.status_code == 200
+    assert r.json()["flagged"] == [doc]
+    (rec,) = [rec for rec in caplog.records if rec.name == "api"]
+    assert rec.levelno == logging.WARNING
+    assert f'"flagged_doc_ids": ["{doc}"]' in rec.getMessage()
+
+
 def test_no_verified_caller_is_401(client: Client) -> None:
     assert client(None).post("/summaries/i1", json={}).status_code == 401
 
