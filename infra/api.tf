@@ -50,6 +50,14 @@ resource "aws_apigatewayv2_route" "documents" {
   authorizer_id      = aws_apigatewayv2_authorizer.cognito.id
 }
 
+resource "aws_apigatewayv2_route" "employees" {
+  api_id             = aws_apigatewayv2_api.http.id
+  route_key          = "GET /employees"
+  target             = "integrations/${aws_apigatewayv2_integration.lambda.id}"
+  authorization_type = "JWT"
+  authorizer_id      = aws_apigatewayv2_authorizer.cognito.id
+}
+
 resource "aws_cloudwatch_log_group" "api_access" {
   name              = "/aws/apigateway/${var.name}-api"
   retention_in_days = 14
@@ -81,7 +89,7 @@ resource "aws_apigatewayv2_stage" "default" {
   }
 }
 
-# Only this API may invoke the function, and only through its two routes.
+# Only this API may invoke the function, and only through its three routes.
 resource "aws_lambda_permission" "api" {
   statement_id  = "AllowHttpApi"
   action        = "lambda:InvokeFunction"
@@ -96,4 +104,12 @@ resource "aws_lambda_permission" "api_documents" {
   function_name = aws_lambda_function.api.function_name
   principal     = "apigateway.amazonaws.com"
   source_arn    = "${aws_apigatewayv2_api.http.execution_arn}/*/GET/documents/*"
+}
+
+resource "aws_lambda_permission" "api_employees" {
+  statement_id  = "AllowHttpApiEmployees"
+  action        = "lambda:InvokeFunction"
+  function_name = aws_lambda_function.api.function_name
+  principal     = "apigateway.amazonaws.com"
+  source_arn    = "${aws_apigatewayv2_api.http.execution_arn}/*/GET/employees"
 }

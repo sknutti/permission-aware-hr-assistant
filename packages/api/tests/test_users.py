@@ -4,7 +4,7 @@ import re
 import stat
 from typing import TYPE_CHECKING
 
-from api.users import password, pick, read_passwords, write_passwords
+from api.users import password, pick, read_passwords, seed_cast, walkthrough_cast, write_passwords
 from authz.testing import SMALL_ORG
 
 if TYPE_CHECKING:
@@ -19,6 +19,25 @@ def test_pick_seeds_the_subject_their_manager_hr_partner_and_a_peer() -> None:
         ("h1", "hr_partner", True),
         ("i2", "peer", False),
     ]
+
+
+def test_the_walkthrough_cast_adds_a_skip_level_and_another_teams_manager() -> None:
+    users = walkthrough_cast(SMALL_ORG, "i1")
+    assert [(u.username, u.role, u.allowed) for u in users] == [
+        ("i1", "subject", True),
+        ("m1", "manager", True),
+        ("d1", "director", True),
+        ("h1", "hr_partner", True),
+        ("i2", "peer", False),
+        ("m2", "other_manager", False),
+    ]
+
+
+def test_seeding_both_casts_names_each_user_once() -> None:
+    users = seed_cast(SMALL_ORG, smoke_subject="i1", walkthrough_subject="i2")
+    names = [u.username for u in users]
+    assert len(names) == len(set(names))
+    assert set(names) == {"i1", "m1", "h1", "i2", "d1", "m2"}
 
 
 def test_passwords_meet_the_pool_policy_and_differ() -> None:

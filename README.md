@@ -6,9 +6,11 @@ summary drawn only from documents they may see; a peer asking the same question 
 Access is decided by OpenFGA on every request: never by the search index, and never by the
 model. All data is synthetic, with no real people.
 
-![The manager signs in and gets a cited summary of e005, and a citation opens its source; a peer asks for the same summary and is refused.](docs/demo.gif)
+![The manager signs in and gets a cited summary of e038, and a citation opens its source; a peer asks for the same summary and is refused.](docs/demo.gif)
 
-**Live:** <https://d5mrycd9x21yu.cloudfront.net> (while deployed; demo sign-in on request)
+**Live:** <https://d5mrycd9x21yu.cloudfront.net> (while deployed; demo sign-in on request).
+**Try it:** [docs/walkthrough.md](docs/walkthrough.md) follows one employee and six people who ask
+about her: who gets a summary, who gets the HR note, who is refused, and why.
 
 ## How a request flows
 
@@ -40,7 +42,8 @@ For `POST /summaries/{employee_id}`:
    structured output `[{claim, doc_ids}]`. Code then drops any citation outside the authorized
    set, and any claim left without one. The model never decides access.
 
-`GET /documents/{doc_id}` is the source behind a citation: OpenFGA `viewer` decides before the
+`GET /employees` lists whom the caller may summarize (OpenFGA ListObjects), for the page's
+suggestions only. `GET /documents/{doc_id}` is the source behind a citation: OpenFGA `viewer` decides before the
 document is read, and an unknown id gets the same 403 as a forbidden one.
 
 The design, the authorization model and the threat model are in [docs/design.md](docs/design.md).
@@ -77,8 +80,8 @@ make web-dev                      # optional: the page on localhost:5173 against
 make destroy                      # everything, the Knowledge Base included
 ```
 
-`make deploy` prints the page's URL. Sign in as e003 (the manager) or e014 (a peer); the
-passwords are in `.cognito-users-aws`. Running it costs about $7 a month for OpenFGA on
+`make deploy` prints the page's URL and seeds nine users (passwords in `.cognito-users-aws`): the
+smoke test's four around e005, and the [walkthrough](docs/walkthrough.md)'s cast around e038. Running it costs about $7 a month for OpenFGA on
 Lightsail, plus cents per summary for Bedrock. Details, and Floci's gaps, are in
 [infra/README.md](infra/README.md).
 
@@ -90,10 +93,12 @@ uv run ruff check . && uv run ty check && uv run pyright && uv run pytest
 cd web && npm ci && npm test && npm run build
 ```
 
-`make package` builds the Lambda zip; `scripts/record_demo.py` re-records the GIF above.
+`make package` builds the Lambda zip; `scripts/record_demo.py` re-records the GIF above;
+`scripts/walkthrough_check.py` checks every walkthrough scenario against the deployed app.
 
 ## Docs
 
+- [docs/walkthrough.md](docs/walkthrough.md): the app, scenario by scenario
 - [docs/design.md](docs/design.md): architecture, authorization model, threat model
 - [docs/retrieval.md](docs/retrieval.md): the retrieval experiments and what was chosen
 - [docs/adr-002-bedrock-kb-vs-pgvector.md](docs/adr-002-bedrock-kb-vs-pgvector.md) and

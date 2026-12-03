@@ -32,10 +32,12 @@ for pkg in "${workspace[@]}"; do
   fi
 done
 
-# The source documents behind citations (GET /documents/{doc_id}), Markdown only: CORPUS_DIR in
-# infra/lambda.tf points here. The .metadata.json sidecars stay out; OpenFGA holds the ACLs.
+# The source documents behind citations (GET /documents/{doc_id}), Markdown only, and the org
+# for names in GET /employees: CORPUS_DIR and ORG_FILE in infra/lambda.tf point here. The
+# .metadata.json sidecars stay out; OpenFGA holds the ACLs.
 mkdir -p "$staging/pkg/corpus/docs"
 cp corpus/docs/*.md "$staging/pkg/corpus/docs/"
+cp corpus/org.json "$staging/pkg/corpus/org.json"
 
 mkdir -p dist
 # Reproducible: sorted entries, one fixed timestamp. The same tree gives the same zip, so a

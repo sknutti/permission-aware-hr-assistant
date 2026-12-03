@@ -1,5 +1,6 @@
-"""Record docs/demo.gif from the deployed page: the manager gets a cited summary of e005 and
-opens a source; the peer asks for the same summary and is refused.
+"""Record docs/demo.gif from the deployed page, with docs/walkthrough.md's cast: the manager gets a
+cited summary of e038 and opens a source; a peer asks for the same summary and is refused.
+(The page's suggestions are a native datalist, which screenshots do not capture.)
 
     uv run --no-project --with playwright --with pillow python scripts/record_demo.py \
       "$(TF_WORKSPACE=aws terraform -chdir=infra output -raw web_url)"
@@ -19,7 +20,8 @@ from playwright.sync_api import Page, sync_playwright
 
 USERS = Path(".cognito-users-aws")
 OUT = Path("docs/demo.gif")
-SUBJECT = "e005"
+SUBJECT = "e038"
+MANAGER, PEER = "e033", "e034"
 VIEWPORT = {"width": 1200, "height": 720}
 WIDTH = 960  # the GIF's width; frames are scaled down to it
 
@@ -61,7 +63,7 @@ with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=chromium) if chromium else p.chromium.launch()
 
     page = browser.new_page(viewport=VIEWPORT)
-    sign_in(page, "e003")
+    sign_in(page, MANAGER)
     ask(page)
     shot(page, "manager: cited summary", 3500)
     page.locator("button.cite").first.click()
@@ -70,7 +72,7 @@ with sync_playwright() as p:
     page.close()
 
     page = browser.new_page(viewport=VIEWPORT)
-    sign_in(page, "e014")
+    sign_in(page, PEER)
     ask(page)
     shot(page, "peer: refused", 4000)
     page.close()

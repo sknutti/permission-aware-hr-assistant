@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 import pytest
 from fastapi.testclient import TestClient
 
-from api.app import app, converse_client, documents, fga_client, kb_client, kb_id
+from api.app import app, converse_client, documents, fga_client, kb_client, kb_id, org
 from api.testing import FakeDocuments, FakeLlm, with_event
 from authz.fga import API_URL, connect, load, reachable, read_model
 from authz.testing import SMALL_ORG, every_visibility
@@ -73,6 +73,7 @@ def client(
         kb_id: lambda: "kb",
         converse_client: lambda: llm,
         documents: lambda: docs,
+        org: lambda: SMALL_ORG,
     }
     try:
         yield lambda caller: TestClient(with_event(app, caller))

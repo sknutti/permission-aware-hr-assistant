@@ -21,15 +21,15 @@ What it creates:
   `contextual/` prefix.
 - both targets: the API. A Cognito user pool (admin-created users only, username = employee id)
   and a public app client; the Lambda (`python3.14`, arm64, FastAPI behind Mangum) with a role
-  limited to its log group, the KB, Haiku 4.5 and one SSM parameter; an HTTP API whose two routes,
-  `POST /summaries/{employee_id}` and `GET /documents/{doc_id}` (the source behind a citation),
-  sit behind Cognito's JWT authorizer, with throttling and access logs of ids and status codes.
+  limited to its log group, the KB, Haiku 4.5 and one SSM parameter; an HTTP API whose three routes,
+  `POST /summaries/{employee_id}`, `GET /documents/{doc_id}` (the source behind a citation) and
+  `GET /employees` (whom the caller may summarize), sit behind Cognito's JWT authorizer, with throttling and access logs of ids and status codes.
 - `aws` only (Floci 2.5.0 has no CloudFront): the page (`web/`, React) in a private S3 bucket
   behind CloudFront, and Cognito managed login (v2) for sign-in, authorization code + PKCE. The
-  API is served from the same distribution (`/summaries/*`, `/documents/*`, never cached), so the
-  page calls its own origin: no CORS, and its Content-Security-Policy lets it connect only to
-  itself and Cognito. `http://localhost:5173` is also an allowed callback, for `make web-dev`;
-  set `web_dev_origin = ""` to drop it.
+  API is served from the same distribution (`/summaries/*`, `/documents/*`, `/employees`, never
+  cached), so the page calls its own origin: no CORS, and its Content-Security-Policy lets it
+  connect only to itself and Cognito. `http://localhost:5173` is also an allowed callback, for
+  `make web-dev`; set `web_dev_origin = ""` to drop it.
 - `aws` only: OpenFGA on a Lightsail container service, Nano, `memory` datastore, preshared key
   in SSM (ADR-003). On `floci` the Lambda uses the local OpenFGA container instead.
 
@@ -50,9 +50,10 @@ make web-dev                    # the page on localhost:5173 against the deploye
 make destroy                    # AWS: everything, the Knowledge Base included
 ```
 
-`seed` creates four Cognito users around e005 (subject, manager, HR partner, peer) with fresh
-passwords in `.cognito-users-<target>` (git-ignored, mode 600). `smoke` signs each in and
-expects 200, 200, 200, 403, then 401 for an ID token and 401 for no token. On Floci the smoke
+`seed` creates nine Cognito users with fresh passwords in `.cognito-users-<target>` (git-ignored,
+mode 600): four around e005 for the smoke test (subject, manager, HR partner, peer), and the
+cast of [docs/walkthrough.md](../docs/walkthrough.md) around e038. `smoke` signs in the first four
+and expects 200, 200, 200, 403, then 401 for an ID token and 401 for no token. On Floci the smoke
 test invokes the Lambda directly (see the caveat below), and an allowed caller gets 500, because
 the request passes authorization and then fails at the missing Knowledge Base.
 

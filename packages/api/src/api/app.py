@@ -38,9 +38,10 @@ from api.documents import CorpusDir, Documents
 from api.identity import EMPLOYEE_ID, event_field, verified_caller
 from api.summary import Claim
 from api.summary import summarize as cited_summary
-from authz.fga import API_URL, STORE_NAME, can_summarize, connect, viewable
+from authz.fga import API_URL, STORE_NAME, can_summarize, connect, list_summarizable, viewable
 from authz.reconcile import find_store, latest_model
 from hr_synth.bedrock import make_client as make_converse_client
+from hr_synth.models import Org
 from retrieval.kb import make_client
 from retrieval.secure import secure_retrieve
 
@@ -59,6 +60,12 @@ app = FastAPI(title="Permission-aware HR assistant")
 
 class SummaryRequest(BaseModel):
     question: str = Field(default=DEFAULT_QUESTION, min_length=1, max_length=500)
+
+
+class Person(BaseModel):
+    id: str
+    name: str
+    title: str
 
 
 class DocumentResponse(BaseModel):
@@ -150,6 +157,14 @@ def documents() -> Documents:
     return CorpusDir(FilePath(os.environ.get("CORPUS_DIR", "corpus/docs")))
 
 
+@cache
+def org() -> Org:
+    """Names and titles for the suggestions. Never the access rules: OpenFGA holds those."""
+    return Org.model_validate_json(
+        FilePath(os.environ.get("ORG_FILE", "corpus/org.json")).read_text()
+    )
+
+
 def kb_id() -> str:
     return os.environ["KB_ID"]
 
@@ -168,6 +183,7 @@ KbId = Annotated[str, Depends(kb_id)]
 RequestId = Annotated[str, Depends(request_id)]
 EmployeeId = Annotated[str, Path(pattern=f"^{EMPLOYEE_ID.pattern}$")]
 Docs = Annotated[Documents, Depends(documents)]
+People = Annotated[Org, Depends(org)]
 # Letters, digits, '_' and '-': no '.' or '/', so an id never names a path outside the corpus.
 DocId = Annotated[str, Path(pattern=r"^[a-z0-9][a-z0-9_-]{0,63}$")]
 
@@ -218,6 +234,16 @@ def summarize(
             Citation(doc_id=h.doc_id, chunk_id=h.chunk_id, score=h.score) for h in result.hits
         ],
     )
+
+
+@app.get("/employees")
+def summarizable(caller: Caller, fga: Fga, people: People, rid: RequestId) -> list[Person]:
+    """Whom the caller may summarize, by id. Suggestions only: a summary request is checked on
+    its own, and an id from anywhere else still gets its 403."""
+    ids = list_summarizable(fga, caller)
+    log.info(json.dumps({"request_id": rid, "caller": caller, "employees": len(ids)}))
+    by_id = people.by_id()
+    return [Person(id=i, name=by_id[i].name, title=by_id[i].title) for i in ids if i in by_id]
 
 
 @app.get("/documents/{doc_id}")

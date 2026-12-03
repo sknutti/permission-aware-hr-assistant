@@ -1,7 +1,23 @@
-import { type FormEvent, useState } from "react";
-import { type Api, ApiError, type SourceDocument, type Summary } from "./api";
+import { type FormEvent, Suspense, use, useId, useState } from "react";
+import { type Api, ApiError, type Person, type SourceDocument, type Summary } from "./api";
 
-type Props = { api: Api; username: string; onSignOut: () => void };
+type Props = {
+  api: Api;
+  /** Whom the caller may summarize. Suggestions only: any id can still be typed and sent. */
+  people: Promise<Person[]>;
+  username: string;
+  onSignOut: () => void;
+};
+
+function Suggestions({ id, people }: { id: string; people: Promise<Person[]> }) {
+  return (
+    <datalist id={id}>
+      {use(people).map((p) => (
+        <option key={p.id} value={p.id} label={`${p.name}, ${p.title}`} />
+      ))}
+    </datalist>
+  );
+}
 
 /** Each cited document's number, in order of first citation. */
 function numbering(summary: Summary): Map<string, number> {
@@ -48,7 +64,8 @@ function SourceText({ text }: { text: string }) {
   );
 }
 
-export function App({ api, username, onSignOut }: Props) {
+export function App({ api, people, username, onSignOut }: Props) {
+  const listId = useId();
   const [employeeId, setEmployeeId] = useState("");
   const [result, setResult] = useState<Result>({ state: "idle" });
   const [source, setSource] = useState<Source | null>(null);
@@ -91,7 +108,16 @@ export function App({ api, username, onSignOut }: Props) {
       <form onSubmit={submit}>
         <label>
           Employee ID
-          <input value={employeeId} onChange={(e) => setEmployeeId(e.target.value)} required />
+          <input
+            value={employeeId}
+            onChange={(e) => setEmployeeId(e.target.value)}
+            list={listId}
+            autoComplete="off"
+            required
+          />
+          <Suspense>
+            <Suggestions id={listId} people={people} />
+          </Suspense>
         </label>
         <button type="submit" disabled={result.state === "loading"}>
           Summarize

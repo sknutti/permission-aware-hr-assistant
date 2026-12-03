@@ -1,8 +1,8 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 import { cleanup } from "@testing-library/react";
-import { type Api, ApiError, type SourceDocument, type Summary } from "./api";
+import { type Api, ApiError, type Person, type SourceDocument, type Summary } from "./api";
 import { App } from "./App";
 
 afterEach(cleanup);
@@ -19,13 +19,14 @@ function fakeApi(overrides: Partial<Api> = {}): Api {
   return {
     summarize: async () => SUMMARY,
     document: async (docId): Promise<SourceDocument> => ({ doc_id: docId, text: `# Source\n\nText of ${docId}` }),
+    employees: async () => [],
     ...overrides,
   };
 }
 
 async function summarize(api: Api, employeeId = "e005") {
   const user = userEvent.setup();
-  render(<App api={api} username="e002" onSignOut={() => {}} />);
+  render(<App api={api} people={Promise.resolve([])} username="e002" onSignOut={() => {}} />);
   await user.type(screen.getByLabelText("Employee ID"), employeeId);
   await user.click(screen.getByRole("button", { name: "Summarize" }));
   return user;
@@ -73,5 +74,24 @@ describe("App", () => {
     const user = await summarize(fakeApi({ document: async () => { throw new ApiError(403); } }));
     await user.click(await screen.findByRole("button", { name: "Source 1: e005-review-1" }));
     expect((await screen.findByRole("alert")).textContent).toBe("You may not view e005-review-1.");
+  });
+
+  it("suggests the people the caller may summarize, by name and title", async () => {
+    const people: Person[] = [
+      { id: "e033", name: "Ana Diaz", title: "Engineering Manager" },
+      { id: "e038", name: "Jill Rhodes", title: "Software Engineer" },
+    ];
+    const loaded = Promise.resolve(people);
+    // Inside act, so React's retry after the promise resolves is flushed before we look.
+    await act(async () => {
+      render(<App api={fakeApi()} people={loaded} username="e033" onSignOut={() => {}} />);
+      await loaded;
+    });
+    const list = document.getElementById(screen.getByLabelText("Employee ID").getAttribute("list") ?? "");
+    const options = [...(list?.querySelectorAll("option") ?? [])].map((o) => [o.value, o.label]);
+    expect(options).toEqual([
+      ["e033", "Ana Diaz, Engineering Manager"],
+      ["e038", "Jill Rhodes, Software Engineer"],
+    ]);
   });
 });

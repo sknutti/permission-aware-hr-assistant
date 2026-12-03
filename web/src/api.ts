@@ -10,6 +10,9 @@ export type Summary = {
 
 export type SourceDocument = { doc_id: string; text: string };
 
+/** Someone the caller may summarize: suggestions only, the API checks every request itself. */
+export type Person = { id: string; name: string; title: string };
+
 export class ApiError extends Error {
   readonly status: number;
 
@@ -22,6 +25,7 @@ export class ApiError extends Error {
 export type Api = {
   summarize(employeeId: string): Promise<Summary>;
   document(docId: string): Promise<SourceDocument>;
+  employees(): Promise<Person[]>;
 };
 
 export function makeApi(accessToken: () => Promise<string>): Api {
@@ -43,5 +47,6 @@ export function makeApi(accessToken: () => Promise<string>): Api {
         body: "{}",
       }),
     document: (docId) => call<SourceDocument>(`/documents/${encodeURIComponent(docId)}`),
+    employees: () => call<Person[]>("/employees"),
   };
 }

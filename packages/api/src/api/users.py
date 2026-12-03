@@ -4,8 +4,10 @@
     uv run python -m api.users smoke --pool <id> --client <id> --api <url> [--endpoint-url ...]
     uv run python -m api.users smoke --pool <id> --client <id> --invoke <function> ...
 
-`seed` creates four users around one subject, each with their employee id as username (the
-claim the API reads, api/identity.py): the subject, their manager, their HR partner, and a peer.
+`seed` creates the users around two subjects, each with their employee id as username (the
+claim the API reads, api/identity.py): for the smoke test, e005, their manager, their HR partner
+and a peer; for docs/walkthrough.md, the same around e038 plus a skip-level director and a
+manager from another team.
 Each gets a fresh random password, set permanent, written to `--users-file` (default
 `.cognito-users`; git-ignored, mode 600) and never printed. Running it again resets the passwords.
 
@@ -44,12 +46,15 @@ if TYPE_CHECKING:
     from mypy_boto3_lambda import LambdaClient
 
 SUBJECT = "e005"  # has an injected peer-feedback document (the live summary test uses it)
+# docs/walkthrough.md's subject: has an HR-only note and an injected peer-feedback document,
+# and a skip-level director, so every visibility rule shows up in one person's summaries.
+WALKTHROUGH_SUBJECT = "e038"
 USERS_FILE = Path(".cognito-users")  # git-ignored
 
 
 class SeedUser(NamedTuple):
     username: str
-    role: str  # subject, manager, hr_partner, peer
+    role: str  # subject, manager, director, hr_partner, peer, other_manager
     allowed: bool  # whether the API lets this user summarize the subject
 
 
@@ -70,6 +75,35 @@ def pick(org: Org, subject: str = SUBJECT) -> list[SeedUser]:
         SeedUser(me.hr_partner_id, "hr_partner", allowed=True),
         SeedUser(peer, "peer", allowed=False),
     ]
+
+
+def walkthrough_cast(org: Org, subject: str = WALKTHROUGH_SUBJECT) -> list[SeedUser]:
+    """pick()'s four, plus the subject's skip-level and a manager from another team."""
+    people = org.by_id()
+    subject_, manager, hr, peer = pick(org, subject)
+    director = people[manager.username].reports_to
+    if director is None:
+        raise ValueError(f"{subject} needs a skip-level above their manager")
+    chain = {manager.username, director}
+    other = next(e.id for e in org.employees if e.role == "manager" and e.id not in chain)
+    return [
+        subject_,
+        manager,
+        SeedUser(director, "director", allowed=True),
+        hr,
+        peer,
+        SeedUser(other, "other_manager", allowed=False),
+    ]
+
+
+def seed_cast(
+    org: Org, smoke_subject: str = SUBJECT, walkthrough_subject: str = WALKTHROUGH_SUBJECT
+) -> list[SeedUser]:
+    """Everyone `seed` creates: the smoke test's four, then the walkthrough's, each once."""
+    users: dict[str, SeedUser] = {}
+    for u in [*pick(org, smoke_subject), *walkthrough_cast(org, walkthrough_subject)]:
+        users.setdefault(u.username, u)
+    return list(users.values())
 
 
 def password() -> str:
@@ -244,7 +278,7 @@ def main(argv: list[str] | None = None) -> int:
             send = functools.partial(invoke, fn, args.invoke)
         return smoke(idp, send, args)
     org = Org.model_validate_json((Path(args.corpus) / "org.json").read_text())
-    users = pick(org)
+    users = seed_cast(org)
     users_file = Path(args.users_file)
     write_passwords(seed(idp, args.pool, users), users_file)
     print(json.dumps({u.username: u.role for u in users}))

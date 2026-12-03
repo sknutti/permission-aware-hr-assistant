@@ -93,6 +93,7 @@ resource "aws_lambda_function" "api" {
       OPENFGA_API_TOKEN_PARAM = local.floci ? "" : local.openfga_token_param
       KB_ID                   = local.kb_id
       CORPUS_DIR              = "/var/task/corpus/docs" # scripts/package_lambda.sh puts it there
+      ORG_FILE                = "/var/task/corpus/org.json"
     }
   }
 

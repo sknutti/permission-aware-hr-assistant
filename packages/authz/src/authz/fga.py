@@ -134,6 +134,19 @@ def list_viewable(client: OpenFgaClient, employee_id: str) -> list[str]:
     return sorted(o.removeprefix("document:") for o in objects)
 
 
+def list_summarizable(client: OpenFgaClient, employee_id: str) -> list[str]:
+    """The ids of every employee whose summary the employee may request: themselves, everyone
+    below them, and everyone they are HR partner for. For suggestions, not the authorization:
+    POST /summaries checks `can_summarize` itself. Raises at the server's result cap."""
+    request = ClientListObjectsRequest(
+        user=employee(employee_id), relation="can_summarize", type="employee"
+    )
+    objects = [str(o) for o in client.list_objects(request).objects]
+    if len(objects) >= LIST_OBJECTS_MAX_RESULTS:
+        raise RuntimeError(f"ListObjects hit its {LIST_OBJECTS_MAX_RESULTS}-result cap")
+    return sorted(o.removeprefix("employee:") for o in objects)
+
+
 def viewable(client: OpenFgaClient, employee_id: str, doc_ids: Iterable[str]) -> set[str]:
     """The subset of doc_ids the employee may view: the after-check."""
     docs = sorted(set(doc_ids))

@@ -2,10 +2,10 @@
 # (authorization code + PKCE; the page never sees a password). `aws` only: Floci 2.5.0 has no
 # CloudFront, and its JWT authorizer refuses every token anyway (infra/README.md).
 #
-# The API is served from the same distribution (/summaries/*, /documents/*, never cached), so
-# the page and the API share one origin: no CORS, and the page may connect only to itself and
-# Cognito. `make deploy` builds web/ and syncs it here; config.json (below) says where the
-# sign-in pages are, so one build serves any deploy.
+# The API is served from the same distribution (/summaries/*, /documents/*, /employees, never
+# cached), so the page and the API share one origin: no CORS, and the page may connect only to
+# itself and Cognito. `make deploy` builds web/ and syncs it here; config.json (below) says
+# where the sign-in pages are, so one build serves any deploy.
 
 locals {
   web            = !local.floci
@@ -172,7 +172,7 @@ resource "aws_cloudfront_distribution" "web" {
   # The API: never cached; every viewer header but Host reaches it (Authorization included),
   # so the JWT authorizer sees the request as if the page had called it directly.
   dynamic "ordered_cache_behavior" {
-    for_each = ["/summaries/*", "/documents/*"]
+    for_each = ["/summaries/*", "/documents/*", "/employees"]
     content {
       path_pattern               = ordered_cache_behavior.value
       target_origin_id           = "api"

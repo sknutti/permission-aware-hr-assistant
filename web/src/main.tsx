@@ -1,7 +1,7 @@
 // Before the first render: read config.json and finish a sign-in redirect if there is one, so
 // no component has to wait on either.
 
-import { StrictMode, useSyncExternalStore } from "react";
+import { StrictMode, useMemo, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import { makeApi } from "./api";
 import { App } from "./App";
@@ -10,6 +10,13 @@ import "./styles.css";
 
 function Root({ auth }: { auth: Auth }) {
   const user = useSyncExternalStore(auth.subscribe, auth.current);
+  const api = useMemo(() => makeApi(auth.accessToken), [auth]);
+  // Once per signed-in user. No suggestions is fine: the form still works without them.
+  const signedIn = user?.profile.sub;
+  const people = useMemo(
+    () => (signedIn ? api.employees().catch(() => []) : Promise.resolve([])),
+    [api, signedIn],
+  );
   if (user === null) {
     return (
       <main className="signed-out">
@@ -22,7 +29,7 @@ function Root({ auth }: { auth: Auth }) {
   }
   const username = String(user.profile["cognito:username"] ?? user.profile.sub);
   return (
-    <App api={makeApi(auth.accessToken)} username={username} onSignOut={() => void auth.signOut()} />
+    <App api={api} people={people} username={username} onSignOut={() => void auth.signOut()} />
   );
 }
 
