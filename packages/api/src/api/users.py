@@ -2,19 +2,28 @@
 
     uv run python -m api.users seed  --pool <id>                     [--endpoint-url ...]
     uv run python -m api.users smoke --pool <id> --client <id> --api <url> [--endpoint-url ...]
+    uv run python -m api.users smoke --pool <id> --client <id> --invoke <function> ...
 
 `seed` creates four users around one subject, each with their employee id as username (the
 claim the API reads, api/identity.py): the subject, their manager, their HR partner, and a peer.
-Each gets a fresh random password, set permanent, written to `.cognito-users` (git-ignored,
-mode 600) and never printed. Running it again resets the passwords.
+Each gets a fresh random password, set permanent, written to `--users-file` (default
+`.cognito-users`; git-ignored, mode 600) and never printed. Running it again resets the passwords.
 
 `smoke` signs each one in (ADMIN_USER_PASSWORD_AUTH, with the caller's IAM credentials) and posts
 to /summaries/<subject> with their access token, then once with an ID token and once with none.
 It prints usernames and status codes only.
+
+`--invoke <function>` skips API Gateway and invokes the Lambda with the HTTP API event the JWT
+authorizer would have passed on: the token's claims, decoded here without verifying them. It is
+for Floci, whose authorizer refuses every token (infra/README.md); on AWS use `--api`, which
+tests the authorizer too. `--allowed-status` is what an allowed caller should get: 200 on AWS,
+500 on Floci, where the request passes authorization and then fails at the missing Knowledge Base.
 """
 
 import argparse
+import base64
 import contextlib
+import functools
 import json
 import os
 import secrets
@@ -22,14 +31,17 @@ import string
 import urllib.error
 import urllib.request
 from pathlib import Path
-from typing import TYPE_CHECKING, NamedTuple, cast
+from typing import TYPE_CHECKING, Any, NamedTuple, cast
 
 import boto3
 
 from hr_synth.models import Org
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from mypy_boto3_cognito_idp import CognitoIdentityProviderClient
+    from mypy_boto3_lambda import LambdaClient
 
 SUBJECT = "e005"  # has an injected peer-feedback document (the live summary test uses it)
 USERS_FILE = Path(".cognito-users")  # git-ignored
@@ -38,7 +50,7 @@ USERS_FILE = Path(".cognito-users")  # git-ignored
 class SeedUser(NamedTuple):
     username: str
     role: str  # subject, manager, hr_partner, peer
-    expected: int  # the API's answer when this user asks about the subject
+    allowed: bool  # whether the API lets this user summarize the subject
 
 
 def pick(org: Org, subject: str = SUBJECT) -> list[SeedUser]:
@@ -53,10 +65,10 @@ def pick(org: Org, subject: str = SUBJECT) -> list[SeedUser]:
         if e.peer_group == me.peer_group and e.id not in {subject, me.reports_to}
     )
     return [
-        SeedUser(subject, "subject", 200),
-        SeedUser(me.reports_to, "manager", 200),
-        SeedUser(me.hr_partner_id, "hr_partner", 200),
-        SeedUser(peer, "peer", 403),
+        SeedUser(subject, "subject", allowed=True),
+        SeedUser(me.reports_to, "manager", allowed=True),
+        SeedUser(me.hr_partner_id, "hr_partner", allowed=True),
+        SeedUser(peer, "peer", allowed=False),
     ]
 
 
@@ -123,6 +135,9 @@ def sign_in(
     return Tokens(access, id_token)
 
 
+type Send = Callable[[str, str | None], int]  # (subject, token) -> HTTP status
+
+
 def post(api: str, subject: str, token: str | None) -> int:
     request = urllib.request.Request(
         f"{api.rstrip('/')}/summaries/{subject}",
@@ -138,20 +153,64 @@ def post(api: str, subject: str, token: str | None) -> int:
         return int(e.code)
 
 
-def smoke(idp: CognitoIdentityProviderClient, args: argparse.Namespace) -> int:
+def claims_of(token: str) -> dict[str, str]:
+    """A JWT's payload, unverified, with every value a string, as the authorizer passes it."""
+    payload = token.split(".")[1]
+    decoded: dict[str, Any] = json.loads(
+        base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4))
+    )
+    return {k: v if isinstance(v, str) else json.dumps(v) for k, v in decoded.items()}
+
+
+def http_api_event(subject: str, claims: dict[str, str] | None) -> dict[str, Any]:
+    """The HTTP API (payload 2.0) event for POST /summaries/<subject>; None means no claims."""
+    path = f"/summaries/{subject}"
+    return {
+        "version": "2.0",
+        "routeKey": "POST /summaries/{employee_id}",
+        "rawPath": path,
+        "rawQueryString": "",
+        "headers": {"content-type": "application/json", "host": "smoke.invalid"},
+        "requestContext": {
+            "http": {
+                "method": "POST",
+                "path": path,
+                "protocol": "HTTP/1.1",
+                "sourceIp": "127.0.0.1",
+            },
+            "requestId": f"smoke-{secrets.token_hex(4)}",
+            "routeKey": "POST /summaries/{employee_id}",
+            "stage": "$default",
+            "authorizer": {} if claims is None else {"jwt": {"claims": claims, "scopes": None}},
+        },
+        "pathParameters": {"employee_id": subject},
+        "body": "{}",
+        "isBase64Encoded": False,
+    }
+
+
+def invoke(fn: LambdaClient, function: str, subject: str, token: str | None) -> int:
+    claims = None if token is None else claims_of(token)
+    response = fn.invoke(FunctionName=function, Payload=json.dumps(http_api_event(subject, claims)))
+    if response.get("FunctionError", ""):  # an unhandled crash, not an HTTP answer
+        return 502
+    return int(json.loads(response["Payload"].read())["statusCode"])
+
+
+def smoke(idp: CognitoIdentityProviderClient, send: Send, args: argparse.Namespace) -> int:
     org = Org.model_validate_json((Path(args.corpus) / "org.json").read_text())
     users = pick(org)
-    passwords = read_passwords()
+    passwords = read_passwords(Path(args.users_file))
     failures = 0
     checks: list[tuple[str, int, int]] = []
     for u in users:
         tokens = sign_in(idp, args.pool, args.client, u.username, passwords[u.username])
-        status = post(args.api, SUBJECT, tokens.access)
-        checks.append((f"{u.username} ({u.role})", u.expected, status))
+        expected = args.allowed_status if u.allowed else 403
+        checks.append((f"{u.username} ({u.role})", expected, send(SUBJECT, tokens.access)))
     manager = users[1]
     tokens = sign_in(idp, args.pool, args.client, manager.username, passwords[manager.username])
-    checks.append((f"{manager.username} with an ID token", 401, post(args.api, SUBJECT, tokens.id)))
-    checks.append(("no token", 401, post(args.api, SUBJECT, None)))
+    checks.append((f"{manager.username} with an ID token", 401, send(SUBJECT, tokens.id)))
+    checks.append(("no token", 401, send(SUBJECT, None)))
     for label, expected, got in checks:
         ok = "ok  " if got == expected else "FAIL"
         failures += got != expected
@@ -167,18 +226,29 @@ def main(argv: list[str] | None = None) -> int:
         cmd.add_argument("--pool", required=True)
         cmd.add_argument("--endpoint-url", default=None, help="Floci: http://localhost:4566")
         cmd.add_argument("--corpus", default="corpus")
+        cmd.add_argument("--users-file", default=str(USERS_FILE), help="one per target")
         if name == "smoke":
             cmd.add_argument("--client", required=True)
-            cmd.add_argument("--api", required=True)
+            target = cmd.add_mutually_exclusive_group(required=True)
+            target.add_argument("--api", help="the HTTP API's URL: tests the authorizer too")
+            target.add_argument("--invoke", metavar="FUNCTION", help="the Lambda, directly (Floci)")
+            cmd.add_argument("--allowed-status", type=int, default=200)
     args = parser.parse_args(argv)
     idp = cognito(args.endpoint_url)
     if args.command == "smoke":
-        return smoke(idp, args)
+        send: Send
+        if args.api is not None:
+            send = functools.partial(post, args.api)
+        else:
+            fn = cast("LambdaClient", boto3.client("lambda", endpoint_url=args.endpoint_url))
+            send = functools.partial(invoke, fn, args.invoke)
+        return smoke(idp, send, args)
     org = Org.model_validate_json((Path(args.corpus) / "org.json").read_text())
     users = pick(org)
-    write_passwords(seed(idp, args.pool, users))
+    users_file = Path(args.users_file)
+    write_passwords(seed(idp, args.pool, users), users_file)
     print(json.dumps({u.username: u.role for u in users}))
-    print(f"passwords in {USERS_FILE} (mode {oct(os.stat(USERS_FILE).st_mode & 0o777)})")
+    print(f"passwords in {users_file} (mode {oct(os.stat(users_file).st_mode & 0o777)})")
     return 0
 
 

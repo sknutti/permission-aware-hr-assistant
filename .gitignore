@@ -9,7 +9,7 @@ dist/
 .DS_Store
 
 # Seeded Cognito users' passwords (`python -m api.users seed`)
-.cognito-users
+.cognito-users*
 
 # Terraform
 .terraform/

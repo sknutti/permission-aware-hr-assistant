@@ -12,7 +12,7 @@ members = [
 
 [manifest.dependency-groups]
 dev = [
-    { name = "boto3-stubs-lite", extras = ["bedrock-runtime", "cognito-idp", "ssm"], specifier = ">=1.44.6" },
+    { name = "boto3-stubs-lite", extras = ["bedrock-runtime", "cognito-idp", "lambda", "ssm"], specifier = ">=1.44.6" },
     { name = "botocore", extras = ["crt"], specifier = ">=1.44.6" },
     { name = "httpx2", specifier = ">=2.17.0" },
     { name = "pyarrow-stubs", specifier = ">=20.0.0.20260819" },
@@ -280,6 +280,9 @@ bedrock-runtime = [
 ]
 cognito-idp = [
     { name = "mypy-boto3-cognito-idp" },
+]
+lambda = [
+    { name = "mypy-boto3-lambda" },
 ]
 ssm = [
     { name = "mypy-boto3-ssm" },
@@ -667,6 +670,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/92/aa/36f0af7b4e1932afefa6d990a549c7066bf95784a88a7f58af93b9c27d42/mypy_boto3_cognito_idp-1.44.7.tar.gz", hash = "sha256:a83cea3414bac9a47b8680d4e8d0add78099dbf9e959ef938290a900db810847", size = 62541, upload-time = "2026-11-19T23:47:13.023Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/be/76/b05323479355bdbbdbf442e181b234c74d72d016042f1349ac3b9e29faca/mypy_boto3_cognito_idp-1.44.7-py3-none-any.whl", hash = "sha256:0448b93e24c3b7de485e2b5ceeb5f4cd6322facd3e6e06fb8a5c05449ca41433", size = 69451, upload-time = "2026-11-19T23:47:11.156Z" },
+]
+
+[[package]]
+name = "mypy-boto3-lambda"
+version = "1.44.7"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/f2/38/70cde444979fa3ce1ca2d8c2c5e246e486e0016f642b7ecc31cb0a1f950a/mypy_boto3_lambda-1.44.7.tar.gz", hash = "sha256:ed871acff762efd7bf853a780450f1e7a0f2122eddb5baceeaa2b26b7f6fe1ad", size = 54461, upload-time = "2026-11-19T23:47:28.401Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/cf/e8/2ed65e3a17421bcea79cd4c839ac5574a9313b8a402db3676d5b9509d051/mypy_boto3_lambda-1.44.7-py3-none-any.whl", hash = "sha256:3d6d2eb17a377832238d62c9f091dafab3a938f1e2c5d8bd7602cb70530a18f4", size = 63004, upload-time = "2026-11-19T23:47:25.967Z" },
 ]
 
 [[package]]

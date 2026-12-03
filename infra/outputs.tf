@@ -41,3 +41,7 @@ output "openfga_api_url" {
 output "openfga_token_param" {
   value = local.floci ? null : local.openfga_token_param
 }
+
+output "function_name" {
+  value = aws_lambda_function.api.function_name
+}

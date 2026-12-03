@@ -49,9 +49,28 @@ def test_doc_filters_split_at_the_value_limit() -> None:
 def test_doc_filters_narrow_each_group_to_the_subject() -> None:
     ids = [f"d{i:03}" for i in range(148)]
     filters = doc_filters(ids, subject_id="e017")
-    assert len(filters) == 2
-    for f, group in zip(filters, doc_filters(ids), strict=True):
-        assert f == {"andAll": [group, {"equals": {"key": "subject_employee_id", "value": "e017"}}]}
+    about = {"equals": {"key": "subject_employee_id", "value": "e017"}}
+    groups = [f["andAll"][0]["in"]["value"] for f in filters]
+    assert [f["andAll"][1] for f in filters] == [about, about]
+    assert sorted(v for g in groups for v in g) == ids
+
+
+def _constraints(f: Mapping[str, Any]) -> int:
+    """Constraints as S3 Vectors counts them: one per value of an `in`, one per `equals`."""
+    ((op, arg),) = f.items()
+    if op in {"andAll", "orAll"}:
+        return sum(_constraints(g) for g in arg)
+    return len(arg["value"]) if op == "in" else 1
+
+
+@pytest.mark.parametrize("subject_id", [None, "e017"])
+@pytest.mark.parametrize("n", [99, 100, 101, 148, 200])
+def test_no_doc_filter_passes_the_constraint_limit(n: int, subject_id: str | None) -> None:
+    """S3 Vectors rejects a filter of more than 100 constraints (found on AWS, 2026-12-02: a
+    group of 100 ids plus the subject made 101, and every manager's summary failed)."""
+    ids = [f"d{i:03}" for i in range(n)]
+    filters = doc_filters(ids, subject_id)
+    assert max(_constraints(f) for f in filters) <= MAX_FILTER_VALUES
 
 
 def _hit(chunk_id: str, score: float) -> Hit:

@@ -2,8 +2,9 @@
 
 1. OpenFGA ListObjects: every document the caller may view.
 2. KB Retrieve with `doc_id in [...]`, so the top results are ones the caller may see.
-   S3 Vectors takes at most 100 filter values a query, so a longer list is split into
-   groups, one Retrieve each, merged by score.
+   S3 Vectors takes at most 100 filter constraints a query (each id is one, and so is the
+   subject narrowing), so a longer list is split into groups, one Retrieve each, merged by
+   score.
 3. OpenFGA BatchCheck on every document returned, with the freshest read OpenFGA offers.
    This is the authorization. The pre-filter can fail open: the KB may misapply a filter,
    and access revoked after ListObjects ran is still in its list. Anything that fails the
@@ -37,12 +38,10 @@ class SecureResult(Frozen):
 
 
 def doc_filters(doc_ids: Sequence[str], subject_id: str | None = None) -> list[Filter]:
-    """`doc_id in [...]` filters of at most MAX_FILTER_VALUES ids each, narrowed to documents
-    about one employee when subject_id is given."""
-    groups = [
-        in_("doc_id", doc_ids[i : i + MAX_FILTER_VALUES])
-        for i in range(0, len(doc_ids), MAX_FILTER_VALUES)
-    ]
+    """`doc_id in [...]` filters of at most MAX_FILTER_VALUES constraints each, narrowed to
+    documents about one employee when subject_id is given (which takes one constraint)."""
+    size = MAX_FILTER_VALUES - (subject_id is not None)
+    groups = [in_("doc_id", doc_ids[i : i + size]) for i in range(0, len(doc_ids), size)]
     if subject_id is None:
         return groups
     about = equals("subject_employee_id", subject_id)

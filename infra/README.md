@@ -31,28 +31,32 @@ Bedrock model invocation logging is an account setting, and it is off (checked 2
 `aws bedrock get-model-invocation-logging-configuration` returns no configuration). Nothing
 stores prompts or completions; keep it that way (docs/design.md, logging).
 
-## Users and a smoke test
+## Deploy, smoke test, destroy
+
+The `Makefile` at the repo root runs the whole sequence for either target:
 
 ```sh
-POOL=$(terraform -chdir=infra output -raw user_pool_id)
-CLIENT=$(terraform -chdir=infra output -raw user_pool_client_id)
-uv run python -m api.users seed  --pool "$POOL"     # 4 users around e005; passwords in .cognito-users
-uv run python -m api.users smoke --pool "$POOL" --client "$CLIENT" \
-  --api "$(terraform -chdir=infra output -raw api_url)"   # expects 200, 200, 200, 403, 401, 401
+make deploy-local smoke-local   # Floci: package, apply, reconcile, seed; then the smoke test
+make plan                       # AWS: what would change
+make deploy smoke               # AWS: package, apply, load the KB, reconcile, seed; smoke test
+make destroy                    # AWS: everything, the Knowledge Base included
 ```
 
-On `floci` add `--endpoint-url http://localhost:4566` and fake credentials
-(`AWS_ACCESS_KEY_ID=test AWS_SECRET_ACCESS_KEY=test AWS_DEFAULT_REGION=us-east-1`), and use
-`http://<api id>.execute-api.localhost.localstack.cloud:4566` as the API.
+`seed` creates four Cognito users around e005 (subject, manager, HR partner, peer) with fresh
+passwords in `.cognito-users-<target>` (git-ignored, mode 600). `smoke` signs each in and
+expects 200, 200, 200, 403, then 401 for an ID token and 401 for no token. On Floci the smoke
+test invokes the Lambda directly (see the caveat below), and an allowed caller gets 500, because
+the request passes authorization and then fails at the missing Knowledge Base.
 
-After every deploy or OpenFGA restart the store is empty and every request is denied until:
+`make destroy` takes about a minute and leaves nothing behind (checked 2026-12-02: no state,
+and no Lightsail service, user pool, KB, vector bucket, Lambda, API, parameter, bucket, role or
+log group named `pa-hr`). Lightsail finishes deleting the container service in the background,
+though, and refuses a new one with the same name until it has: wait a few minutes before
+deploying again. A redeploy re-ingests all 1,580 chunks (about 6 minutes, a few cents).
 
-```sh
-OPENFGA_API_TOKEN=$(aws --profile pa-rag ssm get-parameter --with-decryption \
-  --name "$(terraform -chdir=infra output -raw openfga_token_param)" \
-  --query Parameter.Value --output text) \
-uv run authz reconcile --api-url "$(terraform -chdir=infra output -raw openfga_api_url)"
-```
+OpenFGA on Lightsail keeps its store in memory, so after every deploy or restart the store is
+empty and every request is denied until reconcile refills it. `make deploy` always reconciles;
+after a restart alone, run the reconcile line from the `deploy` target.
 
 ## Floci caveat: its JWT authorizer refuses every token
 
@@ -61,11 +65,13 @@ or ID, with or without `Bearer`, although the authorizer's issuer and audience m
 and the pool's JWKS is served (checked 2026-12-02). The Lambda behind it is tested on Floci by
 invoking it directly with an HTTP API event (see `packages/api/tests/test_lambda_handler.py` for
 the shape): no claims and an ID token get 401, the peer 403 (so the Lambda reached the local
-OpenFGA), the manager 500 (no Knowledge Base on Floci). The authorizer itself is tested on AWS.
+OpenFGA), the manager 500 (no Knowledge Base on Floci). `make smoke-local` does the same with real
+Cognito tokens. The authorizer itself is tested on AWS.
 
 ## Load the Knowledge Base
 
-Each file is one chunk (the contextual chunk's `search_text`) with a `.metadata.json` sidecar
+`make deploy` runs `scripts/kb_load.sh`, which does the following and waits for the ingestion
+job. Each file is one chunk (the contextual chunk's `search_text`) with a `.metadata.json` sidecar
 holding its `chunk_id`, `doc_id` and ACL fields:
 
 ```sh

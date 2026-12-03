@@ -13,11 +13,11 @@ if TYPE_CHECKING:
 
 def test_pick_seeds_the_subject_their_manager_hr_partner_and_a_peer() -> None:
     users = pick(SMALL_ORG, "i1")
-    assert [(u.username, u.role, u.expected) for u in users] == [
-        ("i1", "subject", 200),
-        ("m1", "manager", 200),
-        ("h1", "hr_partner", 200),
-        ("i2", "peer", 403),
+    assert [(u.username, u.role, u.allowed) for u in users] == [
+        ("i1", "subject", True),
+        ("m1", "manager", True),
+        ("h1", "hr_partner", True),
+        ("i2", "peer", False),
     ]
 
 

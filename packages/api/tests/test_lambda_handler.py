@@ -1,5 +1,6 @@
 """The Lambda entry point, fed an HTTP API (payload 2.0) event as API Gateway sends it."""
 
+import base64
 import json
 import subprocess
 import sys
@@ -10,6 +11,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from api.lambda_handler import handler
+from api.users import claims_of, http_api_event
 
 if TYPE_CHECKING:
     from mangum.types import LambdaCognitoIdentity, LambdaMobileClientContext
@@ -96,3 +98,35 @@ def test_the_handler_imports_nothing_the_lambda_zip_leaves_out() -> None:
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
     loaded = {m.split(".")[0] for m in out.stdout.split()}
     assert loaded.isdisjoint(NOT_IN_LAMBDA), loaded & set(NOT_IN_LAMBDA)
+
+
+def _token(payload: dict[str, object]) -> str:
+    """An unsigned JWT: the smoke test's direct invoke only decodes the payload."""
+    body = base64.urlsafe_b64encode(json.dumps(payload).encode()).rstrip(b"=").decode()
+    return f"e30.{body}.sig"
+
+
+@pytest.mark.parametrize(
+    ("token", "expected"),
+    [
+        (_token({"username": "m1", "token_use": "access", "exp": 1}), 200),
+        (_token({"username": "i2", "token_use": "access", "exp": 1}), 403),
+        (_token({"cognito:username": "m1", "token_use": "id", "exp": 1}), 401),
+        (None, 401),
+    ],
+)
+def test_the_smoke_tests_direct_invoke_event_reaches_the_handler(
+    client: Client, token: str | None, expected: int
+) -> None:
+    client("m1")  # installs the dependency overrides (fakes for the KB and the model)
+    claims = None if token is None else claims_of(token)
+    response = handler(http_api_event("i1", claims), _Context())
+    assert response["statusCode"] == expected, response["body"]
+
+
+def test_claims_reach_the_app_as_strings_as_the_authorizer_passes_them() -> None:
+    assert claims_of(_token({"username": "m1", "exp": 1, "scope": ["a"]})) == {
+        "username": "m1",
+        "exp": "1",
+        "scope": '["a"]',
+    }

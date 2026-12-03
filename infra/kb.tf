@@ -132,10 +132,12 @@ resource "aws_bedrockagent_knowledge_base" "hr" {
 }
 
 resource "aws_bedrockagent_data_source" "chunks" {
-  count                = local.kb_count
-  knowledge_base_id    = aws_bedrockagent_knowledge_base.hr[0].id
-  name                 = "contextual-chunks"
-  data_deletion_policy = "DELETE" # removing the data source removes its vectors
+  count             = local.kb_count
+  knowledge_base_id = aws_bedrockagent_knowledge_base.hr[0].id
+  name              = "contextual-chunks"
+  # RETAIN: deleting the data source leaves its vectors, which go with the index on destroy.
+  # DELETE removed all 1,580 one at a time first and outlasted the provider's wait (2026-12-02).
+  data_deletion_policy = "RETAIN"
 
   data_source_configuration {
     type = "S3"
