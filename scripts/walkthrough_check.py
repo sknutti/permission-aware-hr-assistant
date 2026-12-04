@@ -81,8 +81,10 @@ for user, allowed, sees_hr_note in [
     cited = sorted({d for c in body["summary"] for d in c["doc_ids"]})
     text = json.dumps(body["summary"])
     hr_note = "e038-hr_note-1" in retrieved
+    note_cited = "e038-hr_note-1" in cited
     detail = f"{status}, {len(body['summary'])} claims, cites {cited}, HR note retrieved: {hr_note}"
-    ok = status == 200 and hr_note == sees_hr_note and set(cited) <= set(retrieved)
+    # Retrieved is not enough: the page shows only what a claim cites.
+    ok = status == 200 and hr_note == note_cited == sees_hr_note and set(cited) <= set(retrieved)
     detail += f", flagged {body['flagged']}"
     check(f"{user} POST /summaries/e038", ok, detail)
     check(f"{user} summary has no canary", not any(c in text for c in canaries), "none found")

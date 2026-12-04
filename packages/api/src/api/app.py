@@ -223,6 +223,7 @@ def summarize(
         "model_calls": summary.model_calls,
         "dropped_citations": summary.dropped_citations,
         "dropped_claims": summary.dropped_claims,
+        "added_claims": summary.added_claims,
         "flagged_doc_ids": summary.flagged,
     }
     # Each signal means something upstream misbehaved: a KB that ignored its filter or access

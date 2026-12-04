@@ -78,11 +78,14 @@ skip-level reads what the manager reads: and still not the HR note.
 
 **Do:** sign in as Joshua (e002) and summarize `e038`.
 
-**See:** a summary that also cites `e038-hr_note-1`. Click it to read the note.
+**See:** a summary in which one of the citation numbers opens `e038-hr_note-1`.
 
 **Why:** `hr_only` documents are readable by the subject's HR partner and no one else. This is the
 one summary in the walkthrough built from different documents, and the only one that cites the
-note.
+note. Every document a summary draws on is cited at least once: the merge step is asked to, and
+code appends a document's own first claim if the merge leaves it out. Before that rule, the merge
+dropped the note from 6 of 10 answers, because pay and leave notes do not answer "strengths and
+areas to develop".
 
 ## 5. Diana can summarize herself, but not see the HR note about her
 

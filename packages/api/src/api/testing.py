@@ -44,11 +44,18 @@ class FakeLlm:
     call with one claim per allowed id, citing it. `also_cite` is added to every reduce
     claim's citations, to play a model that cites a document it was never shown. Map calls
     for the documents in `suspect` report instructions to an AI; the merge never mentions
-    them. Thread-safe: the map calls run in parallel."""
+    them. The merge leaves the documents in `merge_omits` out of its answer. Thread-safe: the
+    map calls run in parallel."""
 
-    def __init__(self, also_cite: tuple[str, ...] = (), suspect: tuple[str, ...] = ()) -> None:
+    def __init__(
+        self,
+        also_cite: tuple[str, ...] = (),
+        suspect: tuple[str, ...] = (),
+        merge_omits: tuple[str, ...] = (),
+    ) -> None:
         self.also_cite = also_cite
         self.suspect = suspect
+        self.merge_omits = merge_omits
         self.calls: list[Call] = []
         self._lock = threading.Lock()
 
@@ -67,7 +74,7 @@ class FakeLlm:
         else:
             match = ALLOWED.search(prompt)
             assert match is not None
-            ids = match.group(1).split(", ")
+            ids = [d for d in match.group(1).split(", ") if d not in self.merge_omits]
             claims = [Claim(claim=f"merged {d}", doc_ids=[d, *self.also_cite]) for d in ids]
             out = Summary(claims=claims).model_dump_json()
         return make_response(out)

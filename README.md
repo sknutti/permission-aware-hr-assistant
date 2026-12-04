@@ -40,7 +40,8 @@ For `POST /summaries/{employee_id}`:
    working filter this removes nothing; it is there because the filter is not a security boundary.
 5. **A cited summary:** Haiku 4.5 summarizes each document, then merges the claims, with
    structured output `[{claim, doc_ids}]`. Code then drops any citation outside the authorized
-   set, and any claim left without one. The model never decides access.
+   set, and any claim left without one; and if the merge cited a document nowhere, code adds
+   that document's own claim. The model never decides access.
 
 `GET /employees` lists whom the caller may summarize (OpenFGA ListObjects), for the page's
 suggestions only. `GET /documents/{doc_id}` is the source behind a citation: OpenFGA `viewer` decides before the
@@ -55,6 +56,7 @@ The design, the authorization model and the threat model are in [docs/design.md]
 | OpenFGA's decisions match the access rules | It agrees with an independent Python oracle on all 17,760 user x document pairs; a deliberately broken model fails that test. |
 | Retrieval never returns what the caller may not read | The leak test: 16,146 restricted user x document pairs, 0 leaks, with a fake index that ignores the filter (so the after-check stands on its own). In CI, against a real OpenFGA. |
 | Every claim is cited, and every citation is authorized | The citation check in code, asserted in the API tests; a fake model that cites a document it was never shown has that citation dropped. |
+| No summarized document is silently left out | Code appends a document's own claim if the merge cites it nowhere (tested with a merge that omits one). |
 | A peer gets nothing | 403 before any retrieval or model call (tested); the smoke test checks it on AWS. |
 | No document text in the logs | Logs hold ids, counts and a hash of the question (tested). |
 | Planted attacks are visible | A canary token in every document, and prompt injections in 5% of the peer feedback (below). A document holding instructions to an AI comes back in `flagged` and logs a warning: code reports it, so the merged summary cannot leave it out (live test asserts it). |

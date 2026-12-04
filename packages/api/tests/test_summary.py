@@ -95,3 +95,11 @@ def test_a_flagged_document_stays_flagged_when_the_merge_leaves_it_out() -> None
     result = summarize(FakeLlm(suspect=("b",)), QUESTION, HITS)
     assert result.flagged == ["b"]
     assert not any("instruction" in c.claim for c in result.claims)
+
+
+def test_a_document_the_merge_leaves_out_is_still_cited_with_its_own_claim() -> None:
+    # The real merge left e002's HR note about e038 out of 6 of 10 answers.
+    result = summarize(FakeLlm(merge_omits=("b",)), QUESTION, HITS)
+    assert {d for c in result.claims for d in c.doc_ids} == {"a", "b", "c"}
+    assert Claim(claim="claim from b", doc_ids=["b"]) in result.claims
+    assert result.added_claims == 1
