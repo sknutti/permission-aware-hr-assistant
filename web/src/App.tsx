@@ -67,16 +67,18 @@ function SourceText({ text }: { text: string }) {
 export function App({ api, people, username, onSignOut }: Props) {
   const listId = useId();
   const [employeeId, setEmployeeId] = useState("");
+  const [question, setQuestion] = useState("");
   const [result, setResult] = useState<Result>({ state: "idle" });
   const [source, setSource] = useState<Source | null>(null);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
     const id = employeeId.trim();
+    const asked = question.trim();
     setResult({ state: "loading", employeeId: id });
     setSource(null);
     try {
-      setResult({ state: "done", summary: await api.summarize(id) });
+      setResult({ state: "done", summary: await api.summarize(id, asked || undefined) });
     } catch (error) {
       setResult({ state: "failed", message: explain(error, "summarize", id) });
     }
@@ -118,6 +120,10 @@ export function App({ api, people, username, onSignOut }: Props) {
           <Suspense>
             <Suggestions id={listId} people={people} />
           </Suspense>
+        </label>
+        <label className="question">
+          Question
+          <input value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={500} />
         </label>
         <button type="submit" disabled={result.state === "loading"}>
           Summarize

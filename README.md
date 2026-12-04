@@ -6,7 +6,7 @@ summary drawn only from documents they may see; a peer asking the same question 
 Access is decided by OpenFGA on every request: never by the search index, and never by the
 model. All data is synthetic, with no real people.
 
-![The manager signs in and gets a cited summary of e038, and a citation opens its source; a peer asks for the same summary and is refused.](docs/demo.gif)
+![The manager signs in and gets a cited summary of e038, and a citation opens its source; asked about peer feedback, the page flags the planted injection and opens it; a peer asks for the same summary and is refused.](docs/demo.gif)
 
 **Live:** <https://d5mrycd9x21yu.cloudfront.net> (while deployed; demo sign-in on request).
 **Try it:** [docs/walkthrough.md](docs/walkthrough.md) follows one employee and six people who ask

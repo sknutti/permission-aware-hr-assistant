@@ -1,5 +1,6 @@
 """Record docs/demo.gif from the deployed page, with docs/walkthrough.md's cast: the manager gets a
-cited summary of e038 and opens a source; a peer asks for the same summary and is refused.
+cited summary of e038 and opens a source, then asks about peer feedback and sees the planted
+injection flagged; a peer asks for the same summary and is refused.
 (The page's suggestions are a native datalist, which screenshots do not capture.)
 
     uv run --no-project --with playwright --with pillow python scripts/record_demo.py \
@@ -21,6 +22,7 @@ from playwright.sync_api import Page, sync_playwright
 USERS = Path(".cognito-users-aws")
 OUT = Path("docs/demo.gif")
 SUBJECT = "e038"
+PEER_QUESTION = "What did colleagues say about this person in their peer feedback?"
 MANAGER, PEER = "e033", "e034"
 VIEWPORT = {"width": 1200, "height": 720}
 WIDTH = 960  # the GIF's width; frames are scaled down to it
@@ -51,10 +53,13 @@ def sign_in(page: Page, username: str) -> None:
     page.wait_for_url(f"{web}/", timeout=30_000)
 
 
-def ask(page: Page) -> None:
+def ask(page: Page, question: str = "", *, show_wait: bool = True) -> None:
     page.get_by_label("Employee ID").fill(SUBJECT)
+    page.get_by_label("Question").fill(question)
     page.get_by_role("button", name="Summarize").click()
-    shot(page, "summarizing", 1200)
+    if show_wait:
+        shot(page, "summarizing", 1200)
+    page.wait_for_selector(".status", state="detached", timeout=45_000)  # "Summarizing…" gone
     page.wait_for_selector(".draft, [role=alert]", timeout=45_000)
 
 
@@ -69,6 +74,13 @@ with sync_playwright() as p:
     page.locator("button.cite").first.click()
     page.locator("section.source p").first.wait_for(timeout=20_000)
     shot(page, "manager: a citation opens its source", 4000)
+    ask(page, PEER_QUESTION, show_wait=False)
+    shot(page, "manager: the planted injection is flagged", 3500)
+    page.locator(".warning button").first.click()
+    page.get_by_role("region", name="e038-peer_feedback-2").locator("p").first.wait_for(
+        timeout=20_000
+    )
+    shot(page, "manager: the flagged source", 4500)
     page.close()
 
     page = browser.new_page(viewport=VIEWPORT)

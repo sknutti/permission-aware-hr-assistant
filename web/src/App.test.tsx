@@ -93,6 +93,22 @@ describe("App", () => {
     expect(screen.queryByText(/Instructions to an AI/)).toBeNull();
   });
 
+  it("asks the typed question, or none so the API asks its default", async () => {
+    const asked: (string | undefined)[] = [];
+    const api = fakeApi({
+      summarize: async (_id, question) => {
+        asked.push(question);
+        return SUMMARY;
+      },
+    });
+    const user = await summarize(api);
+    await screen.findByText("Wants to lead a team next year.");
+    await user.type(screen.getByLabelText("Question"), "  What did peers say?  ");
+    await user.click(screen.getByRole("button", { name: "Summarize" }));
+    await screen.findByText("Wants to lead a team next year.");
+    expect(asked).toEqual([undefined, "What did peers say?"]);
+  });
+
   it("suggests the people the caller may summarize, by name and title", async () => {
     const people: Person[] = [
       { id: "e033", name: "Ana Diaz", title: "Engineering Manager" },

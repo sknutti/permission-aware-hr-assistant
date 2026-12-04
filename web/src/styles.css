@@ -105,6 +105,16 @@ input {
   width: 12rem;
 }
 
+.question {
+  flex: 1;
+  min-width: 0;
+}
+
+.question input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
 .app > section:not(.source),
 .app > .status,
 .app > .error {

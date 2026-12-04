@@ -25,7 +25,8 @@ export class ApiError extends Error {
 }
 
 export type Api = {
-  summarize(employeeId: string): Promise<Summary>;
+  /** With no question, the API asks its default (strengths and areas to develop). */
+  summarize(employeeId: string, question?: string): Promise<Summary>;
   document(docId: string): Promise<SourceDocument>;
   employees(): Promise<Person[]>;
 };
@@ -42,11 +43,11 @@ export function makeApi(accessToken: () => Promise<string>): Api {
   }
 
   return {
-    summarize: (employeeId) =>
+    summarize: (employeeId, question) =>
       call<Summary>(`/summaries/${encodeURIComponent(employeeId)}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: "{}",
+        body: JSON.stringify(question === undefined ? {} : { question }),
       }),
     document: (docId) => call<SourceDocument>(`/documents/${encodeURIComponent(docId)}`),
     employees: () => call<Person[]>("/employees"),
