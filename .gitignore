@@ -23,3 +23,6 @@ dist/
 
 # KB chunk export (rebuilt with `uv run retrieval kb-export`)
 build/
+
+# Open-coding viewer (rebuilt with `scripts/eval_viewer.py <run>`)
+evals/runs/*/viewer.html

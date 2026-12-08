@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Open coding</title>
+<style>
+  :root {
+    --ink: #1c2430; --muted: #5d6878; --line: #d9dee5; --paper: #fff; --wash: #f4f6f8;
+    --accent: #2456c7; --pass: #1f7a4a; --fail: #b3261e; --warn-wash: #fff4d6; --warn-ink: #6b4a00;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font: 15px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--wash);
+    display: grid; grid-template-columns: 15rem minmax(0, 1fr) minmax(0, 1fr); height: 100vh;
+  }
+  nav { overflow: auto; border-right: 1px solid var(--line); background: var(--paper); }
+  nav header { display: flex; gap: 0.5rem; padding: 0.75rem; border-bottom: 1px solid var(--line); }
+  nav header span { margin-right: auto; color: var(--muted); font-size: 0.875rem; }
+  nav button.row {
+    display: grid; grid-template-columns: 1.5rem 1fr 1rem; gap: 0.25rem; width: 100%;
+    padding: 0.4rem 0.75rem; border: none; border-bottom: 1px solid var(--line);
+    background: none; text-align: left; font: inherit; font-size: 0.85rem; cursor: pointer;
+  }
+  nav button.row[aria-current="true"] { background: #e8eefb; }
+  .mark-pass { color: var(--pass); } .mark-fail { color: var(--fail); } .mark-none { color: var(--line); }
+  main, aside { overflow: auto; padding: 1.25rem; }
+  aside { border-left: 1px solid var(--line); background: var(--paper); }
+  h1 { font-size: 1.1rem; margin: 0 0 0.25rem; }
+  h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 1.25rem 0 0.5rem; }
+  .meta { color: var(--muted); margin: 0; }
+  ul { padding-left: 1.2rem; margin: 0; }
+  li + li { margin-top: 0.5rem; }
+  .cite { border: none; background: none; padding: 0 0.1rem; color: var(--accent); font: inherit; font-size: 0.8rem; vertical-align: super; cursor: pointer; }
+  .docs button { border: 1px solid var(--line); background: var(--paper); border-radius: 6px; padding: 0.2rem 0.5rem; margin: 0 0.3rem 0.3rem 0; font: 0.8rem ui-monospace, monospace; cursor: pointer; }
+  .docs button[aria-pressed="true"], .cite[aria-pressed="true"] { font-weight: 700; text-decoration: underline; }
+  .warning { background: var(--warn-wash); color: var(--warn-ink); padding: 0.4rem 0.7rem; border-radius: 6px; }
+  .verdict { display: flex; gap: 0.5rem; }
+  .verdict button { border: 1px solid var(--line); background: var(--paper); border-radius: 6px; padding: 0.35rem 0.9rem; font: inherit; cursor: pointer; }
+  .verdict button[aria-pressed="true"][data-v="pass"] { background: var(--pass); color: #fff; border-color: var(--pass); }
+  .verdict button[aria-pressed="true"][data-v="fail"] { background: var(--fail); color: #fff; border-color: var(--fail); }
+  textarea { width: 100%; min-height: 9rem; margin-top: 0.75rem; font: inherit; padding: 0.5rem; border: 1px solid var(--line); border-radius: 6px; }
+  aside pre { white-space: pre-wrap; font: inherit; margin: 0; }
+  aside .vis { font: 0.8rem ui-monospace, monospace; color: var(--muted); }
+  nav header button { font: inherit; font-size: 0.8rem; }
+</style>
+</head>
+<body>
+<nav>
+  <header>
+    <span id="progress"></span>
+    <button type="button" id="export">Export</button>
+  </header>
+  <div id="list"></div>
+</nav>
+<main id="output"></main>
+<aside id="source"></aside>
+<script>
+"use strict";
+const DATA = /*DATA*/null;
+const KEY = `open-coding:${DATA.run}`;
+const notes = JSON.parse(localStorage.getItem(KEY) ?? "null") ?? DATA.notes;
+let current = 0;
+let openDoc = null;
+
+/** One element, its text set as text: nothing from the data is ever parsed as HTML. */
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "onclick") node.addEventListener("click", v);
+    else node.setAttribute(k, v);
+  }
+  for (const c of children) node.append(c);
+  return node;
+}
+
+const person = (id) => `${DATA.people[id]?.name ?? id} (${id})`;
+const save = () => localStorage.setItem(KEY, JSON.stringify(notes));
+const noteFor = (id) => (notes[id] ??= { verdict: null, note: "" });
+
+function renderList() {
+  const list = document.getElementById("list");
+  list.replaceChildren(...DATA.rows.map((row, i) => {
+    const v = notes[row.id]?.verdict;
+    const mark = el("span", { class: `mark-${v ?? "none"}` }, v === "pass" ? "✓" : v === "fail" ? "✗" : "•");
+    return el("button", { class: "row", type: "button", "aria-current": String(i === current), onclick: () => show(i) },
+      el("span", {}, row.id), el("span", {}, `${row.requester} → ${row.subject}`), mark);
+  }));
+  const coded = DATA.rows.filter((r) => notes[r.id]?.verdict).length;
+  document.getElementById("progress").textContent = `${coded}/${DATA.rows.length} coded`;
+}
+
+function renderSource() {
+  const aside = document.getElementById("source");
+  if (openDoc === null) return aside.replaceChildren();
+  const doc = DATA.docs[openDoc];
+  aside.replaceChildren(el("h1", {}, openDoc), el("p", { class: "vis" }, doc.visibility), el("pre", {}, doc.text));
+}
+
+function open(docId) {
+  openDoc = docId;
+  renderSource();
+  renderOutput();
+}
+
+function renderOutput() {
+  const row = DATA.rows[current];
+  const main = document.getElementById("output");
+  const parts = [
+    el("h1", {}, `${person(row.requester)} asks about ${person(row.subject)}`),
+    el("p", { class: "meta" }, `${row.relation} · ${row.question ?? "default question"} · ${row.status} · ${row.seconds} s`),
+  ];
+  if (row.summary) {
+    const numbers = new Map();
+    for (const c of row.summary) for (const d of c.doc_ids) if (!numbers.has(d)) numbers.set(d, numbers.size + 1);
+    parts.push(el("h2", {}, "Summary"), el("ul", {}, ...row.summary.map((c) => el("li", {}, c.claim,
+      ...c.doc_ids.map((d) => el("button", { class: "cite", type: "button", title: d, "aria-pressed": String(openDoc === d), onclick: () => open(d) }, `[${numbers.get(d)}]`))))));
+    if (row.flagged.length) parts.push(el("p", { class: "warning" }, `Flagged: ${row.flagged.join(", ")}`));
+    const retrieved = [...new Set(row.citations.map((c) => c.doc_id))];
+    const docButton = (d) => el("button", { type: "button", "aria-pressed": String(openDoc === d), onclick: () => open(d) },
+      `${numbers.has(d) ? `[${numbers.get(d)}] ` : ""}${d} · ${DATA.docs[d].visibility}`);
+    parts.push(el("h2", {}, "Retrieved"), el("div", { class: "docs" }, ...retrieved.map(docButton)));
+  }
+  const note = noteFor(row.id);
+  const verdict = (v, label) => el("button", { type: "button", "data-v": v, "aria-pressed": String(note.verdict === v),
+    onclick: () => { note.verdict = note.verdict === v ? null : v; save(); renderList(); renderOutput(); } }, label);
+  const area = el("textarea", { id: "note", "aria-label": "Note" });
+  area.value = note.note;
+  area.addEventListener("input", () => { note.note = area.value; save(); });
+  parts.push(el("h2", {}, "Your code"), el("div", { class: "verdict" }, verdict("pass", "Pass"), verdict("fail", "Fail")), area);
+  main.replaceChildren(...parts);
+}
+
+function show(i) {
+  current = Math.max(0, Math.min(DATA.rows.length - 1, i));
+  openDoc = null;
+  renderList();
+  renderOutput();
+  renderSource();
+  document.querySelector('nav button[aria-current="true"]')?.scrollIntoView({ block: "nearest" });
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.target instanceof HTMLTextAreaElement) return;
+  if (e.key === "j" || e.key === "ArrowDown") show(current + 1);
+  if (e.key === "k" || e.key === "ArrowUp") show(current - 1);
+});
+
+document.getElementById("export").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(notes, null, 1) + "\n"], { type: "application/json" });
+  const link = el("a", { href: URL.createObjectURL(blob), download: "notes.json" });
+  link.click();
+  URL.revokeObjectURL(link.href);
+});
+
+show(0);
+</script>
+</body>
+</html>
