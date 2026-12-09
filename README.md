@@ -108,7 +108,10 @@ copies a document its requester may not read. They run offline against a KB that
 filter and a fake model that cites every document and copies all it sees. One gate reads the
 newest recorded runs instead: the omission rate (`evals/omissions.py`), the share of facts
 that the question asks about, in documents the requester may read, that no claim cites. It is
-a lower bound, because citing a document covers all its facts.
+a lower bound, because citing a document covers all its facts. The retrieval gates (recall@5
+and @10, precision@5, MRR, no leaks before the after-check) run the real index and eval code on
+a LanceDB twin of the production config, built from committed float16 Titan vectors
+(`evals/retrieval_twin.py`), so they need no AWS.
 
 ## Docs
 

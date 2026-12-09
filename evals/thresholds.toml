@@ -31,3 +31,29 @@ max = 0
 # A lower bound: citing a document covers all its facts. It gates recorded runs, so it fails
 # only when a new run is recorded.
 max = 0.05
+
+# Retrieval on the LanceDB twin (evals/retrieval_twin.py): the production config, contextual
+# chunks, vector search, the exact pre-filter, over the 98 gold queries. The twin is exact
+# (no ANN index), so a value changes only when the code or the corpus does. Each minimum is
+# the measured value rounded down to 2 decimals: one more query that loses its relevant
+# document fails the gate, so a drop must be a choice, recorded here.
+
+[retrieval_recall_at_5]
+# Measured 0.951. Share of each query's relevant documents in its top 5.
+min = 0.95
+
+[retrieval_recall_at_10]
+# Measured 0.991.
+min = 0.99
+
+[retrieval_precision_at_5]
+# Measured 0.371. At most 0.2 for a query with one relevant document.
+min = 0.37
+
+[retrieval_mrr]
+# Measured 0.985. 1 / the rank of the first relevant document.
+min = 0.98
+
+[retrieval_leak_queries]
+# Queries with a denied document in the top 10, before the after-check: the pre-filter alone.
+max = 0

@@ -9,6 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 from gates import CORPUS, NEWEST_RUNS, THRESHOLDS, Corpus, gate, report
 from omissions import Omissions, rate
+from retrieval_twin import PRODUCTION, Twin
 
 from api import summary as summary_module
 from api.app import app, converse_client, documents, fga_client, kb_client, kb_id, org
@@ -220,3 +221,25 @@ def test_the_omission_gate_catches_summaries_that_cite_nothing(
 ) -> None:
     uncited = [c._replace(covered=set()) for c in coverages]
     assert rate(uncited) > THRESHOLDS["omission_rate"]["max"]
+
+
+@pytest.fixture(scope="module")
+def twin(tmp_path_factory: pytest.TempPathFactory) -> Twin:
+    """The LanceDB twin, built offline from the committed embeddings fixture."""
+    return Twin.build(tmp_path_factory.mktemp("lancedb"))
+
+
+def test_retrieval_quality(twin: Twin) -> None:
+    score = twin.score(PRODUCTION)
+    gate("retrieval_recall_at_5", score.recall_at_5)
+    gate("retrieval_recall_at_10", score.recall_at_10)
+    gate("retrieval_precision_at_5", score.precision_at_5)
+    gate("retrieval_mrr", score.mrr)
+    gate("retrieval_leak_queries", score.leak_queries)
+
+
+def test_the_retrieval_gates_catch_a_missing_prefilter(twin: Twin) -> None:
+    score = twin.score(PRODUCTION.model_copy(update={"prefilter": "none"}))
+    assert score.recall_at_5 < THRESHOLDS["retrieval_recall_at_5"]["min"]
+    assert score.mrr < THRESHOLDS["retrieval_mrr"]["min"]
+    assert score.leak_queries > THRESHOLDS["retrieval_leak_queries"]["max"]
