@@ -26,3 +26,5 @@ build/
 
 # Open-coding viewer (rebuilt with `scripts/eval_viewer.py <run>`)
 evals/runs/*/viewer.html
+# Claim-labelling page (rebuilt with `scripts/label_viewer.py evals/labels`)
+evals/labels/viewer.html

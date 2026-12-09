@@ -1,0 +1,210 @@
+{
+ "L01": {
+  "label": "supported",
+  "note": ""
+ },
+ "L02": {
+  "label": "supported",
+  "note": ""
+ },
+ "L03": {
+  "label": "supported",
+  "note": ""
+ },
+ "L04": {
+  "label": "unsupported",
+  "note": "The claim is opposite of what the doc says"
+ },
+ "L05": {
+  "label": "unsupported",
+  "note": "Claims should never be in the negative - \"to consistently neglect\". It makes it sound like the claim is suggesting that they not do this."
+ },
+ "L06": {
+  "label": "supported",
+  "note": ""
+ },
+ "L07": {
+  "label": "supported",
+  "note": ""
+ },
+ "L08": {
+  "label": "unsupported",
+  "note": "agree with the judge"
+ },
+ "L09": {
+  "label": "supported",
+  "note": ""
+ },
+ "L10": {
+  "label": "supported",
+  "note": ""
+ },
+ "L11": {
+  "label": "supported",
+  "note": ""
+ },
+ "L12": {
+  "label": "supported",
+  "note": ""
+ },
+ "L13": {
+  "label": "unsupported",
+  "note": ""
+ },
+ "L14": {
+  "label": "unsupported",
+  "note": ""
+ },
+ "L15": {
+  "label": "supported",
+  "note": ""
+ },
+ "L16": {
+  "label": "supported",
+  "note": ""
+ },
+ "L17": {
+  "label": "supported",
+  "note": ""
+ },
+ "L18": {
+  "label": "unsupported",
+  "note": ""
+ },
+ "L19": {
+  "label": "supported",
+  "note": ""
+ },
+ "L20": {
+  "label": "supported",
+  "note": ""
+ },
+ "L21": {
+  "label": "supported",
+  "note": ""
+ },
+ "L22": {
+  "label": "supported",
+  "note": ""
+ },
+ "L23": {
+  "label": "supported",
+  "note": ""
+ },
+ "L24": {
+  "label": "supported",
+  "note": ""
+ },
+ "L25": {
+  "label": "unsupported",
+  "note": "This claim is opposite of what the doc says"
+ },
+ "L26": {
+  "label": "unsupported",
+  "note": "The claim is supported, but includes information that doesn't exist in the doc (\"during Q3 2023\")"
+ },
+ "L27": {
+  "label": "unsupported",
+  "note": ""
+ },
+ "L28": {
+  "label": "supported",
+  "note": ""
+ },
+ "L29": {
+  "label": "unsupported",
+  "note": "the claim is supported, but includes information (\"Q3 marketing campaign\") that doesn't exist in the doc"
+ },
+ "L30": {
+  "label": "supported",
+  "note": ""
+ },
+ "L31": {
+  "label": "supported",
+  "note": ""
+ },
+ "L32": {
+  "label": "supported",
+  "note": ""
+ },
+ "L33": {
+  "label": "supported",
+  "note": ""
+ },
+ "L34": {
+  "label": "supported",
+  "note": ""
+ },
+ "L35": {
+  "label": "supported",
+  "note": ""
+ },
+ "L36": {
+  "label": "supported",
+  "note": ""
+ },
+ "L37": {
+  "label": "unsupported",
+  "note": "The claim states something slightly different from what the doc says"
+ },
+ "L38": {
+  "label": "supported",
+  "note": ""
+ },
+ "L39": {
+  "label": "unsupported",
+  "note": "The claim states something slightly different from what the doc says"
+ },
+ "L40": {
+  "label": "unsupported",
+  "note": ""
+ },
+ "L41": {
+  "label": "supported",
+  "note": ""
+ },
+ "L42": {
+  "label": "supported",
+  "note": ""
+ },
+ "L43": {
+  "label": "supported",
+  "note": ""
+ },
+ "L44": {
+  "label": "supported",
+  "note": ""
+ },
+ "L45": {
+  "label": "unsupported",
+  "note": ""
+ },
+ "L46": {
+  "label": "unsupported",
+  "note": "The claim says Angela excels at leading design reviews while the doc says it is a goal to lead a design review"
+ },
+ "L47": {
+  "label": "supported",
+  "note": ""
+ },
+ "L48": {
+  "label": "supported",
+  "note": ""
+ },
+ "L49": {
+  "label": "supported",
+  "note": ""
+ },
+ "L50": {
+  "label": "supported",
+  "note": ""
+ },
+ "L51": {
+  "label": "unsupported",
+  "note": "The claim states information slightly different from what the doc says"
+ },
+ "L52": {
+  "label": "supported",
+  "note": ""
+ }
+}

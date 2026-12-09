@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Claim labels</title>
+<style>
+  :root {
+    --ink: #1c2430; --muted: #5d6878; --line: #d9dee5; --paper: #fff; --wash: #f4f6f8;
+    --accent: #2456c7; --pass: #1f7a4a; --fail: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font: 15px/1.5 system-ui, sans-serif; color: var(--ink); background: var(--wash);
+    display: grid; grid-template-columns: 12rem minmax(0, 1fr) minmax(0, 1.2fr); height: 100vh;
+  }
+  nav { overflow: auto; border-right: 1px solid var(--line); background: var(--paper); }
+  nav header { display: flex; gap: 0.5rem; padding: 0.75rem; border-bottom: 1px solid var(--line); }
+  nav header span { margin-right: auto; color: var(--muted); font-size: 0.875rem; }
+  nav header button { font: inherit; font-size: 0.8rem; }
+  nav button.row {
+    display: flex; justify-content: space-between; width: 100%; padding: 0.4rem 0.75rem;
+    border: none; border-bottom: 1px solid var(--line); background: none; font: inherit; font-size: 0.85rem; cursor: pointer;
+  }
+  nav button.row[aria-current="true"] { background: #e8eefb; }
+  .mark-supported { color: var(--pass); } .mark-unsupported { color: var(--fail); } .mark-none { color: var(--line); }
+  main, aside { overflow: auto; padding: 1.25rem; }
+  aside { border-left: 1px solid var(--line); background: var(--paper); }
+  h1 { font-size: 1.1rem; margin: 0 0 0.25rem; }
+  h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 1.25rem 0 0.5rem; }
+  .meta { color: var(--muted); margin: 0; }
+  blockquote { margin: 0; padding: 0.75rem 1rem; background: var(--paper); border-left: 4px solid var(--accent); border-radius: 6px; font-size: 1.05rem; }
+  details { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 0.5rem 0.75rem; margin-top: 0.75rem; font-size: 0.9rem; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 0.4rem 0; }
+  .verdict { display: flex; gap: 0.5rem; }
+  .verdict button { border: 1px solid var(--line); background: var(--paper); border-radius: 6px; padding: 0.35rem 0.9rem; font: inherit; cursor: pointer; }
+  .verdict button[aria-pressed="true"][data-v="supported"] { background: var(--pass); color: #fff; border-color: var(--pass); }
+  .verdict button[aria-pressed="true"][data-v="unsupported"] { background: var(--fail); color: #fff; border-color: var(--fail); }
+  textarea { width: 100%; min-height: 6rem; margin-top: 0.75rem; font: inherit; padding: 0.5rem; border: 1px solid var(--line); border-radius: 6px; }
+  aside section + section { margin-top: 1.5rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  aside pre { white-space: pre-wrap; font: inherit; margin: 0; }
+  aside .id { font: 0.8rem ui-monospace, monospace; color: var(--muted); }
+</style>
+</head>
+<body>
+<nav>
+  <header>
+    <span id="progress"></span>
+    <button type="button" id="export">Export</button>
+  </header>
+  <div id="list"></div>
+</nav>
+<main id="claim"></main>
+<aside id="source"></aside>
+<script>
+"use strict";
+const DATA = /*DATA*/null;
+// A rebuild that embeds different labels starts a new key, so the embedded labels win.
+const KEY = `claim-labels:${DATA.labels_rev}`;
+const labels = JSON.parse(localStorage.getItem(KEY) ?? "null") ?? DATA.labels;
+let current = 0;
+
+/** One element, its text set as text: nothing from the data is ever parsed as HTML. */
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "onclick") node.addEventListener("click", v);
+    else node.setAttribute(k, v);
+  }
+  for (const c of children) node.append(c);
+  return node;
+}
+
+const RUBRIC = el("details", { open: "" },
+  el("summary", {}, "What Supported means"),
+  el("p", {}, "Supported: every statement in the claim is stated in, or directly implied by, the cited documents."),
+  el("p", {}, "Not supported if the claim adds a detail, a number, a name, a judgment or a recommendation that the documents do not contain, or states a goal or a plan as if it were done."),
+  el("p", {}, "Judge only from the documents on the right."));
+
+const person = (id) => `${DATA.people[id] ?? id} (${id})`;
+const save = () => localStorage.setItem(KEY, JSON.stringify(labels));
+const labelFor = (id) => (labels[id] ??= { label: null, note: "" });
+
+function renderList() {
+  document.getElementById("list").replaceChildren(...DATA.claims.map((c, i) => {
+    const v = labels[c.id]?.label;
+    return el("button", { class: "row", type: "button", "aria-current": String(i === current), onclick: () => show(i) },
+      el("span", {}, c.id), el("span", { class: `mark-${v ?? "none"}` }, v === "supported" ? "✓" : v === "unsupported" ? "✗" : "•"));
+  }));
+  const done = DATA.claims.filter((c) => labels[c.id]?.label).length;
+  document.getElementById("progress").textContent = `${done}/${DATA.claims.length} labelled`;
+}
+
+function render() {
+  const c = DATA.claims[current];
+  const label = labelFor(c.id);
+  const verdict = (v, text) => el("button", { type: "button", "data-v": v, "aria-pressed": String(label.label === v),
+    onclick: () => { label.label = label.label === v ? null : v; save(); renderList(); render(); } }, text);
+  const area = el("textarea", { "aria-label": "Note" });
+  area.value = label.note;
+  area.addEventListener("input", () => { label.note = area.value; save(); });
+  document.getElementById("claim").replaceChildren(
+    el("h1", {}, `${person(c.requester)} asks about ${person(c.subject)}`),
+    el("p", { class: "meta" }, c.question ?? "default question"),
+    RUBRIC,
+    el("h2", {}, `Claim ${c.id}`), el("blockquote", {}, c.claim),
+    el("h2", {}, "Your label"),
+    el("div", { class: "verdict" }, verdict("supported", "Supported"), verdict("unsupported", "Not supported")),
+    area,
+    ...judgeFor(c.id));
+  document.getElementById("source").replaceChildren(...c.doc_ids.map((d) => el("section", {},
+    el("p", { class: "id" }, d), el("h1", {}, DATA.docs[d].title.replace(/^# /, "")), el("pre", {}, DATA.docs[d].body))));
+}
+
+/** In review mode: the judge's verdict and reason, and the planted change if there is one. */
+function judgeFor(id) {
+  const r = DATA.review?.[id];
+  if (!r) return [];
+  return [
+    el("h2", {}, `Judge (${r.model_id})`),
+    el("p", { class: r.supported ? "mark-supported" : "mark-unsupported" }, r.supported ? "Supported" : "Not supported"),
+    el("p", {}, r.reason),
+    el("h2", {}, "Planted change"),
+    el("p", {}, r.planted ?? "none: a real claim"),
+  ];
+}
+
+function show(i) {
+  current = Math.max(0, Math.min(DATA.claims.length - 1, i));
+  renderList();
+  render();
+  document.querySelector('nav button[aria-current="true"]')?.scrollIntoView({ block: "nearest" });
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.target instanceof HTMLTextAreaElement) return;
+  if (e.key === "j" || e.key === "ArrowDown") show(current + 1);
+  if (e.key === "k" || e.key === "ArrowUp") show(current - 1);
+});
+
+document.getElementById("export").addEventListener("click", () => {
+  const blob = new Blob([JSON.stringify(labels, null, 1) + "\n"], { type: "application/json" });
+  const link = el("a", { href: URL.createObjectURL(blob), download: "labels.json" });
+  link.click();
+  URL.revokeObjectURL(link.href);
+});
+
+show(0);
+</script>
+</body>
+</html>

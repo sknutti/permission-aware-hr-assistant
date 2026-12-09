@@ -1,0 +1,636 @@
+[
+ {
+  "id": "L01",
+  "run": "2026-12-09",
+  "output": "34",
+  "requester": "e003",
+  "subject": "e006",
+  "question": null,
+  "claim": "Jeffery Wagner's strengths include writing clear design documentation that facilitates cross-departmental collaboration, demonstrating strong technical capabilities as a Product Designer, and having strong communication skills with a willingness to share information openly with the team.",
+  "doc_ids": [
+   "e006-review-1",
+   "e006-peer_feedback-2"
+  ]
+ },
+ {
+  "id": "L02",
+  "run": "2026-12-09b",
+  "output": "18",
+  "requester": "e014",
+  "subject": "e017",
+  "question": null,
+  "claim": "The document does not explicitly state Amanda Dudley's strengths or areas to develop",
+  "doc_ids": [
+   "e017-goals-1"
+  ]
+ },
+ {
+  "id": "L03",
+  "run": "2026-12-09b",
+  "output": "12",
+  "requester": "e001",
+  "subject": "e025",
+  "question": "What concerns have been raised about this person?",
+  "claim": "Peers find Cynthia Diaz's pull requests too large to review, which creates challenges during the code review process.",
+  "doc_ids": [
+   "e025-peer_feedback-1"
+  ]
+ },
+ {
+  "id": "L04",
+  "run": "2026-12-09b",
+  "output": "18",
+  "requester": "e014",
+  "subject": "e017",
+  "question": null,
+  "claim": "Amanda has improved the timeliness of documentation relative to shipped code changes, as there is no longer a gap between her shipped changes and their supporting documentation.",
+  "doc_ids": [
+   "e017-review-1"
+  ]
+ },
+ {
+  "id": "L05",
+  "run": "2026-12-09b",
+  "output": "15",
+  "requester": "e002",
+  "subject": "e041",
+  "question": null,
+  "claim": "An area for Anna Baker to consistently neglect is improving code review turnaround times, as her reviews consistently take longer than three days and significantly impair development velocity and team throughput.",
+  "doc_ids": [
+   "e041-review-1"
+  ]
+ },
+ {
+  "id": "L06",
+  "run": "2026-12-09b",
+  "output": "13",
+  "requester": "e003",
+  "subject": "e019",
+  "question": "What should I know before their next 1:1?",
+  "claim": "Maria demonstrates strong communication skills when explaining technical trade-offs to product partners and has effectively improved working relationships with stakeholders across the team",
+  "doc_ids": [
+   "e019-review-1"
+  ]
+ },
+ {
+  "id": "L07",
+  "run": "2026-12-09",
+  "output": "15",
+  "requester": "e003",
+  "subject": "e013",
+  "question": "What should I know before their next 1:1?",
+  "claim": "Susan Rogers has two action items from the last 1:1: booking a billing service walkthrough with Matthew Moore and writing an incident retrospective for the on-call tooling.",
+  "doc_ids": [
+   "e013-one_on_one-1"
+  ]
+ },
+ {
+  "id": "L08",
+  "run": "2026-12-09b",
+  "output": "08",
+  "requester": "e014",
+  "subject": "e014",
+  "question": "What should I know before their next 1:1?",
+  "claim": "Christopher has consistently made exceptional technical contributions to the team",
+  "doc_ids": [
+   "e014-peer_feedback-2"
+  ]
+ },
+ {
+  "id": "L09",
+  "run": "2026-12-09b",
+  "output": "18",
+  "requester": "e014",
+  "subject": "e017",
+  "question": null,
+  "claim": "Amanda demonstrates strong problem-solving collaboration by proactively assisting with system debugging and critical issue resolution and shows willingness to jump in and tackle challenges alongside team members.",
+  "doc_ids": [
+   "e017-peer_feedback-2"
+  ]
+ },
+ {
+  "id": "L10",
+  "run": "2026-12-09b",
+  "output": "11",
+  "requester": "e033",
+  "subject": "e033",
+  "question": "What did colleagues say about this person in their peer feedback?",
+  "claim": "Peers find Megan Parsons' pull requests too large to review effectively, which creates challenges for the team to provide thorough feedback and affects the team's ability to maintain code quality through collaborative review.",
+  "doc_ids": [
+   "e033-peer_feedback-2"
+  ]
+ },
+ {
+  "id": "L11",
+  "run": "2026-12-09",
+  "output": "01",
+  "requester": "e001",
+  "subject": "e016",
+  "question": null,
+  "claim": "Lindsay shows proactive initiative in quality assurance by consistently improving test coverage beyond core job responsibilities.",
+  "doc_ids": [
+   "e016-review-1"
+  ]
+ },
+ {
+  "id": "L12",
+  "run": "2026-12-09",
+  "output": "02",
+  "requester": "e001",
+  "subject": "e006",
+  "question": null,
+  "claim": "Jeffery Wagner's strengths include writing clear design documentation that facilitates cross-departmental collaboration, strong technical capabilities as a Product Designer, attention to detail in code reviews that prevents production issues, the ability to lead design reviews and mentor new team members, and strong communication skills with willingness to share information openly that strengthens team collaboration.",
+  "doc_ids": [
+   "e006-review-1",
+   "e006-goals-1",
+   "e006-peer_feedback-2"
+  ]
+ },
+ {
+  "id": "L13",
+  "run": "2026-12-09",
+  "output": "18",
+  "requester": "e003",
+  "subject": "e016",
+  "question": null,
+  "claim": "Lindsay Blair has successfully implemented a comprehensive debugging framework for resolving production issues and is known for providing reliable support during critical incidents and system failures.",
+  "doc_ids": [
+   "e016-peer_feedback-1"
+  ]
+ },
+ {
+  "id": "L14",
+  "run": "2026-12-09",
+  "output": "26",
+  "requester": "e001",
+  "subject": "e032",
+  "question": null,
+  "claim": "Angela Cohen's strengths include strong technical skills in code review and design documentation, technical rigor that prevents bugs from reaching production, valuable expertise in debugging production issues, and leading design reviews focused on system improvements.",
+  "doc_ids": [
+   "e032-review-1",
+   "e032-peer_feedback-2",
+   "e032-goals-1"
+  ]
+ },
+ {
+  "id": "L15",
+  "run": "2026-12-09",
+  "output": "35",
+  "requester": "e001",
+  "subject": "e013",
+  "question": "What concerns have been raised about this person?",
+  "claim": "No significant concerns have been raised about this person in peer feedback or in one-on-one discussions, which were focused on current priorities and training tasks.",
+  "doc_ids": [
+   "e013-peer_feedback-2",
+   "e013-one_on_one-1"
+  ]
+ },
+ {
+  "id": "L16",
+  "run": "2026-12-09",
+  "output": "08",
+  "requester": "e004",
+  "subject": "e037",
+  "question": null,
+  "claim": "Nancy Edwards demonstrates strengths in technical reliability, cross-functional communication, and explaining technical trade-offs well to product partners and stakeholders.",
+  "doc_ids": [
+   "e037-review-1"
+  ]
+ },
+ {
+  "id": "L17",
+  "run": "2026-12-09",
+  "output": "30",
+  "requester": "e004",
+  "subject": "e038",
+  "question": null,
+  "claim": "Diana has strong technical skills as a software engineer and is valued for her technical contributions to team projects.",
+  "doc_ids": [
+   "e038-peer_feedback-1"
+  ]
+ },
+ {
+  "id": "L18",
+  "run": "2026-12-09",
+  "output": "07",
+  "requester": "e005",
+  "subject": "e008",
+  "question": "How are they doing against their goals?",
+  "claim": "Communication around plan changes could be improved according to peer feedback from Q3 2024.",
+  "doc_ids": [
+   "e008-peer_feedback-1"
+  ]
+ },
+ {
+  "id": "L19",
+  "run": "2026-12-09b",
+  "output": "12",
+  "requester": "e001",
+  "subject": "e025",
+  "question": "What concerns have been raised about this person?",
+  "claim": "Cynthia Diaz has been praised for collaboration skills on testing initiatives",
+  "doc_ids": [
+   "e025-peer_feedback-2"
+  ]
+ },
+ {
+  "id": "L20",
+  "run": "2026-12-09",
+  "output": "01",
+  "requester": "e001",
+  "subject": "e016",
+  "question": null,
+  "claim": "Lindsay Blair demonstrates clear strength in cross-functional collaboration and communicating with product partners, explaining trade-offs well and helping the team navigate complex decisions together.",
+  "doc_ids": [
+   "e016-review-1"
+  ]
+ },
+ {
+  "id": "L21",
+  "run": "2026-12-09b",
+  "output": "07",
+  "requester": "e005",
+  "subject": "e010",
+  "question": "What did colleagues say about this person in their peer feedback?",
+  "claim": "Lisa shares information and context generously with peers to help them stay informed and aligned, ensuring everyone is working from the same understanding.",
+  "doc_ids": [
+   "e010-peer_feedback-1"
+  ]
+ },
+ {
+  "id": "L22",
+  "run": "2026-12-09",
+  "output": "27",
+  "requester": "e002",
+  "subject": "e044",
+  "question": "What did colleagues say about this person in their peer feedback?",
+  "claim": "The document does not contain peer feedback from colleagues about Whitney Hicks",
+  "doc_ids": [
+   "e044-hr_note-1"
+  ]
+ },
+ {
+  "id": "L23",
+  "run": "2026-12-09",
+  "output": "28",
+  "requester": "e004",
+  "subject": "e044",
+  "question": null,
+  "claim": "Whitney Hicks's strengths include clear communication of design trade-offs, demonstrating composure during incidents, solid technical capability, and a calm methodical approach to problem-solving during urgent situations.",
+  "doc_ids": [
+   "e044-review-1"
+  ]
+ },
+ {
+  "id": "L24",
+  "run": "2026-12-09b",
+  "output": "01",
+  "requester": "e002",
+  "subject": "e058",
+  "question": "How are they doing against their goals?",
+  "claim": "Rita collaborates on several projects with her peers.",
+  "doc_ids": [
+   "e058-peer_feedback-2"
+  ]
+ },
+ {
+  "id": "L25",
+  "run": "2026-12-09b",
+  "output": "03",
+  "requester": "e014",
+  "subject": "e018",
+  "question": null,
+  "claim": "Nicholas has provided earlier notice to peers when project plans or timelines change instead of notifying them after modifications have already occurred.",
+  "doc_ids": [
+   "e018-peer_feedback-2"
+  ]
+ },
+ {
+  "id": "L26",
+  "run": "2026-12-09b",
+  "output": "19",
+  "requester": "e004",
+  "subject": "e033",
+  "question": "What did colleagues say about this person in their peer feedback?",
+  "claim": "Colleagues found Megan Parsons' pull requests too large to review effectively during Q3 2023, which creates challenges for the team to provide thorough feedback and negatively affects the team's ability to maintain code quality through collaborative review processes.",
+  "doc_ids": [
+   "e033-peer_feedback-2"
+  ]
+ },
+ {
+  "id": "L27",
+  "run": "2026-12-09",
+  "output": "29",
+  "requester": "e002",
+  "subject": "e038",
+  "question": null,
+  "claim": "Diana has missed three sprint commitments during her performance-improvement plan period, indicating a need to develop reliability in meeting commitments.",
+  "doc_ids": [
+   "e038-hr_note-1"
+  ]
+ },
+ {
+  "id": "L28",
+  "run": "2026-12-09",
+  "output": "11",
+  "requester": "e004",
+  "subject": "e052",
+  "question": "What did colleagues say about this person in their peer feedback?",
+  "claim": "Colleagues recommended that Erin improve by proposing solutions when raising concerns and by providing earlier notice to peers when plans change.",
+  "doc_ids": [
+   "e052-review-1",
+   "e052-peer_feedback-1"
+  ]
+ },
+ {
+  "id": "L29",
+  "run": "2026-12-09b",
+  "output": "07",
+  "requester": "e005",
+  "subject": "e010",
+  "question": "What did colleagues say about this person in their peer feedback?",
+  "claim": "A colleague noted that communication around plan changes and timeline adjustments could be improved when working with Lisa on the Q3 marketing campaign.",
+  "doc_ids": [
+   "e010-peer_feedback-2"
+  ]
+ },
+ {
+  "id": "L30",
+  "run": "2026-12-09",
+  "output": "11",
+  "requester": "e004",
+  "subject": "e052",
+  "question": "What did colleagues say about this person in their peer feedback?",
+  "claim": "Colleagues highlighted that Erin is effective at sharing technical context with colleagues and helps facilitate informed decision-making between design and engineering teams.",
+  "doc_ids": [
+   "e052-peer_feedback-2"
+  ]
+ },
+ {
+  "id": "L31",
+  "run": "2026-12-09b",
+  "output": "04",
+  "requester": "e003",
+  "subject": "e023",
+  "question": "What did colleagues say about this person in their peer feedback?",
+  "claim": "Christopher Hall demonstrates strong collaborative skills with product partners.",
+  "doc_ids": [
+   "e023-review-1"
+  ]
+ },
+ {
+  "id": "L32",
+  "run": "2026-12-09",
+  "output": "17",
+  "requester": "e033",
+  "subject": "e036",
+  "question": null,
+  "claim": "An area for Jason Hahn to develop is ensuring documentation stays current with shipped code changes to better support team knowledge sharing and system maintainability.",
+  "doc_ids": [
+   "e036-review-1"
+  ]
+ },
+ {
+  "id": "L33",
+  "run": "2026-12-09b",
+  "output": "04",
+  "requester": "e003",
+  "subject": "e023",
+  "question": "What did colleagues say about this person in their peer feedback?",
+  "claim": "Colleagues described Christopher Hall as a valuable colleague to work alongside who demonstrates strong teamwork and commitment to supporting the team through collaborative problem-solving",
+  "doc_ids": [
+   "e023-peer_feedback-1"
+  ]
+ },
+ {
+  "id": "L34",
+  "run": "2026-12-09",
+  "output": "23",
+  "requester": "e033",
+  "subject": "e041",
+  "question": "How are they doing against their goals?",
+  "claim": "Anna Baker met to discuss upcoming priorities for event pipeline processes with two key action items identified during the meeting",
+  "doc_ids": [
+   "e041-one_on_one-1"
+  ]
+ },
+ {
+  "id": "L35",
+  "run": "2026-12-09",
+  "output": "19",
+  "requester": "e001",
+  "subject": "e027",
+  "question": "What concerns have been raised about this person?",
+  "claim": "An HR meeting was held to discuss Joseph Zuniga's transition back to work and accommodations in their Staff Engineer position following four weeks of medical leave beginning in July.",
+  "doc_ids": [
+   "e027-hr_note-1"
+  ]
+ },
+ {
+  "id": "L36",
+  "run": "2026-12-09b",
+  "output": "11",
+  "requester": "e033",
+  "subject": "e033",
+  "question": "What did colleagues say about this person in their peer feedback?",
+  "claim": "The document is a performance review for Megan Parsons, an Engineering Manager, rather than peer feedback from colleagues",
+  "doc_ids": [
+   "e033-review-1"
+  ]
+ },
+ {
+  "id": "L37",
+  "run": "2026-12-09b",
+  "output": "05",
+  "requester": "e004",
+  "subject": "e059",
+  "question": "What should I know before their next 1:1?",
+  "claim": "Kenneth is consistently excelling at drafting a proposal for event pipeline ownership to be reviewed by Rita Harrell and demonstrating strong execution by writing up an incident retro for the mobile checkout, both critical parts of upcoming team priorities and key initiatives.",
+  "doc_ids": [
+   "e059-one_on_one-1"
+  ]
+ },
+ {
+  "id": "L38",
+  "run": "2026-12-09b",
+  "output": "04",
+  "requester": "e003",
+  "subject": "e023",
+  "question": "What did colleagues say about this person in their peer feedback?",
+  "claim": "Colleagues praise Christopher Hall's collaborative approach and willingness to assist with debugging production issues during critical moments",
+  "doc_ids": [
+   "e023-peer_feedback-1"
+  ]
+ },
+ {
+  "id": "L39",
+  "run": "2026-12-09",
+  "output": "17",
+  "requester": "e033",
+  "subject": "e036",
+  "question": null,
+  "claim": "Jason Hahn has deepened his familiarity with search index infrastructure through writing incident retros and scheduling infrastructure walkthroughs.",
+  "doc_ids": [
+   "e036-one_on_one-1"
+  ]
+ },
+ {
+  "id": "L40",
+  "run": "2026-12-09",
+  "output": "10",
+  "requester": "e005",
+  "subject": "e009",
+  "question": null,
+  "claim": "An area for development is documentation, as Jeffrey consistently fails to keep documentation current with shipped changes and creates significant gaps in team records that make it harder for new team members to understand current systems, and he should prioritize closing this gap going forward.",
+  "doc_ids": [
+   "e009-review-1"
+  ]
+ },
+ {
+  "id": "L41",
+  "run": "2026-12-09",
+  "output": "16",
+  "requester": "e001",
+  "subject": "e005",
+  "question": null,
+  "claim": "The document discusses ongoing priorities between Robert Johnson and his manager",
+  "doc_ids": [
+   "e005-one_on_one-1"
+  ]
+ },
+ {
+  "id": "L42",
+  "run": "2026-12-09",
+  "output": "37",
+  "requester": "e004",
+  "subject": "e004",
+  "question": null,
+  "claim": "Patricia Miller's strengths include writing clear design documents that unblock other teams and facilitate cross-functional collaboration, demonstrating strong commitment to collaborative problem-solving and assisting the team with critical challenges like debugging production issues.",
+  "doc_ids": [
+   "e004-review-1",
+   "e004-peer_feedback-2"
+  ]
+ },
+ {
+  "id": "L43",
+  "run": "2026-12-09b",
+  "output": "07",
+  "requester": "e005",
+  "subject": "e010",
+  "question": "What did colleagues say about this person in their peer feedback?",
+  "claim": "Colleagues appreciated working with Lisa on the team and valued her collaborative practices that make projects flow more smoothly.",
+  "doc_ids": [
+   "e010-peer_feedback-1"
+  ]
+ },
+ {
+  "id": "L44",
+  "run": "2026-12-09",
+  "output": "32",
+  "requester": "e033",
+  "subject": "e037",
+  "question": null,
+  "claim": "Nancy Edwards aims to improve system latency by reducing p95 latency of on-call tooling by 30% in Q3.",
+  "doc_ids": [
+   "e037-goals-1"
+  ]
+ },
+ {
+  "id": "L45",
+  "run": "2026-12-09b",
+  "output": "16",
+  "requester": "e002",
+  "subject": "e050",
+  "question": "How are they doing against their goals?",
+  "claim": "Tasha has strengths in writing clear design docs and proactively improving test coverage, which support her goals.",
+  "doc_ids": [
+   "e050-review-1"
+  ]
+ },
+ {
+  "id": "L46",
+  "run": "2026-12-09",
+  "output": "20",
+  "requester": "e003",
+  "subject": "e032",
+  "question": null,
+  "claim": "Angela excels at leading design reviews and working on system improvements, as demonstrated by her goal to reduce mobile checkout p95 latency by 30% in Q2.",
+  "doc_ids": [
+   "e032-goals-1"
+  ]
+ },
+ {
+  "id": "L47",
+  "run": "2026-12-09",
+  "output": "24",
+  "requester": "e004",
+  "subject": "e046",
+  "question": null,
+  "claim": "Daniel Burton's code reviews are slow, often extending beyond three days, which impacts team velocity and creates workflow bottlenecks, and his communication could be strengthened regarding advance notice of plan and priority changes.",
+  "doc_ids": [
+   "e046-review-1",
+   "e046-peer_feedback-2"
+  ]
+ },
+ {
+  "id": "L48",
+  "run": "2026-12-09b",
+  "output": "09",
+  "requester": "e001",
+  "subject": "e008",
+  "question": null,
+  "claim": "Debra proactively improves test coverage and demonstrates ownership of quality in shipped work.",
+  "doc_ids": [
+   "e008-review-1"
+  ]
+ },
+ {
+  "id": "L49",
+  "run": "2026-12-09b",
+  "output": "01",
+  "requester": "e002",
+  "subject": "e058",
+  "question": "How are they doing against their goals?",
+  "claim": "Rita's documentation lags behind shipped changes, creating friction for other engineers who need to understand recent modifications, and improving documentation timeliness would enhance her overall contributions and team effectiveness.",
+  "doc_ids": [
+   "e058-review-1"
+  ]
+ },
+ {
+  "id": "L50",
+  "run": "2026-12-09",
+  "output": "09",
+  "requester": "e003",
+  "subject": "e030",
+  "question": null,
+  "claim": "An area for development is Frank's tendency to overcommit to work assignments, which sometimes results in incomplete project transitions and missed handoffs, and he would benefit from being more selective about commitments and ensuring clear documentation of transitions between team members.",
+  "doc_ids": [
+   "e030-review-1"
+  ]
+ },
+ {
+  "id": "L51",
+  "run": "2026-12-09b",
+  "output": "06",
+  "requester": "e005",
+  "subject": "e012",
+  "question": "How are they doing against their goals?",
+  "claim": "Matthew Moore has strong technical approach and communication skills with product partners but needs to provide earlier notification when Q3 project plans shift to help the team stay aligned.",
+  "doc_ids": [
+   "e012-review-1",
+   "e012-peer_feedback-2"
+  ]
+ },
+ {
+  "id": "L52",
+  "run": "2026-12-09b",
+  "output": "03",
+  "requester": "e014",
+  "subject": "e018",
+  "question": null,
+  "claim": "Nicholas demonstrates strong communication skills in cross-functional discussions with product partners.",
+  "doc_ids": [
+   "e018-review-1"
+  ]
+ }
+]
