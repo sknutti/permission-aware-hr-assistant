@@ -2,10 +2,11 @@
 committed corpus loaded into a fresh store."""
 
 import os
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
-from gates import CORPUS, RESULTS, Corpus
+from gates import CORPUS, RESULTS, Corpus, write_report
 
 from authz.fga import API_URL, connect, load, reachable, read_model
 from authz.tuples import tuples
@@ -18,13 +19,26 @@ if TYPE_CHECKING:
     from openfga_sdk.sync import OpenFgaClient
 
 
+def pytest_addoption(parser: pytest.Parser) -> None:
+    parser.addoption(
+        "--evals-report",
+        metavar="DIR",
+        help="write the gate results to DIR/evals.md and DIR/evals.json (`uv run evals`)",
+    )
+
+
+def pytest_sessionfinish(session: pytest.Session) -> None:
+    directory = session.config.getoption("evals_report")
+    if directory and RESULTS:
+        write_report(RESULTS, Path(directory))
+
+
 def pytest_terminal_summary(terminalreporter: pytest.TerminalReporter) -> None:
     if not RESULTS:
         return
     terminalreporter.section("eval gates")
-    for name, value, rule, passed in RESULTS:
-        status = "info" if rule == "no gate" else "pass" if passed else "FAIL"
-        terminalreporter.write_line(f"{status}  {name}: {value:.4g} ({rule})")
+    for r in RESULTS:
+        terminalreporter.write_line(f"{r.status}  {r.name}: {r.value:.4g} ({r.rule})")
 
 
 @pytest.fixture(scope="session")

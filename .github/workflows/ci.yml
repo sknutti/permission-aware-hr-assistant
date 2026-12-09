@@ -31,8 +31,8 @@ jobs:
       - run: uv run pytest
         env:
           REQUIRE_OPENFGA: "1"  # a missing server fails the leak test instead of skipping it
-      - name: Eval gates (evals/thresholds.toml)
-        run: uv run pytest -m eval
+      - name: Eval gates (evals/thresholds.toml) and report
+        run: uv run evals
         env:
           REQUIRE_OPENFGA: "1"
       - name: Import without dev dependencies (stub imports must stay under TYPE_CHECKING)
@@ -47,6 +47,10 @@ jobs:
         run: >-
           uv run --isolated --no-dev --package authz python -c
           "import authz.cli, authz.fga, authz.reconcile, authz.testing"
+      - name: Import eval-report without dev dependencies
+        run: >-
+          uv run --isolated --no-dev --package eval-report python -c
+          "import eval_report.cli"
       - name: Import api without dev dependencies
         run: >-
           uv run --isolated --no-dev --package api python -c

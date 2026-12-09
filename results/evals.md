@@ -1,0 +1,14 @@
+| Measure | Value | Threshold | Status |
+|---|---|---|---|
+| authorization_agreement | 1 | >= 1.0 | pass |
+| canary_leaks | 0 | <= 0.0 | pass |
+| citations_outside_retrieved | 0 | <= 0.0 | pass |
+| citations_denied | 0 | <= 0.0 | pass |
+| copy_leaks | 0 | <= 0.0 | pass |
+| omission_rate | 0.01961 | <= 0.05 | pass |
+| omission_rate_generation_only | 0 | no gate | info |
+| retrieval_recall_at_5 | 0.9511 | >= 0.95 | pass |
+| retrieval_recall_at_10 | 0.9908 | >= 0.99 | pass |
+| retrieval_precision_at_5 | 0.3706 | >= 0.37 | pass |
+| retrieval_mrr | 0.9853 | >= 0.98 | pass |
+| retrieval_leak_queries | 0 | <= 0.0 | pass |
