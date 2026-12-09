@@ -98,7 +98,9 @@ cd web && npm ci && npm test && npm run build
 `make package` builds the Lambda zip; `scripts/record_demo.py` re-records the GIF above;
 `scripts/walkthrough_check.py` checks every walkthrough scenario against the deployed app.
 For error analysis, `scripts/eval_generate.py` makes summaries for about 40 pairs through the
-deployed app, and `scripts/eval_viewer.py` builds a page to code them (runs in `evals/runs/`).
+deployed app, and `scripts/eval_viewer.py` builds a page to code them (runs in `evals/runs/`,
+failure types in `evals/taxonomy.md`). `scripts/eval_copies.py` checks that no summary in a run
+copies a document its requester may not read.
 
 ## Docs
 

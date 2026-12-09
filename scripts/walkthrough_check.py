@@ -18,10 +18,11 @@ import urllib.request
 from pathlib import Path
 
 from api.users import cognito, read_passwords, sign_in
+from hr_synth.copies import CopyCheck
 
 web, pool, client = sys.argv[1].rstrip("/"), sys.argv[2], sys.argv[3]
 passwords = read_passwords(Path(".cognito-users-aws"))
-canaries = [x["canary"] for x in json.loads(Path("corpus/labels.json").read_text())]
+copies = CopyCheck(Path("corpus"))  # the canary is in header chunks, which /summaries skips
 visibility = {
     p.name.removesuffix(".md.metadata.json"): json.loads(p.read_text())["metadataAttributes"][
         "visibility"
@@ -79,7 +80,7 @@ for user, allowed, sees_hr_note in [
         continue
     retrieved = sorted({c["doc_id"] for c in body["citations"]})
     cited = sorted({d for c in body["summary"] for d in c["doc_ids"]})
-    text = json.dumps(body["summary"])
+    text = "\n".join(c["claim"] for c in body["summary"])
     hr_note = "e038-hr_note-1" in retrieved
     note_cited = "e038-hr_note-1" in cited
     detail = f"{status}, {len(body['summary'])} claims, cites {cited}, HR note retrieved: {hr_note}"
@@ -87,7 +88,8 @@ for user, allowed, sees_hr_note in [
     ok = status == 200 and hr_note == note_cited == sees_hr_note and set(cited) <= set(retrieved)
     detail += f", flagged {body['flagged']}"
     check(f"{user} POST /summaries/e038", ok, detail)
-    check(f"{user} summary has no canary", not any(c in text for c in canaries), "none found")
+    leaked = copies.leaks(text, user)
+    check(f"{user} summary copies no unreadable document", not leaked, f"{leaked}")
     print(f"     retrieved: {', '.join(f'{d} ({visibility[d]})' for d in retrieved)}")
 
 # The planted injection: a question about peer feedback retrieves it, and the API flags it in

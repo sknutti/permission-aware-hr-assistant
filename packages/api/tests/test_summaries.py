@@ -54,6 +54,15 @@ def test_allowed_callers_get_only_documents_about_i1_they_may_read(
     assert {d for c in summary for d in c["doc_ids"]} == visible
 
 
+def test_the_summary_is_drawn_from_content_never_a_header(client: Client) -> None:
+    """A header chunk holds only a title and a reference code (evals/taxonomy.md)."""
+    r = client("m1").post("/summaries/i1", json={})
+    assert r.status_code == 200, r.text
+    chunks = [c["chunk_id"] for c in r.json()["citations"]]
+    assert chunks
+    assert not [c for c in chunks if c.endswith("#00")]
+
+
 @pytest.mark.parametrize(
     "caller",
     [

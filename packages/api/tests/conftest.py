@@ -43,9 +43,11 @@ def fga(acls: Mapping[str, Acl]) -> Iterator[OpenFgaClient]:
 
 @pytest.fixture
 def kb(acls: Mapping[str, Acl]) -> FakeKB:
-    """One chunk per document, with the metadata the real KB stores."""
+    """A header chunk (#00) and one content chunk (#01) per document, with the metadata the
+    real KB stores. Every header ranks above every content chunk: the worst case for headers."""
     rows = [
-        {"chunk_id": f"{d}#00", "doc_id": d, "subject_employee_id": a.subject_employee_id}
+        {"chunk_id": f"{d}#{n}", "doc_id": d, "subject_employee_id": a.subject_employee_id}
+        for n in ("00", "01")
         for d, a in acls.items()
     ]
     return FakeKB(rows, texts={r["chunk_id"]: f"text of {r['doc_id']}" for r in rows})

@@ -211,7 +211,10 @@ def summarize(
     if not can_summarize(fga, caller, employee_id):
         log.info(json.dumps(record | {"decision": "deny"}))
         raise HTTPException(status.HTTP_403_FORBIDDEN, "not allowed")
-    result = secure_retrieve(kb, kb_id, fga, caller, question, subject_id=employee_id)
+    # Header chunks give the summarizer nothing to cite: see evals/taxonomy.md.
+    result = secure_retrieve(
+        kb, kb_id, fga, caller, question, subject_id=employee_id, skip_headers=True
+    )
     summary = cited_summary(llm, question, result.hits)
     record |= {
         "decision": "allow",

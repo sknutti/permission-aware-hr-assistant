@@ -227,6 +227,32 @@ def test_the_real_kb_honours_the_split_doc_id_filter(fga: OpenFgaClient, corpus:
         assert result.retrieve_calls == (2 if wide else 1), role
 
 
+def test_skip_headers_fills_every_slot_with_content(fga: OpenFgaClient, corpus: Corpus) -> None:
+    """A header chunk (#00: title and reference code) matches almost any question and gives the
+    summarizer nothing to cite (evals/taxonomy.md, header-only documents). The fake KB ranks
+    each document's header first, the worst case."""
+    for e in corpus.org.employees[:12]:
+        if e.reports_to is None:
+            continue
+        kb = FakeKB(corpus.rows, texts=corpus.texts)
+        plain = secure_retrieve(kb, "kb", fga, e.reports_to, QUERY, subject_id=e.id)
+        result = secure_retrieve(
+            kb, "kb", fga, e.reports_to, QUERY, subject_id=e.id, skip_headers=True
+        )
+        assert any(h.chunk_id.endswith("#00") for h in plain.hits), e.id  # the fake's worst case
+        assert not any(h.chunk_id.endswith("#00") for h in result.hits), e.id
+        assert len(result.hits) == 10, e.id
+
+
+def test_skip_headers_still_reports_denied_headers(fga: OpenFgaClient, corpus: Corpus) -> None:
+    """Headers go after the after-check: a denied header chunk is still caught and reported."""
+    kb = LeakyKB(corpus.rows, corpus.texts)
+    for e in corpus.org.employees[:12]:
+        result = secure_retrieve(kb, "kb", fga, e.id, QUERY, skip_headers=True)
+        denied_headers = {h.doc_id for h in result.denied if h.chunk_id.endswith("#00")}
+        assert denied_headers == _denied(corpus, e.id), e.id
+
+
 def test_a_subject_search_returns_only_that_subjects_visible_documents(
     fga: OpenFgaClient, corpus: Corpus
 ) -> None:

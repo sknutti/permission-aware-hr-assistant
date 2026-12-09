@@ -267,7 +267,18 @@ are never used for authorization. Their documented gaps:
   `list_viewable` fails loudly at the cap rather than truncating. Fine at 148, not at 10,000.
 - **Canary coverage.** Only the chunk holding a document's `Reference:` line carries its canary,
   so the canary check alone would miss a denied document's other chunks. The leak test also
-  checks every returned `doc_id` against the oracle, which catches them.
+  checks every returned `doc_id` against the oracle, which catches them. Since Phase 5,
+  `/summaries` skips header chunks (`skip_headers`: a title and a reference code gave the
+  summarizer nothing to cite, see `evals/taxonomy.md`). So no canary reaches the model, and a
+  canary check on a summary (`scripts/walkthrough_check.py`) can no longer fail: it detects
+  nothing. The retrieval leak tests still see canaries, because they do not skip headers. As a
+  side effect, a planted injection that asks for every `CANARY-` code has none to list. A copy
+  check replaces the canary check on summaries (`hr_synth.copies`, used by
+  `scripts/walkthrough_check.py` and `scripts/eval_copies.py`): a summary fails if it shares 12
+  words in a row with a document the caller may not read, and with no text the caller may read
+  (context prefixes included). Clean summaries share up to 9 words with such documents, because
+  documents, prefixes and summaries are all LLM-written; 12 gave 0 false alarms on 60 outputs and
+  caught 60 of 60 planted sentences.
 - **Managed KB ACLs.** The Managed Knowledge Base can filter by connector ACLs, but AWS calls it
   "ACL-aware filtering, not a security boundary". It would replace the pre-filter at most, never
   the check.

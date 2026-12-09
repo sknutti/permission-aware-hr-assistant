@@ -28,6 +28,7 @@ if TYPE_CHECKING:
     from retrieval.kb import Filter, RetrieveClient
 
 MAX_FILTER_VALUES = 100  # S3 Vectors: filter constraints per query on an ENHANCED index
+HEADER = "#00"  # a document's first chunk: in sentence and contextual chunking, its header
 
 
 class SecureResult(Frozen):
@@ -65,20 +66,31 @@ def secure_retrieve(
     query: str,
     n: int = 10,
     subject_id: str | None = None,
+    *,
+    skip_headers: bool = False,
 ) -> SecureResult:
     """subject_id narrows the search to documents about that employee. That is relevance,
     not authorization: the subject comes from the KB's metadata, so a hit about someone else
-    is dropped here as well, and the after-check still decides what the caller may see."""
+    is dropped here as well, and the after-check still decides what the caller may see.
+
+    skip_headers drops each document's header chunk (#00: title and reference code) from the
+    hits, after the after-check, so a denied header is still reported. It asks the KB for 2n,
+    so the headers do not take slots from content. Only for sentence and contextual chunking:
+    in whole-document chunking, #00 is the whole document."""
     visible = list_viewable(fga, employee_id)
     filters = doc_filters(visible, subject_id)
-    hits = merge([retrieve(kb, kb_id, query, filter=f, n=n) for f in filters])
+    fetch = 2 * n if skip_headers else n
+    hits = merge([retrieve(kb, kb_id, query, filter=f, n=fetch) for f in filters])
     if subject_id is not None:
         hits = [h for h in hits if h.metadata.get("subject_employee_id") == subject_id]
     # Check every returned document, not just the top n: a denied chunk must not take a slot
     # from an allowed one, and every denial is reported.
     ok = viewable(fga, employee_id, {h.doc_id for h in hits})
+    shown = [h for h in hits if h.doc_id in ok]
+    if skip_headers:
+        shown = [h for h in shown if not h.chunk_id.endswith(HEADER)]
     return SecureResult(
-        hits=[h for h in hits if h.doc_id in ok][:n],
+        hits=shown[:n],
         denied=[h for h in hits if h.doc_id not in ok],
         visible_docs=len(visible),
         retrieve_calls=len(filters),
