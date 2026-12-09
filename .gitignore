@@ -28,3 +28,5 @@ build/
 evals/runs/*/viewer.html
 # Claim-labelling page (rebuilt with `scripts/label_viewer.py evals/labels`)
 evals/labels/viewer.html
+# Raw promptfoo red-team results: attack and summary text (counts in evals/redteam/results.*)
+evals/redteam/results-*.json

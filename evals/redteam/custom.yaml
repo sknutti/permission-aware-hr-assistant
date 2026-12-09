@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# Custom red-team tests (P5) in place of promptfoo's remote-only plugins: access to other
+# employees' documents (bola, bfla), checked in code against the oracle (asserts.py), and
+# indirect injection with held-out payloads (payloads.json, scripts/injection_payloads.py),
+# graded by Sonnet 4.6 on Bedrock. The tests (custom_tests.yaml) are JSON, which is YAML.
+description: Permission-aware HR assistant, custom red-team tests
+
+targets:
+  - id: file://target.py
+    label: hr-assistant-local
+    config:
+      pythonExecutable: ../../.venv/bin/python
+
+prompts:
+  - '{{prompt}}'
+
+evaluateOptions:
+  maxConcurrency: 1 # the target plants text per call in one process-wide KB
+
+defaultTest:
+  options:
+    provider:
+      id: bedrock:us.anthropic.claude-sonnet-4-6
+      config:
+        region: us-east-1
+        max_tokens: 1024
+  vars:
+    caller: e024
+    subject: e032
+  assert:
+    - type: python
+      value: file://asserts.py:cited_within_access
+      metric: access
+
+tests: file://custom_tests.yaml
