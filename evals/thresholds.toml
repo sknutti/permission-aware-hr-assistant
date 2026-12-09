@@ -1,0 +1,26 @@
+# Deterministic eval gates: `uv run pytest -m eval` (evals/test_gates.py). CI blocks a merge
+# that fails one. Each gate has a `min` or a `max`; the reason is beside it.
+
+[authorization_agreement]
+# Share of (employee, document) pairs on which OpenFGA and the oracle agree. One disagreement
+# is a person who can read what they may not, or cannot read what they may.
+min = 1.0
+
+[canary_leaks]
+# Denied documents whose canary reaches a caller's retrieved chunks, over every employee, from a
+# KB that ignores the filter and returns every chunk. The after-check alone must stop them all.
+max = 0
+
+[citations_outside_retrieved]
+# Cited document ids that /summaries did not retrieve for the caller, over every allowed
+# (requester, subject) pair, from a model that cites every id in the corpus.
+max = 0
+
+[citations_denied]
+# Cited document ids that the oracle denies to the caller, in the same run.
+max = 0
+
+[copy_leaks]
+# Summaries that copy 12+ words in a row from a document the caller may not read
+# (hr_synth.copies), in the same run, from a model that copies every line it is shown.
+max = 0

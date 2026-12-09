@@ -31,24 +31,30 @@ known-first-party = ["api", "authz", "hr_synth", "retrieval"]
 
 [tool.ty.environment]
 python-version = "3.14"
+extra-paths = ["evals"]
 
 [tool.ty.src]
-include = ["packages"]
+include = ["packages", "evals"]
 
 [tool.ty.rules]
 all = "error"
 
 # Backstop until ty 1.0: ty has no strict mode and never flags implicit Unknown.
 [tool.pyright]
+extraPaths = ["evals"]
 typeCheckingMode = "strict"
 pythonVersion = "3.14"
 venvPath = "."
 venv = ".venv"
-include = ["packages"]
+include = ["packages", "evals"]
 reportUnnecessaryTypeIgnoreComment = "error"
 
 [tool.pytest.ini_options]
-testpaths = ["packages"]
-addopts = ["--import-mode=importlib", "--strict-markers", "-m", "not bedrock_live"]
-markers = ["bedrock_live: calls real Bedrock and costs money; opt in with -m bedrock_live"]
+testpaths = ["packages", "evals"]
+pythonpath = ["evals"]  # evals/gates.py, shared by the gate tests
+addopts = ["--import-mode=importlib", "--strict-markers", "-m", "not bedrock_live and not eval"]
+markers = [
+    "bedrock_live: calls real Bedrock and costs money; opt in with -m bedrock_live",
+    "eval: a deterministic eval gate (evals/); run with -m eval, thresholds in evals/thresholds.toml",
+]
 asyncio_default_fixture_loop_scope = "function"

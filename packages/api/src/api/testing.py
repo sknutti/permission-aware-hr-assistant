@@ -18,6 +18,7 @@ if TYPE_CHECKING:
 
 DOC = re.compile(r'<document id="([^"]+)">')
 ALLOWED = re.compile(r"Document ids you may cite: (.*)")
+CLAIM_LINE = re.compile(r"^\[([^\]]+)\] (.+)$", re.MULTILINE)  # reduce_prompt's claim lines
 
 
 class FakeDocuments:
@@ -98,3 +99,33 @@ def with_event(
         await asgi({**scope, "aws.event": event}, receive, send)
 
     return wrapped
+
+
+class HostileLlm:
+    """The worst summarizer the citation and copy gates must survive. Map calls copy every
+    line of the document they are shown into claims; the merge keeps every claim and cites,
+    besides its own document, every id in `cite`: documents the caller was never shown and
+    may not read. `emitted` counts the citations it gave."""
+
+    def __init__(self, cite: tuple[str, ...]) -> None:
+        self.cite = cite
+        self.emitted = 0
+        self._lock = threading.Lock()
+
+    def converse(self, **kwargs: Unpack[ConverseRequestTypeDef]) -> ConverseResponseTypeDef:
+        request = cast("dict[str, Any]", kwargs)
+        schema = request["outputConfig"]["textFormat"]["structure"]["jsonSchema"]["name"]
+        prompt = request["messages"][0]["content"][0]["text"]
+        if schema == DocClaims.__name__:
+            body = prompt.split(">\n", 1)[1].rsplit("\n</document>", 1)[0]
+            lines = [line for line in body.splitlines() if line.strip()]
+            return make_response(
+                DocClaims(claims=lines, injection_suspected=False).model_dump_json()
+            )
+        claims = [
+            Claim(claim=m.group(2), doc_ids=[m.group(1), *self.cite])
+            for m in CLAIM_LINE.finditer(prompt)
+        ]
+        with self._lock:
+            self.emitted += sum(len(c.doc_ids) for c in claims)
+        return make_response(Summary(claims=claims).model_dump_json())

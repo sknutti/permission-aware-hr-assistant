@@ -145,7 +145,7 @@ else changed: same corpus, model, prompts and pairs.
 
 By code: header chunks retrieved 90 → 0; documents per output 3.55 → 3.38 and 3.95 → 3.75;
 median time unchanged; flags unchanged (31, 35); no document the requester may not read; no copy
-from one (`scripts/eval_copies.py`).
+from one (`scripts/eval_checks.py`).
 
 **Caveats:**
 

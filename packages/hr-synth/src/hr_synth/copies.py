@@ -37,8 +37,9 @@ def _runs(text: str, n: int) -> set[tuple[str, ...]]:
 def copied_from(
     text: str, readable: Mapping[str, str], unreadable: Mapping[str, str], n: int = RUN
 ) -> list[str]:
-    """The ids of the unreadable documents that share a run of n words with `text`."""
-    runs = _runs(text, n)
+    """The ids of the unreadable documents that share a run of n words with `text`. Each line
+    of `text` is one claim: a run never crosses from one line to the next."""
+    runs = {r for line in text.splitlines() for r in _runs(line, n)}
     for doc in readable.values():
         runs -= _runs(doc, n)
     return sorted(d for d, doc in unreadable.items() if runs & _runs(doc, n))

@@ -1,6 +1,7 @@
 """A small org and documents for tests. Imported by tests; never by production code."""
 
-from typing import TYPE_CHECKING, get_args
+import copy
+from typing import TYPE_CHECKING, Any, get_args
 
 from hr_synth.corpus import Acl, Visibility
 from hr_synth.models import Employee, Org, Role, Team
@@ -65,3 +66,16 @@ def every_visibility(org: Org) -> Mapping[str, Acl]:
                     org_unit="t1",
                 )
     return acls
+
+
+def without_peer_term(model: dict[str, Any]) -> dict[str, Any]:
+    """Scott's first model's bug: peers dropped from peer_shared."""
+    broken = copy.deepcopy(model)
+    doc = next(t for t in broken["type_definitions"] if t["type"] == "document")
+    union = doc["relations"]["can_read_peer"]["union"]
+    union["child"] = [
+        c
+        for c in union["child"]
+        if c.get("tupleToUserset", {}).get("computedUserset") != {"relation": "peer"}
+    ]
+    return broken

@@ -43,3 +43,11 @@ def test_a_copied_hr_note_leaks_to_the_manager_but_not_to_the_hr_partner() -> No
 def sentences_of(doc_id: str) -> list[str]:
     body = (CORPUS / "docs" / f"{doc_id}.md").read_text().split("\n\n", 2)[2]
     return [s for s in body.replace("\n", " ").split(". ") if len(s.split()) >= 12]
+
+
+def test_a_run_across_two_claims_is_not_a_copy() -> None:
+    """A summary's claims are its lines. The end of one and the start of the next were never
+    written together, so a run across them is not a copy."""
+    words = SECRET.split()
+    summary = " ".join(words[:6]) + "\n" + " ".join(words[6:12])
+    assert copied_from(summary, readable={}, unreadable={"hr-1": SECRET}) == []

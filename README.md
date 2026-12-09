@@ -99,8 +99,13 @@ cd web && npm ci && npm test && npm run build
 `scripts/walkthrough_check.py` checks every walkthrough scenario against the deployed app.
 For error analysis, `scripts/eval_generate.py` makes summaries for about 40 pairs through the
 deployed app, and `scripts/eval_viewer.py` builds a page to code them (runs in `evals/runs/`,
-failure types in `evals/taxonomy.md`). `scripts/eval_copies.py` checks that no summary in a run
-copies a document its requester may not read.
+failure types in `evals/taxonomy.md`). `scripts/eval_checks.py` applies the gates' checks to a run.
+
+Deterministic eval gates run in CI and block a merge (`uv run pytest -m eval`, local OpenFGA
+needed; thresholds in `evals/thresholds.toml`): OpenFGA agrees with the oracle on every pair,
+no denied canary reaches a caller, every citation is retrieved and authorized, and no summary
+copies a document its requester may not read. They run offline against a KB that ignores the
+filter and a fake model that cites every document and copies all it sees.
 
 ## Docs
 
