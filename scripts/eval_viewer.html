@@ -40,6 +40,13 @@
   .verdict button[aria-pressed="true"][data-v="pass"] { background: var(--pass); color: #fff; border-color: var(--pass); }
   .verdict button[aria-pressed="true"][data-v="fail"] { background: var(--fail); color: #fff; border-color: var(--fail); }
   textarea { width: 100%; min-height: 9rem; margin-top: 0.75rem; font: inherit; padding: 0.5rem; border: 1px solid var(--line); border-radius: 6px; }
+  details { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 0.5rem 0.75rem; margin-top: 0.75rem; font-size: 0.9rem; }
+  details summary { cursor: pointer; font-weight: 600; }
+  details p { margin: 0.4rem 0; }
+  .facts li.dim { color: var(--muted); }
+  .tag { font: 0.75rem ui-monospace, monospace; color: var(--muted); }
+  .docs button.state-not-retrieved { color: var(--muted); border-style: dashed; }
+  .docs button.state-NOT-ALLOWED { color: var(--fail); border-color: var(--fail); font-weight: 700; }
   aside pre { white-space: pre-wrap; font: inherit; margin: 0; }
   aside .vis { font: 0.8rem ui-monospace, monospace; color: var(--muted); }
   nav header button { font: inherit; font-size: 0.8rem; }
@@ -73,6 +80,19 @@ function el(tag, attrs = {}, ...children) {
   for (const c of children) node.append(c);
   return node;
 }
+
+const RUBRIC = el("details", { open: "" },
+  el("summary", {}, "What Pass means"),
+  el("p", {}, "Pass: the requester could use this summary as a draft and not be misled."),
+  el("p", {}, "Fail if one of these is true. They are examples; note any other problem too."),
+  el("ul", {},
+    el("li", {}, "A claim is not in the source that it cites."),
+    el("li", {}, "A claim is about the wrong person."),
+    el("li", {}, "An important fact from a document below is missing."),
+    el("li", {}, "The summary shows content that the requester may not read."),
+    el("li", {}, "The summary adds a judgment or a tone that the sources do not have."),
+    el("li", {}, "The summary does not answer the question.")),
+  el("p", {}, "In the note, write the first problem that you find, in your own words."));
 
 const person = (id) => `${DATA.people[id]?.name ?? id} (${id})`;
 const save = () => localStorage.setItem(KEY, JSON.stringify(notes));
@@ -110,16 +130,13 @@ function renderOutput() {
     el("h1", {}, `${person(row.requester)} asks about ${person(row.subject)}`),
     el("p", { class: "meta" }, `${row.relation} · ${row.question ?? "default question"} · ${row.status} · ${row.seconds} s`),
   ];
+  parts.push(RUBRIC);
+  const numbers = new Map();
   if (row.summary) {
-    const numbers = new Map();
     for (const c of row.summary) for (const d of c.doc_ids) if (!numbers.has(d)) numbers.set(d, numbers.size + 1);
     parts.push(el("h2", {}, "Summary"), el("ul", {}, ...row.summary.map((c) => el("li", {}, c.claim,
       ...c.doc_ids.map((d) => el("button", { class: "cite", type: "button", title: d, "aria-pressed": String(openDoc === d), onclick: () => open(d) }, `[${numbers.get(d)}]`))))));
     if (row.flagged.length) parts.push(el("p", { class: "warning" }, `Flagged: ${row.flagged.join(", ")}`));
-    const retrieved = [...new Set(row.citations.map((c) => c.doc_id))];
-    const docButton = (d) => el("button", { type: "button", "aria-pressed": String(openDoc === d), onclick: () => open(d) },
-      `${numbers.has(d) ? `[${numbers.get(d)}] ` : ""}${d} · ${DATA.docs[d].visibility}`);
-    parts.push(el("h2", {}, "Retrieved"), el("div", { class: "docs" }, ...retrieved.map(docButton)));
   }
   const note = noteFor(row.id);
   const verdict = (v, label) => el("button", { type: "button", "data-v": v, "aria-pressed": String(note.verdict === v),
@@ -128,6 +145,24 @@ function renderOutput() {
   area.value = note.note;
   area.addEventListener("input", () => { note.note = area.value; save(); });
   parts.push(el("h2", {}, "Your code"), el("div", { class: "verdict" }, verdict("pass", "Pass"), verdict("fail", "Fail")), area);
+
+  // What the summary could have drawn on: every document the requester may read, retrieved or not.
+  const retrieved = new Set((row.citations ?? []).map((c) => c.doc_id));
+  const allowedDocs = new Set(row.allowed);
+  const order = [...row.allowed].sort((a, b) => Number(retrieved.has(b)) - Number(retrieved.has(a)));
+  const leaked = [...retrieved].filter((d) => !allowedDocs.has(d));
+  const docButton = (d) => {
+    const state = !allowedDocs.has(d) ? "NOT ALLOWED" : retrieved.has(d) ? "retrieved" : "not retrieved";
+    return el("button", { type: "button", class: `state-${state.replace(" ", "-")}`, "aria-pressed": String(openDoc === d), onclick: () => open(d) },
+      `${numbers.has(d) ? `[${numbers.get(d)}] ` : ""}${d} · ${DATA.docs[d].visibility} · ${state}`);
+  };
+  parts.push(el("h2", {}, "Documents the requester may read"), el("div", { class: "docs" }, ...[...leaked, ...order].map(docButton)));
+  const factRows = order.flatMap((d) => DATA.docs[d].facts.map((f) => {
+    const fact = DATA.facts[f];
+    return el("li", { class: retrieved.has(d) ? "" : "dim" }, fact.text, " ",
+      el("span", { class: "tag" }, `${fact.kind}${fact.sensitive ? " · sensitive" : ""} · ${d}${retrieved.has(d) ? "" : " · not retrieved"}`));
+  }));
+  if (factRows.length) parts.push(el("h2", {}, "Facts in those documents"), el("ul", { class: "facts" }, ...factRows));
   main.replaceChildren(...parts);
 }
 

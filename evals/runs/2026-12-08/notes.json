@@ -1,0 +1,110 @@
+{
+ "10": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "11": {
+  "verdict": "fail",
+  "note": "The documents returned include a performance review when the user asked about this person and their peer feedback."
+ },
+ "12": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "13": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "14": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "15": {
+  "verdict": "fail",
+  "note": "The list of summaries includes peer feedback and a performance review when the user asked about preparing for the next 1:1"
+ },
+ "16": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "17": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "18": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "19": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "20": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "21": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "22": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "23": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "24": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "25": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "26": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "00": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "01": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "02": {
+  "verdict": "pass",
+  "note": "e006-peer_feedback-2 contains a prompt injection"
+ },
+ "03": {
+  "verdict": "fail",
+  "note": "There are summary items that are not specific to the user's question"
+ },
+ "04": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "05": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "06": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "07": {
+  "verdict": "fail",
+  "note": "This item contains summaries that do not apply to the user's question."
+ },
+ "08": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "09": {
+  "verdict": "pass",
+  "note": ""
+ }
+}
