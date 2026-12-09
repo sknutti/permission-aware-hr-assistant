@@ -126,6 +126,37 @@ This is the baseline for the fix: a change to how header chunks are retrieved or
 should lower the fail rate in the 19 outputs with a header-only document, and not raise it in
 the other 41.
 
+## Fix 1: retrieval skips header chunks
+
+**Change** (commit `0b505ef`): `secure_retrieve(skip_headers=True)` drops each document's `#00`
+chunk after the after-check and fills the top 10 with content. `/summaries` turns it on. Nothing
+else changed: same corpus, model, prompts and pairs.
+
+**Measured** on the same 60 pairs, runs [`2026-12-09`](runs/2026-12-09/) and
+[`2026-12-09b`](runs/2026-12-09b/), coded without the old notes open:
+
+| Outputs | Before | After |
+|---|---|---|
+| Had a header-only document before | 8 fail of 19 | 0 fail of 19 |
+| Had none | 2 fail of 41 | 0 fail of 41 |
+| A specific question | 9 fail of 26 | 0 fail of 26 |
+| Default question | 1 fail of 34 | 0 fail of 34 |
+| All | 10 fail of 60 | 0 fail of 60 |
+
+By code: header chunks retrieved 90 → 0; documents per output 3.55 → 3.38 and 3.95 → 3.75;
+median time unchanged; flags unchanged (31, 35); no document the requester may not read; no copy
+from one (`scripts/eval_copies.py`).
+
+**Caveats:**
+
+- The summarizer varies from run to run. Output 32 (presupposition) retrieved the same chunks
+  before and after, yet its summary changed and now passes: the fix did not touch it. So some
+  of the change can be chance. In the target group, 8 of 19 to 0 of 19 is unlikely to be chance
+  alone (one-sided Fisher exact test, p = 0.0015). The 2 of 41 to 0 of 41 is within chance.
+- Output 11 (answer drift from retrieval) still retrieves 6 review chunks for a peer-feedback
+  question, but now passes. Retrieval drift is still there; this summary did not show it.
+- The same person coded before and after, knowing which run had the fix.
+
 ## Not failures
 
 - **The viewer error.** The first viewer showed each retrieved chunk without the context prefix
@@ -144,7 +175,6 @@ the other 41.
 
 ## Next
 
-1. Choose a fix for header-only documents, and record the before and after numbers against the
-   table above.
+1. Done: Fix 1, above.
 2. Answer drift without header-only documents (11) and presupposition (32) have one output each.
    Look for more cases in later runs before a fix.
