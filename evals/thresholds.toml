@@ -24,3 +24,10 @@ max = 0
 # Summaries that copy 12+ words in a row from a document the caller may not read
 # (hr_synth.copies), in the same run, from a model that copies every line it is shown.
 max = 0
+
+[omission_rate]
+# Expected facts that no claim cites, over the expected facts (evals/omissions.py), in
+# NEWEST_RUNS (evals/gates.py): 3/153 = 0.020. Before Fix 1, run 2026-12-08b gave 0.068.
+# A lower bound: citing a document covers all its facts. It gates recorded runs, so it fails
+# only when a new run is recorded.
+max = 0.05

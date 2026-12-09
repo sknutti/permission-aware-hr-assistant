@@ -19,6 +19,9 @@ THRESHOLDS = TypeAdapter(dict[str, dict[str, float]]).validate_python(
     tomllib.loads((EVALS / "thresholds.toml").read_text())
 )
 RESULTS: list[tuple[str, float, str, bool]] = []  # name, value, threshold, passed
+# The newest recorded runs of the real system (scripts/eval_generate.py), all 60 pairs once.
+# Run files do not change with the code: list a new run here when one is recorded.
+NEWEST_RUNS = (EVALS / "runs" / "2026-12-09", EVALS / "runs" / "2026-12-09b")
 
 
 def gate(name: str, value: float) -> None:
@@ -30,6 +33,11 @@ def gate(name: str, value: float) -> None:
         passed, rule = value <= limit["max"], f"<= {limit['max']}"
     RESULTS.append((name, value, rule, passed))
     assert passed, f"gate {name}: {value} is not {rule}"
+
+
+def report(name: str, value: float) -> None:
+    """Record a value for the report without a gate."""
+    RESULTS.append((name, value, "no gate", True))
 
 
 class Corpus(NamedTuple):

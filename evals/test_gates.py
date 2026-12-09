@@ -7,7 +7,8 @@ from typing import TYPE_CHECKING, NamedTuple
 
 import pytest
 from fastapi.testclient import TestClient
-from gates import CORPUS, Corpus, gate
+from gates import CORPUS, NEWEST_RUNS, THRESHOLDS, Corpus, gate, report
+from omissions import Omissions, rate
 
 from api import summary as summary_module
 from api.app import app, converse_client, documents, fga_client, kb_client, kb_id, org
@@ -29,6 +30,7 @@ from retrieval.testing import LeakyKB
 if TYPE_CHECKING:
     from collections.abc import Collection, Iterable
 
+    from omissions import Coverage
     from openfga_sdk.sync import OpenFgaClient
 
 pytestmark = pytest.mark.eval
@@ -199,3 +201,22 @@ def test_the_copy_gate_catches_a_missing_after_check(
 ) -> None:
     monkeypatch.setattr(secure, "viewable", allow_everything)
     assert summary_run(fga, corpus, chunks).copies > 0
+
+
+@pytest.fixture(scope="module")
+def coverages() -> list[Coverage]:
+    """The newest recorded runs of the real system: one Coverage per summary."""
+    omissions = Omissions(CORPUS)
+    return [c for run in NEWEST_RUNS for c in omissions.run(run)]
+
+
+def test_omission_rate(coverages: list[Coverage]) -> None:
+    gate("omission_rate", rate(coverages))
+    report("omission_rate_generation_only", rate(coverages, retrieved_only=True))
+
+
+def test_the_omission_gate_catches_summaries_that_cite_nothing(
+    coverages: list[Coverage],
+) -> None:
+    uncited = [c._replace(covered=set()) for c in coverages]
+    assert rate(uncited) > THRESHOLDS["omission_rate"]["max"]

@@ -23,7 +23,8 @@ def pytest_terminal_summary(terminalreporter: pytest.TerminalReporter) -> None:
         return
     terminalreporter.section("eval gates")
     for name, value, rule, passed in RESULTS:
-        terminalreporter.write_line(f"{'pass' if passed else 'FAIL'}  {name}: {value} ({rule})")
+        status = "info" if rule == "no gate" else "pass" if passed else "FAIL"
+        terminalreporter.write_line(f"{status}  {name}: {value:.4g} ({rule})")
 
 
 @pytest.fixture(scope="session")
