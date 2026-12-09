@@ -1,0 +1,29 @@
+"""The unsupported-claim judge (evals/judge.py) with a scripted Bedrock fake."""
+
+import pytest
+from gates import CORPUS
+from judge import MAX_TOKENS, Judge, Verdict
+
+from hr_synth.testing import FakeBedrock
+
+DOC = "e032-review-1"
+
+
+def test_the_judge_sends_the_claim_and_its_cited_documents() -> None:
+    fake = FakeBedrock(['{"reason": "not stated", "supported": false}'])
+    verdict = Judge(fake, CORPUS).claim("They led the platform migration.", [DOC])
+    assert verdict == Verdict(reason="not stated", supported=False)
+    [request] = fake.calls
+    [message] = request.get("messages", [])
+    prompt = message["content"][0].get("text", "")
+    assert "They led the platform migration." in prompt
+    assert f'<document id="{DOC}">' in prompt
+    assert "CANARY-" not in prompt
+    assert request.get("inferenceConfig", {}).get("maxTokens") == MAX_TOKENS
+
+
+def test_a_cited_document_outside_the_corpus_is_an_error_before_any_call() -> None:
+    fake = FakeBedrock([])
+    with pytest.raises(KeyError):
+        Judge(fake, CORPUS).claim("Anything.", ["e999-review-1"])
+    assert fake.calls == []
