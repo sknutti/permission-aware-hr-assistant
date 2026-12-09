@@ -5,7 +5,8 @@ false-negative rate (claims that you labelled unsupported but the judge passed, 
     AWS_PROFILE=pa-rag PYTHONPATH=. uv run python scripts/judge_labels.py evals/labels [MODEL_ID]
 
 Reads claims.json, labels.json and planted.json. Writes verdicts-<model>.json, and reads it
-back instead of calling Bedrock again if it is there. Costs about $0.20 with Haiku 4.5.
+back instead of calling Bedrock again if it is there. Costs about $0.20 with Sonnet 4.6, the
+judge's model.
 Prints ids, counts and rates only: never claim, document or reason text.
 """
 
@@ -14,8 +15,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from evals.judge import Judge
-from hr_synth.bedrock import MODEL_ID, make_client
+from evals.judge import JUDGE_MODEL_ID, Judge
+from hr_synth.bedrock import make_client
 
 CORPUS = Path("corpus")
 
@@ -30,7 +31,7 @@ def kappa(pairs: list[tuple[bool, bool]]) -> float:
 
 
 folder = Path(sys.argv[1])
-model_id = sys.argv[2] if len(sys.argv) > 2 else MODEL_ID
+model_id = sys.argv[2] if len(sys.argv) > 2 else JUDGE_MODEL_ID
 claims = json.loads((folder / "claims.json").read_text())
 labels = {
     k: v["label"] == "supported"

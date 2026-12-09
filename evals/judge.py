@@ -5,11 +5,15 @@ reported.
 
 The judge reads each cited document's title and body, not its canary reference line. Documents
 go in <document> tags, and the system prompt tells the model that their text is data: some
-documents hold planted instructions to an AI."""
+documents hold planted instructions to an AI.
+
+The judge is Sonnet 4.6, not Haiku 4.5, the model that writes the summaries. On the 52 hand-labelled
+claims (evals/labels, scripts/judge_labels.py) both found all 12 planted claims, but Haiku passed 2
+of the 6 unsupported claims in real summaries, and Sonnet passed none."""
 
 from typing import TYPE_CHECKING
 
-from hr_synth.bedrock import MODEL_ID, converse_structured
+from hr_synth.bedrock import converse_structured
 from hr_synth.models import Frozen
 from retrieval.chunking import load_corpus
 
@@ -19,6 +23,7 @@ if TYPE_CHECKING:
 
     from hr_synth.bedrock import ConverseClient
 
+JUDGE_MODEL_ID = "us.anthropic.claude-sonnet-4-6"
 MAX_TOKENS = 512
 SYSTEM = """You check one claim from an HR summary against the documents it cites.
 
@@ -39,7 +44,9 @@ class Verdict(Frozen):
 
 
 class Judge:
-    def __init__(self, client: ConverseClient, corpus: Path, model_id: str = MODEL_ID) -> None:
+    def __init__(
+        self, client: ConverseClient, corpus: Path, model_id: str = JUDGE_MODEL_ID
+    ) -> None:
         self._client = client
         self._model_id = model_id
         self._docs = {d.doc_id: f"{d.title}\n\n{d.body}" for d in load_corpus(corpus)}

@@ -1,5 +1,5 @@
 """The judge on real Bedrock, with planted claims built from fact seeds (never from recorded
-summaries, so the hand-labelled pairs stay unseen). Costs about $0.01.
+summaries, so the hand-labelled pairs stay unseen). Costs about $0.01 with Sonnet 4.6.
 
     AWS_PROFILE=pa-rag uv run pytest -m bedrock_live evals/test_judge_live.py
 """
