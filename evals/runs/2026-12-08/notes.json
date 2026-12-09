@@ -67,6 +67,58 @@
   "verdict": "pass",
   "note": ""
  },
+ "27": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "28": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "29": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "30": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "31": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "32": {
+  "verdict": "fail",
+  "note": "The summary on the goal doc includes the assumption that the person has already met their goals."
+ },
+ "33": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "34": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "35": {
+  "verdict": "fail",
+  "note": "There is a summary that references a peer feedback document that had only the context chunk returned, so there should not be a summary item for that."
+ },
+ "36": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "37": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "38": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "39": {
+  "verdict": "pass",
+  "note": ""
+ },
  "00": {
   "verdict": "pass",
   "note": ""

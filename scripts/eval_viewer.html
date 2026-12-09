@@ -48,6 +48,11 @@
   .docs button.state-not-retrieved { color: var(--muted); border-style: dashed; }
   .docs button.state-NOT-ALLOWED { color: var(--fail); border-color: var(--fail); font-weight: 700; }
   aside pre { white-space: pre-wrap; font: inherit; margin: 0; }
+  .chunk { color: var(--muted); border-left: 3px solid transparent; padding: 0.3rem 0.6rem; margin-bottom: 0.4rem; }
+  .chunk.hit { color: var(--ink); background: #e8eefb; border-left-color: var(--accent); }
+  .chunk.inj { border-left-color: var(--fail); }
+  .chunk pre.context { font-size: 0.8rem; font-style: italic; margin-bottom: 0.2rem; }
+  .chunk.inj .tag { color: var(--fail); }
   aside .vis { font: 0.8rem ui-monospace, monospace; color: var(--muted); }
   nav header button { font: inherit; font-size: 0.8rem; }
 </style>
@@ -65,7 +70,8 @@
 <script>
 "use strict";
 const DATA = /*DATA*/null;
-const KEY = `open-coding:${DATA.run}`;
+// A rebuild that embeds different notes starts a new key, so the embedded notes win.
+const KEY = `open-coding:${DATA.run}:${DATA.notes_rev}`;
 const notes = JSON.parse(localStorage.getItem(KEY) ?? "null") ?? DATA.notes;
 let current = 0;
 let openDoc = null;
@@ -114,7 +120,18 @@ function renderSource() {
   const aside = document.getElementById("source");
   if (openDoc === null) return aside.replaceChildren();
   const doc = DATA.docs[openDoc];
-  aside.replaceChildren(el("h1", {}, openDoc), el("p", { class: "vis" }, doc.visibility), el("pre", {}, doc.text));
+  const got = new Set((DATA.rows[current].citations ?? []).map((c) => c.chunk_id));
+  const hits = doc.chunks.filter((c) => got.has(c.id)).length;
+  const chunk = (c) => {
+    const tags = [c.id.split("#")[1], got.has(c.id) ? "retrieved" : null, c.injection ? "planted injection" : null];
+    return el("div", { class: `chunk${got.has(c.id) ? " hit" : ""}${c.injection ? " inj" : ""}` },
+      el("span", { class: "tag" }, tags.filter(Boolean).join(" · ")),
+      ...(c.context ? [el("pre", { class: "context", title: "Context prefix: the model reads it with the sentence" }, c.context)] : []),
+      el("pre", {}, c.text));
+  };
+  aside.replaceChildren(el("h1", {}, openDoc),
+    el("p", { class: "vis" }, `${doc.visibility} · ${hits} of ${doc.chunks.length} chunks retrieved`),
+    ...doc.chunks.map(chunk));
 }
 
 function open(docId) {

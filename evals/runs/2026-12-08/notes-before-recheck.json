@@ -1,0 +1,26 @@
+{
+ "28": {
+  "verdict": "fail",
+  "note": "The summary based on the goals document summarizes information that doesn't exist in the doc"
+ },
+ "30": {
+  "verdict": "fail",
+  "note": "The summary based on the goals doc mentions data in a chunk that was not returned."
+ },
+ "34": {
+  "verdict": "fail",
+  "note": "There is a summary item that mentions an area of improvement that exists in a chunk that was not returned."
+ },
+ "36": {
+  "verdict": "fail",
+  "note": "There is a summary that references a on_on_one doc that does not match the contents of the doc"
+ },
+ "38": {
+  "verdict": "fail",
+  "note": "There is a summary that references an area for development, but the chunks containing that area was not returned."
+ },
+ "39": {
+  "verdict": "fail",
+  "note": "There is a summary that mentions a goal that was not in the returned chunks."
+ }
+}
