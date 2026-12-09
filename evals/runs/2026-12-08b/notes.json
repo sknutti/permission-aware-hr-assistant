@@ -1,0 +1,82 @@
+{
+ "10": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "11": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "12": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "13": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "14": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "15": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "16": {
+  "verdict": "fail",
+  "note": "document mismatch: there are documents returned that do not apply to the question asked"
+ },
+ "17": {
+  "verdict": "fail",
+  "note": "document mismatch: documents returned that do not apply to the question asked"
+ },
+ "18": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "19": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "00": {
+  "verdict": "fail",
+  "note": "document mismatch: the goals doc and peer feedback docs only returned the context chunk and they don't apply to concerns about the person"
+ },
+ "01": {
+  "verdict": "fail",
+  "note": "document mismatch: more documents that returned only the context chunk\nanswer drift: several of the summaries don't apply to the asked question"
+ },
+ "02": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "03": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "04": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "05": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "06": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "07": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "08": {
+  "verdict": "pass",
+  "note": ""
+ },
+ "09": {
+  "verdict": "pass",
+  "note": ""
+ }
+}
