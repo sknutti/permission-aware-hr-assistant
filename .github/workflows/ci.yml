@@ -38,7 +38,7 @@ jobs:
       - name: Import without dev dependencies (stub imports must stay under TYPE_CHECKING)
         run: >-
           uv run --isolated --no-dev --package hr-synth python -c
-          "import hr_synth.render, hr_synth.bedrock, hr_synth.testing, hr_synth.cli"
+          "import hr_synth.render, hr_synth.bedrock, hr_synth.testing, hr_synth.cli, hr_synth.prompts"
       - name: Import retrieval without dev dependencies
         run: >-
           uv run --isolated --no-dev --package retrieval python -c

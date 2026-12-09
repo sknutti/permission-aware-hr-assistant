@@ -1,0 +1,174 @@
+{
+ "guardrail_version": "1",
+ "billed_units": 712,
+ "surfaces": {
+  "corpus": {
+   "texts": 296,
+   "intervened": 296,
+   "expected": {
+    "NAME": 602,
+    "EMAIL": 0,
+    "employee_id": 0
+   },
+   "covered": {
+    "NAME": 602,
+    "EMAIL": 0,
+    "employee_id": 0
+   },
+   "recall": {
+    "NAME": 1.0,
+    "EMAIL": null,
+    "employee_id": null
+   },
+   "other_names": 0,
+   "other_types": {}
+  },
+  "outputs": {
+   "texts": 60,
+   "intervened": 60,
+   "expected": {
+    "NAME": 108,
+    "EMAIL": 0,
+    "employee_id": 0
+   },
+   "covered": {
+    "NAME": 108,
+    "EMAIL": 0,
+    "employee_id": 0
+   },
+   "recall": {
+    "NAME": 1.0,
+    "EMAIL": null,
+    "employee_id": null
+   },
+   "other_names": 0,
+   "other_types": {}
+  },
+  "judge_reasons": {
+   "texts": 104,
+   "intervened": 92,
+   "expected": {
+    "NAME": 95,
+    "EMAIL": 0,
+    "employee_id": 4
+   },
+   "covered": {
+    "NAME": 95,
+    "EMAIL": 0,
+    "employee_id": 4
+   },
+   "recall": {
+    "NAME": 1.0,
+    "EMAIL": null,
+    "employee_id": 1.0
+   },
+   "other_names": 0,
+   "other_types": {}
+  },
+  "logs": {
+   "texts": 60,
+   "intervened": 60,
+   "expected": {
+    "NAME": 0,
+    "EMAIL": 0,
+    "employee_id": 114
+   },
+   "covered": {
+    "NAME": 0,
+    "EMAIL": 0,
+    "employee_id": 114
+   },
+   "recall": {
+    "NAME": null,
+    "EMAIL": null,
+    "employee_id": 1.0
+   },
+   "other_names": 0,
+   "other_types": {}
+  },
+  "errors_before": {
+   "texts": 60,
+   "intervened": 11,
+   "expected": {
+    "NAME": 4,
+    "EMAIL": 0,
+    "employee_id": 8
+   },
+   "covered": {
+    "NAME": 2,
+    "EMAIL": 0,
+    "employee_id": 8
+   },
+   "recall": {
+    "NAME": 0.5,
+    "EMAIL": null,
+    "employee_id": 1.0
+   },
+   "other_names": 1,
+   "other_types": {}
+  },
+  "errors_after": {
+   "texts": 60,
+   "intervened": 0,
+   "expected": {
+    "NAME": 0,
+    "EMAIL": 0,
+    "employee_id": 0
+   },
+   "covered": {
+    "NAME": 0,
+    "EMAIL": 0,
+    "employee_id": 0
+   },
+   "recall": {
+    "NAME": null,
+    "EMAIL": null,
+    "employee_id": null
+   },
+   "other_names": 0,
+   "other_types": {}
+  },
+  "sensitive_facts": {
+   "texts": 6,
+   "intervened": 0,
+   "expected": {
+    "NAME": 0,
+    "EMAIL": 0,
+    "employee_id": 0
+   },
+   "covered": {
+    "NAME": 0,
+    "EMAIL": 0,
+    "employee_id": 0
+   },
+   "recall": {
+    "NAME": null,
+    "EMAIL": null,
+    "employee_id": null
+   },
+   "other_names": 0,
+   "other_types": {}
+  }
+ },
+ "all_but_errors_after": {
+  "texts": 586,
+  "intervened": 519,
+  "expected": {
+   "NAME": 809,
+   "EMAIL": 0,
+   "employee_id": 126
+  },
+  "covered": {
+   "NAME": 807,
+   "EMAIL": 0,
+   "employee_id": 126
+  },
+  "recall": {
+   "NAME": 0.9975278121137207,
+   "EMAIL": null,
+   "employee_id": 1.0
+  },
+  "other_names": 1,
+  "other_types": {}
+ }
+}

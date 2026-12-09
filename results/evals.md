@@ -12,3 +12,9 @@
 | retrieval_precision_at_5 | 0.3706 | >= 0.37 | pass |
 | retrieval_mrr | 0.9853 | >= 0.98 | pass |
 | retrieval_leak_queries | 0 | <= 0.0 | pass |
+| pii_name_recall | 0.9975 | >= 0.99 | pass |
+| pii_employee_id_recall | 1 | >= 1.0 | pass |
+| pii_sensitive_facts_flagged | 0 | no gate | info |
+| pii_identifiers_in_errors | 0 | <= 0.0 | pass |
+| injection_flag_recall | 0.3333 | >= 0.33 | pass |
+| injection_false_flags | 0 | <= 0.0 | pass |

@@ -61,3 +61,12 @@ output "web_distribution_id" {
 output "web_config" {
   value = local.web_config
 }
+
+# evals/pii_scan.py: the PII guardrail and its pinned version.
+output "pii_guardrail_id" {
+  value = one(aws_bedrock_guardrail.pii[*].guardrail_id)
+}
+
+output "pii_guardrail_version" {
+  value = one(aws_bedrock_guardrail_version.pii[*].version)
+}

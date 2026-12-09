@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING, Any, Protocol, Unpack, cast
 
 import boto3
 from botocore.config import Config
+from pydantic import ValidationError
 
 from hr_synth.models import Frozen
 
@@ -24,6 +25,11 @@ POOL_SIZE = 16  # render.N: one pooled connection per executor thread
 CONNECT_TIMEOUT_S = 5.0
 # A schema's first structured-output call can take ~90 s while Bedrock compiles it.
 READ_TIMEOUT_S = 120.0
+
+
+class StructuredOutputError(ValueError):
+    """The model's output failed its schema. The message names the fields and the error types,
+    never the output: it can hold document text, and a traceback reaches the logs."""
 
 
 class ConverseClient(Protocol):
@@ -88,4 +94,14 @@ def converse_structured[T: BaseModel](
     if message is None:
         raise ValueError(f"no message in response, stopReason={response['stopReason']}")
     text = "".join(block.get("text", "") for block in message["content"])
-    return output.model_validate_json(text)
+    try:
+        return output.model_validate_json(text)
+    except ValidationError as e:
+        errors = e.errors(include_input=False, include_url=False, include_context=False)
+        where = "; ".join(
+            f"{'.'.join(map(str, x['loc'])) or '(root)'}: {x['type']}" for x in errors
+        )
+        # from None: the chained ValidationError would print the output in the traceback.
+        raise StructuredOutputError(
+            f"{output.__name__}: {len(errors)} errors, stopReason={response['stopReason']}: {where}"
+        ) from None

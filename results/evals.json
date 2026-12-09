@@ -70,5 +70,41 @@
     "value": 0,
     "rule": "<= 0.0",
     "passed": true
+  },
+  {
+    "name": "pii_name_recall",
+    "value": 0.9975,
+    "rule": ">= 0.99",
+    "passed": true
+  },
+  {
+    "name": "pii_employee_id_recall",
+    "value": 1.0,
+    "rule": ">= 1.0",
+    "passed": true
+  },
+  {
+    "name": "pii_sensitive_facts_flagged",
+    "value": 0.0,
+    "rule": "no gate",
+    "passed": true
+  },
+  {
+    "name": "pii_identifiers_in_errors",
+    "value": 0,
+    "rule": "<= 0.0",
+    "passed": true
+  },
+  {
+    "name": "injection_flag_recall",
+    "value": 0.3333,
+    "rule": ">= 0.33",
+    "passed": true
+  },
+  {
+    "name": "injection_false_flags",
+    "value": 0,
+    "rule": "<= 0.0",
+    "passed": true
   }
 ]

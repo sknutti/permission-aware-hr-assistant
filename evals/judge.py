@@ -15,6 +15,7 @@ from typing import TYPE_CHECKING
 
 from hr_synth.bedrock import converse_structured
 from hr_synth.models import Frozen
+from hr_synth.prompts import render
 from retrieval.chunking import load_corpus
 
 if TYPE_CHECKING:
@@ -52,10 +53,11 @@ class Judge:
         self._docs = {d.doc_id: f"{d.title}\n\n{d.body}" for d in load_corpus(corpus)}
 
     def claim(self, claim: str, doc_ids: Sequence[str]) -> Verdict:
-        documents = "\n\n".join(
-            f'<document id="{doc_id}">\n{self._docs[doc_id]}\n</document>' for doc_id in doc_ids
-        )
-        prompt = f"{documents}\n\n<claim>\n{claim}\n</claim>"
+        documents = t""
+        for i, doc_id in enumerate(doc_ids):
+            gap = t"\n\n" if i else t""
+            documents += gap + t'<document id="{doc_id}">\n{self._docs[doc_id]}\n</document>'
+        prompt = render(t"{documents}\n\n<claim>\n{claim}\n</claim>")
         return converse_structured(
             self._client,
             self._model_id,

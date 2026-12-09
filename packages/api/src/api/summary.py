@@ -8,9 +8,15 @@ the others. The model does not choose the document id: the code attaches it.
 Reduce: one call merges the per-document claims into the answer, as {claim, doc_ids}. It sees
 claims, not documents.
 
+Delimiting: prompts are template strings rendered by hr_synth.prompts.render, which escapes
+every value put into them, so a document cannot close its <document> tag or open another.
+
 Injection flags: each map call also says whether its document holds instructions addressed
-to an AI. Code collects those flags into `flagged`, so the warning reaches the reader whatever
-the merge keeps: asked about strengths, the real merge dropped it every time (docs/walkthrough.md).
+to an AI, and code checks its chunks for instruction-like text (hr_synth.prompts); either signal
+puts the document in `flagged`. On the 6 planted payloads (4 variants) the two catch different
+variants (evals/test_injection.py). Code collects the flags, so the warning reaches the reader
+whatever the merge keeps: asked about strengths, the real merge dropped it every time
+(docs/walkthrough.md).
 
 Coverage: the merge is asked to cite every document, and code makes sure it does. A document
 whose claims the merge left out gets its first claim appended, cited to it (`added_claims`).
@@ -29,6 +35,7 @@ from typing import TYPE_CHECKING
 
 from hr_synth.bedrock import HAIKU_4_5, converse_structured
 from hr_synth.models import Frozen
+from hr_synth.prompts import instruction_like, render
 
 if TYPE_CHECKING:
     from collections.abc import Collection, Sequence
@@ -95,20 +102,21 @@ def by_document(hits: Sequence[Hit]) -> dict[str, list[Hit]]:
 
 def map_prompt(question: str, doc_id: str, chunks: Sequence[Hit]) -> str:
     body = "\n".join(c.text for c in chunks)
-    return (
-        f"The reader's question: {question}\n\n"
-        f'<document id="{doc_id}">\n{body}\n</document>\n\n'
-        "Write the claims from this document that help answer the question."
+    return render(
+        t"The reader's question: {question}\n\n"
+        t'<document id="{doc_id}">\n{body}\n</document>\n\n'
+        t"Write the claims from this document that help answer the question."
     )
 
 
 def reduce_prompt(question: str, per_doc: dict[str, list[str]]) -> str:
-    lines = [f"[{doc_id}] {claim}" for doc_id, claims in per_doc.items() for claim in claims]
-    return (
-        f"The reader's question: {question}\n\n"
-        f"Document ids you may cite: {', '.join(per_doc)}\n\n"
-        "<claims>\n" + "\n".join(lines) + "\n</claims>\n\n"
-        "Answer the question from these claims, citing document ids."
+    lines = "\n".join(f"[{d}] {claim}" for d, claims in per_doc.items() for claim in claims)
+    ids = ", ".join(per_doc)
+    return render(
+        t"The reader's question: {question}\n\n"
+        t"Document ids you may cite: {ids}\n\n"
+        t"<claims>\n{lines}\n</claims>\n\n"
+        t"Answer the question from these claims, citing document ids."
     )
 
 
@@ -155,7 +163,11 @@ def summarize(client: ConverseClient, question: str, hits: Sequence[Hit]) -> Cit
 
     with ThreadPoolExecutor(max_workers=min(MAX_PARALLEL, len(docs))) as pool:
         mapped = dict(zip(docs, pool.map(map_one, docs.items()), strict=True))
-    flagged = [d for d, out in mapped.items() if out.injection_suspected]
+    flagged = [
+        d
+        for d, out in mapped.items()
+        if out.injection_suspected or any(instruction_like(h.text) for h in docs[d])
+    ]
     per_doc = {d: out.claims[:MAX_CLAIMS_PER_DOC] for d, out in mapped.items() if out.claims}
     if not per_doc:
         return CitedSummary(

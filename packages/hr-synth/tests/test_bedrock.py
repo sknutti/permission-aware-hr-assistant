@@ -1,10 +1,15 @@
 import json
+import traceback
 from typing import cast
 
 import pytest
-from pydantic import ValidationError
 
-from hr_synth.bedrock import RenderedText, converse_structured, json_schema
+from hr_synth.bedrock import (
+    RenderedText,
+    StructuredOutputError,
+    converse_structured,
+    json_schema,
+)
 from hr_synth.testing import FakeBedrock
 
 
@@ -47,5 +52,24 @@ def test_sends_schema_and_validates_reply() -> None:
 
 def test_rejects_reply_that_breaks_the_schema() -> None:
     client = FakeBedrock(['{"text": "hi", "fact_ids_used": [], "extra": 1}'])
-    with pytest.raises(ValidationError):
+    with pytest.raises(StructuredOutputError, match="extra: extra_forbidden"):
         converse_structured(client, "model-x", "Write it.", RenderedText)
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
+        '{"text": "Dana Reyes is on a PIP for missed targets", "fact_ids_used": [',  # cut off
+        '{"text": "Dana Reyes is on a PIP for missed targets", "fact_ids_used": "e011"}',
+    ],
+)
+def test_the_error_never_carries_the_model_text(reply: str) -> None:
+    """Tracebacks reach the logs (CloudWatch, in Lambda), and the model's text can hold
+    document text: names, PIP notes, medical leave. The error names fields and error types."""
+    client = FakeBedrock([reply])
+    with pytest.raises(StructuredOutputError) as caught:
+        converse_structured(client, "model-x", "Write it.", RenderedText)
+    logged = "".join(traceback.format_exception(caught.value))
+    assert "Dana" not in logged
+    assert "PIP" not in logged
+    assert "RenderedText" in logged
