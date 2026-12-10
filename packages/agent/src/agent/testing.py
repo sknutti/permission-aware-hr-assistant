@@ -31,15 +31,17 @@ class ToolCall(NamedTuple):
     input: dict[str, Any]
 
 
-type Step = ToolCall | str  # a str is the model's final text
+# A list is several tool calls in one turn (a parallel batch); a str is the final text.
+type Step = ToolCall | list[ToolCall] | str
 
 
 class ScriptedModel(Model):
     """Plays a fixed script, one step per model turn, and records every message it is sent,
     so a test sees exactly what the model saw (tool results included)."""
 
-    def __init__(self, script: Sequence[Step]) -> None:
+    def __init__(self, script: Sequence[Step], input_tokens: int = 0) -> None:
         self.script = list(script)
+        self.input_tokens = input_tokens  # the usage each turn reports
         self.seen: list[Messages] = []
 
     @override
@@ -71,20 +73,34 @@ class ScriptedModel(Model):
         self.seen.append(list(messages))
         step = self.script.pop(0)
         yield {"messageStart": {"role": "assistant"}}
-        if isinstance(step, ToolCall):
+        if not isinstance(step, str):
             n = len(self.seen)
-            yield {
-                "contentBlockStart": {
-                    "start": {"toolUse": {"toolUseId": f"t{n}", "name": step.name}}
+            for i, call in enumerate([step] if isinstance(step, ToolCall) else step):
+                use_id = f"t{n}-{i}"
+                yield {
+                    "contentBlockStart": {
+                        "start": {"toolUse": {"toolUseId": use_id, "name": call.name}}
+                    }
                 }
-            }
-            yield {"contentBlockDelta": {"delta": {"toolUse": {"input": json.dumps(step.input)}}}}
-            yield {"contentBlockStop": {}}
+                yield {
+                    "contentBlockDelta": {"delta": {"toolUse": {"input": json.dumps(call.input)}}}
+                }
+                yield {"contentBlockStop": {}}
             yield {"messageStop": {"stopReason": "tool_use"}}
         else:
             yield {"contentBlockDelta": {"delta": {"text": step}}}
             yield {"contentBlockStop": {}}
             yield {"messageStop": {"stopReason": "end_turn"}}
+        yield {
+            "metadata": {
+                "usage": {
+                    "inputTokens": self.input_tokens,
+                    "outputTokens": 0,
+                    "totalTokens": self.input_tokens,
+                },
+                "metrics": {"latencyMs": 0},
+            }
+        }
 
     def tool_results(self) -> list[str]:
         """The text of every tool result the model was sent, in order."""

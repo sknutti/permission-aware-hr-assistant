@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, NamedTuple
 # Strands types tool()'s inputSchema as a bare dict: pyright strict reads that as Unknown.
 from strands import Agent, ToolContext, tool  # pyright: ignore[reportUnknownVariableType]
 
+from agent.budget import Budget, Metered
 from api.summary import summarize
 from authz.fga import can_summarize, list_summarizable, viewable
 from retrieval.kb import Hit
@@ -26,6 +27,7 @@ if TYPE_CHECKING:
     from hr_synth.bedrock import ConverseClient
     from hr_synth.corpus import Acl
 
+MAX_TURNS = 6  # the first live run took 3
 NO_CALLER = json.dumps({"error": "no verified caller"})
 DENIED = json.dumps({"error": "denied"})
 FEEDBACK_TYPES = frozenset({"peer_feedback", "one_on_one", "review", "hr_note"})
@@ -58,9 +60,12 @@ def verified_caller(tool_context: ToolContext) -> str | None:
     return caller if isinstance(caller, str) and caller else None
 
 
-def build_agent(model: Model, sources: Sources) -> Agent:
-    """An agent whose tools check the verified caller's permissions in OpenFGA."""
+def build_agent(model: Model, sources: Sources, budget: Budget | None = None) -> Agent:
+    """An agent whose tools check the verified caller's permissions in OpenFGA, under a
+    budget (the default one when none is given): one agent, and one Budget, per run."""
+    budget = budget or Budget()
     fga = sources.fga
+    llm = Metered(sources.llm, budget.meter)
 
     @tool(context=True)
     def list_my_reports(tool_context: ToolContext) -> str:
@@ -92,7 +97,7 @@ def build_agent(model: Model, sources: Sources) -> Agent:
             for d in sorted(viewable(fga, caller, about))
             if (text := sources.documents.read(d)) is not None
         ]
-        summary = summarize(sources.llm, question, hits)
+        summary = summarize(llm, question, hits)
         return json.dumps(
             {
                 "employee_id": employee_id,
@@ -140,9 +145,11 @@ def build_agent(model: Model, sources: Sources) -> Agent:
         system_prompt=SYSTEM,
         tools=[list_my_reports, get_recent_feedback, get_goals, draft_agenda],
         callback_handler=None,
+        hooks=[budget],
     )
 
 
-def prep(agent: Agent, question: str, caller: str) -> AgentResult:
-    """Run the agent for a caller whom the API has already verified."""
-    return agent(question, invocation_state={"caller": caller})
+def prep(agent: Agent, question: str, caller: str, turns: int = MAX_TURNS) -> AgentResult:
+    """Run the agent for a caller whom the API has already verified. Strands checks `turns`
+    before each model call: a second stop, under the budget hook, if the hook ever fails."""
+    return agent(question, invocation_state={"caller": caller}, limits={"turns": turns})

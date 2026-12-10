@@ -12,6 +12,7 @@ import json
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
+from agent.budget import Budget
 from agent.prep import Sources, build_agent, prep
 from hr_synth.bedrock import HAIKU_4_5
 from hr_synth.build import load_acls
@@ -23,7 +24,9 @@ MAX_TOKENS = 1024
 
 
 def outcome(text: str) -> str:
-    """A tool result reduced to ids and counts."""
+    """A tool result reduced to ids and counts. The budget hook's refusals are plain text."""
+    if text.startswith("budget:"):
+        return text
     body: dict[str, Any] = json.loads(text)
     if "error" in body:
         return f"error: {body['error']}"
@@ -68,13 +71,17 @@ def main(argv: list[str] | None = None) -> int:
 
     model = BedrockModel(model_id=HAIKU_4_5, max_tokens=MAX_TOKENS, region_name="us-east-1")
     sources = Sources(fga_client(), converse_client(), documents(), load_acls(args.corpus))
-    agent = build_agent(model, sources)
+    budget = Budget()
+    agent = build_agent(model, sources, budget)
     result = prep(agent, args.question, caller=args.caller)
     for line in steps(agent.messages):
         print(line)
     usage = result.metrics.accumulated_usage
     print(f"agent tokens: in {usage['inputTokens']}, out {usage['outputTokens']}")
     print(f"agent cycles: {result.metrics.cycle_count}, stop: {result.stop_reason}")
+    meter = budget.meter
+    print(f"summary tokens: in {meter.input_tokens}, out {meter.output_tokens}")
+    print(f"tool calls: {budget.tool_calls}, cost: ${budget.spent_usd(agent):.4f}")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(str(result), encoding="utf-8")
     print(f"answer: {args.out} ({len(str(result))} chars)")
