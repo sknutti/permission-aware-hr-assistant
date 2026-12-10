@@ -5,13 +5,23 @@ from typing import TYPE_CHECKING, Any, NamedTuple, override
 
 from strands.models import Model
 
+from agent.prep import Sources
+from api.testing import FakeDocuments, FakeLlm
+from authz.fga import load, read_model
+from authz.testing import SMALL_ORG, every_visibility
+from authz.tuples import tuples
+from hr_synth.corpus import Acl
+
 if TYPE_CHECKING:
     from collections.abc import AsyncGenerator, AsyncIterable, Sequence
 
+    from openfga_sdk.sync import OpenFgaClient
     from pydantic import BaseModel
     from strands.types.content import Messages
     from strands.types.streaming import StreamEvent
     from strands.types.tools import ToolSpec
+
+    from hr_synth.corpus import Visibility
 
 
 class ToolCall(NamedTuple):
@@ -87,3 +97,32 @@ class ScriptedModel(Model):
             for c in block["toolResult"]["content"]
             if "text" in c
         ]
+
+
+def goals(doc_id: str, visibility: Visibility) -> Acl:
+    return Acl(
+        doc_id=doc_id,
+        subject_employee_id="i1",
+        author_id="i1",
+        doc_type="goals",
+        visibility=visibility,
+        org_unit="t1",
+    )
+
+
+# One review per (subject, visibility, author), and two of i1's goals: one m1 may read.
+ACLS = {
+    **every_visibility(SMALL_ORG),
+    "i1-goals-shared": goals("i1-goals-shared", "manager_chain"),
+    "i1-goals-private": goals("i1-goals-private", "self"),
+}
+
+
+def small_store(fga: OpenFgaClient, llm: FakeLlm | None = None) -> Sources:
+    load(fga, read_model(), tuples(SMALL_ORG, ACLS), name="test-agent")
+    return Sources(
+        fga=fga,
+        llm=llm or FakeLlm(),
+        documents=FakeDocuments({d: f"text of {d}" for d in ACLS}),
+        acls=ACLS,
+    )

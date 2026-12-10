@@ -30,3 +30,5 @@ evals/runs/*/viewer.html
 evals/labels/viewer.html
 # Raw promptfoo red-team results: attack and summary text (counts in evals/redteam/results.*)
 evals/redteam/results-*.json
+# Live agent answers: claim text (python -m agent.cli --out)
+results/agent-run*.md
