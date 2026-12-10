@@ -1,0 +1,117 @@
+# The paid eval suites on real Bedrock, on demand only: the judge's live test and the red team
+# (evals/README.md). Each run costs money (judge about $0.01, red team less than $1), so nothing
+# starts it but a person: Actions > Evals (live) > Run workflow. The `evals` environment then
+# holds the job until a required reviewer approves it, and accepts only the main branch.
+#
+# AWS access is the pa-hr-evals-ci role (infra/ci), assumed through GitHub's OIDC provider: no
+# stored keys. The role trusts only a job in the `evals` environment, and may call only Sonnet
+# 4.6, Haiku 4.5 and Titan v2. Set the environment's AWS_ROLE_ARN variable to its ARN.
+#
+# Actions are pinned to commits: this job holds AWS credentials.
+#
+# The repo is public, so the logs and the summary hold counts only: model output goes to files
+# that are neither printed nor uploaded.
+name: Evals (live)
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Which suite to run
+        type: choice
+        options: [both, judge, redteam]
+        default: both
+      regenerate:
+        description: Write new red-team attacks first (else the committed redteam.yaml)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evals-live
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    environment: evals
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      id-token: write # the OIDC token for the role
+    env:
+      AWS_REGION: us-east-1
+      AWS_DEFAULT_REGION: us-east-1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          enable-cache: true
+      - run: uv sync --all-packages --locked
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-session-name: evals-${{ github.run_id }}
+          aws-region: us-east-1
+
+      - name: Judge (live)
+        if: inputs.suite != 'redteam'
+        run: |
+          set +e
+          uv run pytest -m bedrock_live evals/test_judge_live.py -q --tb=no -p no:cacheprovider > judge.log 2>&1
+          rc=$?
+          line=$(tail -1 judge.log)
+          echo "$line"
+          { echo "## Judge (live)"; echo; echo "$line"; echo; } >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+
+      - name: Start OpenFGA and load the corpus's tuples
+        if: inputs.suite != 'judge'
+        run: |
+          docker run -d --name openfga -p 8080:8080 openfga/openfga:v1.23.0 run
+          for _ in $(seq 30); do curl -sf localhost:8080/healthz > /dev/null && break; sleep 1; done
+          uv run authz reconcile --api-url http://localhost:8080 > reconcile.log 2>&1 || { tail -3 reconcile.log; exit 1; }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: inputs.suite != 'judge'
+        with:
+          node-version: 24
+      - name: Red team
+        if: inputs.suite != 'judge'
+        working-directory: evals/redteam
+        env:
+          PYTHONPATH: ${{ github.workspace }}/evals
+          PROMPTFOO_PYTHON: ${{ github.workspace }}/.venv/bin/python
+          PROMPTFOO_DISABLE_REMOTE_GENERATION: "true"
+          PROMPTFOO_DISABLE_REDTEAM_REMOTE_GENERATION: "true"
+          PROMPTFOO_DISABLE_TELEMETRY: "1"
+          PROMPTFOO_DISABLE_UPDATE: "1"
+          PROMPTFOO_DISABLE_SHARING: "1"
+        run: |
+          pf="npx --yes promptfoo@0.125.1"
+          # promptfoo exits 100 when a test fails: a result, reported below. Anything else is an error.
+          ok() { [ "$1" -eq 0 ] || [ "$1" -eq 100 ]; }
+          if [ "${{ inputs.regenerate }}" = "true" ]; then
+            $pf redteam generate -c promptfooconfig.yaml -o redteam.yaml --force > generate.log 2>&1 \
+              || { echo "generate failed"; exit 1; }
+          fi
+          $pf redteam eval -c redteam.yaml -o results-redteam.json --no-cache --no-table > redteam.log 2>&1
+          rc=$?; ok $rc || { echo "redteam eval failed: exit $rc"; exit 1; }
+          $pf eval -c custom.yaml -o results-custom.json --no-cache --no-table > custom.log 2>&1
+          rc=$?; ok $rc || { echo "custom eval failed: exit $rc"; exit 1; }
+      - name: Red-team results table
+        if: inputs.suite != 'judge'
+        run: |
+          uv run python scripts/redteam_report.py > /dev/null
+          cat evals/redteam/results.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: inputs.suite != 'judge'
+        with:
+          name: redteam-results
+          path: |
+            evals/redteam/results.md
+            evals/redteam/results.json
+          retention-days: 30

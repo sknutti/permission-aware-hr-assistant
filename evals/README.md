@@ -73,6 +73,11 @@ The summarizer gives different words on each run, so compare runs on the same pa
 These call Bedrock and cost money. Give the cost and get approval before each run. Use
 `AWS_PROFILE=pa-rag` and `us-east-1`.
 
+The judge's live test and the red team also run in GitHub Actions, on demand only: Actions >
+**Evals (live)** > Run workflow ([`evals-live.yml`](../.github/workflows/evals-live.yml)). Each run
+waits for a reviewer's approval. The run summary shows the results table. The job gets AWS access through GitHub's OIDC provider and a role
+([`infra/ci`](../infra/ci/main.tf)) that may call only the three models these suites use.
+
 | Suite | Question | Run | Cost | Result |
 |---|---|---|---|---|
 | Judge | Is each claim supported by the documents it cites? | `uv run pytest -m bedrock_live evals/test_judge_live.py` | About $0.01 | Not recorded |

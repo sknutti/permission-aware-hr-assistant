@@ -119,3 +119,17 @@ terraform apply -refresh=false
 ```
 
 The `aws` workspace needs no such flag.
+
+## CI access (`infra/ci`)
+
+A separate root, so `make destroy` leaves it in place: GitHub's OIDC provider and the role
+`pa-hr-evals-ci`, which the on-demand eval workflow (`.github/workflows/evals-live.yml`)
+assumes. It trusts only a job in the repo's `evals` environment (main branch only, a required reviewer
+approves each run), and it may invoke only Sonnet 4.6
+and Haiku 4.5 (through their US inference profiles) and Titan v2. No stored AWS keys.
+
+```sh
+cd infra/ci && terraform init && terraform apply   # profile pa-rag; IAM only, no cost
+terraform output -raw role_arn                     # the `evals` environment's AWS_ROLE_ARN
+```
+
