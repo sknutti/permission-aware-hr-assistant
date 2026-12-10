@@ -32,3 +32,5 @@ evals/labels/viewer.html
 evals/redteam/results-*.json
 # Live agent answers: claim text (python -m agent.cli --out)
 results/agent-run*.md
+# Local agent traces (python -m agent.cli --traces): ids and token counts only
+results/traces.duckdb*

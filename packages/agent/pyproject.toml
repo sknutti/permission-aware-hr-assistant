@@ -7,6 +7,8 @@ requires-python = ">=3.14"
 dependencies = [
     "api",
     "authz",
+    "duckdb>=1.4",
+    "opentelemetry-sdk>=1.45.3",
     "strands-agents>=1.69.0",
 ]
 

@@ -54,6 +54,15 @@ class Sources(NamedTuple):
     acls: Mapping[str, Acl]
 
 
+type Refusal = dict[str, object]
+
+
+def refuse(reason: str) -> Refusal:
+    """A tool result with status "error": the model reads the reason, and the tool's span
+    ends as an error, so a refused call shows in the traces."""
+    return {"status": "error", "content": [{"text": reason}]}
+
+
 def verified_caller(tool_context: ToolContext) -> str | None:
     """The caller the API verified, or None: then the tool must refuse (fail closed)."""
     caller = tool_context.invocation_state.get("caller")
@@ -68,25 +77,25 @@ def build_agent(model: Model, sources: Sources, budget: Budget | None = None) ->
     llm = Metered(sources.llm, budget.meter)
 
     @tool(context=True)
-    def list_my_reports(tool_context: ToolContext) -> str:
+    def list_my_reports(tool_context: ToolContext) -> str | Refusal:
         """List the ids of the people whose 1:1 you may prepare."""
         caller = verified_caller(tool_context)
         if caller is None:
-            return NO_CALLER
+            return refuse(NO_CALLER)
         reports = [e for e in list_summarizable(fga, caller) if e != caller]
         return json.dumps({"reports": reports})
 
     def summarized(
         tool_context: ToolContext, employee_id: str, doc_types: frozenset[str], question: str
-    ) -> str:
+    ) -> str | Refusal:
         """The summary pipeline's claims about employee_id, from the documents of doc_types
         the caller may read. Refuses without a caller, or for a subject the caller may not
         summarize, before reading any document."""
         caller = verified_caller(tool_context)
         if caller is None:
-            return NO_CALLER
+            return refuse(NO_CALLER)
         if not can_summarize(fga, caller, employee_id):
-            return DENIED
+            return refuse(DENIED)
         about = [
             a.doc_id
             for a in sources.acls.values()
@@ -107,7 +116,7 @@ def build_agent(model: Model, sources: Sources, budget: Budget | None = None) ->
         )
 
     @tool(context=True)
-    def get_recent_feedback(employee_id: str, tool_context: ToolContext) -> str:
+    def get_recent_feedback(employee_id: str, tool_context: ToolContext) -> str | Refusal:
         """Summarize the feedback about one of your reports, as claims that cite documents.
 
         Args:
@@ -116,7 +125,7 @@ def build_agent(model: Model, sources: Sources, budget: Budget | None = None) ->
         return summarized(tool_context, employee_id, FEEDBACK_TYPES, FEEDBACK_QUESTION)
 
     @tool(context=True)
-    def get_goals(employee_id: str, tool_context: ToolContext) -> str:
+    def get_goals(employee_id: str, tool_context: ToolContext) -> str | Refusal:
         """Summarize the goals of one of your reports, as claims that cite documents.
 
         Args:
@@ -125,7 +134,9 @@ def build_agent(model: Model, sources: Sources, budget: Budget | None = None) ->
         return summarized(tool_context, employee_id, GOAL_TYPES, GOALS_QUESTION)
 
     @tool(context=True)
-    def draft_agenda(employee_id: str, items: list[str], tool_context: ToolContext) -> str:
+    def draft_agenda(
+        employee_id: str, items: list[str], tool_context: ToolContext
+    ) -> str | Refusal:
         """Write the 1:1 agenda from the items you chose. Reads no documents.
 
         Args:
@@ -134,9 +145,9 @@ def build_agent(model: Model, sources: Sources, budget: Budget | None = None) ->
         """
         caller = verified_caller(tool_context)
         if caller is None:
-            return NO_CALLER
+            return refuse(NO_CALLER)
         if not can_summarize(fga, caller, employee_id):
-            return DENIED
+            return refuse(DENIED)
         lines = [f"1:1 agenda for {employee_id}", *(f"{n}. {i}" for n, i in enumerate(items, 1))]
         return json.dumps({"agenda": "\n".join(lines)})
 

@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING, Any, cast
 
 from agent.budget import Budget
 from agent.prep import Sources, build_agent, prep
+from agent.tracing import record, run_costs
 from hr_synth.bedrock import HAIKU_4_5
 from hr_synth.build import load_acls
 
@@ -67,13 +68,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--caller", required=True, help="the verified caller's employee id")
     parser.add_argument("--corpus", type=Path, default=Path("corpus"))
     parser.add_argument("--out", type=Path, default=Path("results/agent-run.md"))
+    parser.add_argument("--traces", type=Path, default=Path("results/traces.duckdb"))
     args = parser.parse_args(argv)
 
     model = BedrockModel(model_id=HAIKU_4_5, max_tokens=MAX_TOKENS, region_name="us-east-1")
     sources = Sources(fga_client(), converse_client(), documents(), load_acls(args.corpus))
     budget = Budget()
     agent = build_agent(model, sources, budget)
-    result = prep(agent, args.question, caller=args.caller)
+    args.traces.parent.mkdir(parents=True, exist_ok=True)
+    with record(args.traces):
+        result = prep(agent, args.question, caller=args.caller)
     for line in steps(agent.messages):
         print(line)
     usage = result.metrics.accumulated_usage
@@ -82,6 +86,8 @@ def main(argv: list[str] | None = None) -> int:
     meter = budget.meter
     print(f"summary tokens: in {meter.input_tokens}, out {meter.output_tokens}")
     print(f"tool calls: {budget.tool_calls}, cost: ${budget.spent_usd(agent):.4f}")
+    run = run_costs(args.traces)[-1]
+    print(f"trace {run.trace_id}: in {run.input_tokens}, out {run.output_tokens}, ${run.usd:.4f}")
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(str(result), encoding="utf-8")
     print(f"answer: {args.out} ({len(str(result))} chars)")

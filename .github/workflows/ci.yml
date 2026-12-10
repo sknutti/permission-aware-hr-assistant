@@ -58,7 +58,7 @@ jobs:
       - name: Import agent without dev dependencies
         run: >-
           uv run --isolated --no-dev --package agent python -c
-          "import agent.budget, agent.cli, agent.prep, agent.testing"
+          "import agent.budget, agent.cli, agent.prep, agent.testing, agent.tracing"
       # The zip `make deploy` ships: fails if its code differs from the tree (a stale uv build
       # once shipped old code) or if it passes Lambda's 250 MB unzipped limit.
       - name: Package the Lambda
