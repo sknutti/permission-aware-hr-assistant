@@ -8,10 +8,14 @@ variable "aws_profile" {
   default = "pa-rag"
 }
 
-variable "repository" {
-  description = "The GitHub repository whose on-demand eval job may assume the role."
+variable "subject_prefix" {
+  description = <<-EOT
+    The OIDC subject prefix of the repository whose on-demand eval job may assume the role. The
+    repo uses GitHub's immutable subjects (owner and repo ids beside the names), so read it with
+    `gh api repos/OWNER/REPO/actions/oidc/customization/sub` (sub_claim_prefix).
+  EOT
   type        = string
-  default     = "sknutti/permission-aware-hr-assistant"
+  default     = "repo:sknutti@334122/permission-aware-hr-assistant@1462037528"
 }
 
 variable "environment" {

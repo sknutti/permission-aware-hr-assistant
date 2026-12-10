@@ -38,7 +38,7 @@ data "aws_iam_policy_document" "trust" {
     condition {
       test     = "StringEquals"
       variable = "${local.oidc}:sub"
-      values   = ["repo:${var.repository}:environment:${var.environment}"]
+      values   = ["${var.subject_prefix}:environment:${var.environment}"]
     }
   }
 }
