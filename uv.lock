@@ -35,12 +35,14 @@ name = "agent"
 version = "0.1.0"
 source = { editable = "packages/agent" }
 dependencies = [
+    { name = "api" },
     { name = "authz" },
     { name = "strands-agents" },
 ]
 
 [package.metadata]
 requires-dist = [
+    { name = "api", editable = "packages/api" },
     { name = "authz", editable = "packages/authz" },
     { name = "strands-agents", specifier = ">=1.69.0" },
 ]

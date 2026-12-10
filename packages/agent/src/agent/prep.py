@@ -1,21 +1,47 @@
 """The "Prep my 1:1" agent. Every tool takes the caller from invocation_state, which the
-model never sees, and never from its own arguments (OWASP ASI03)."""
+model never sees, and never from its own arguments (OWASP ASI03).
+
+The agent never reads a document: get_recent_feedback hands the documents to the summary
+pipeline (api.summary), and the agent sees only its checked, cited claims and its injection
+flags. Text a colleague wrote cannot steer a model that holds tools."""
 
 import json
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
 # Strands types tool()'s inputSchema as a bare dict: pyright strict reads that as Unknown.
 from strands import Agent, ToolContext, tool  # pyright: ignore[reportUnknownVariableType]
 
-from authz.fga import list_summarizable
+from api.summary import summarize
+from authz.fga import can_summarize, list_summarizable, viewable
+from retrieval.kb import Hit
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from openfga_sdk.sync import OpenFgaClient
     from strands.agent import AgentResult
     from strands.models import Model
 
+    from api.documents import Documents
+    from hr_synth.bedrock import ConverseClient
+    from hr_synth.corpus import Acl
 
 NO_CALLER = json.dumps({"error": "no verified caller"})
+DENIED = json.dumps({"error": "denied"})
+FEEDBACK_TYPES = frozenset({"peer_feedback", "one_on_one", "review", "hr_note"})
+FEEDBACK_QUESTION = "What feedback has this person received, and what is worth raising in a 1:1?"
+GOAL_TYPES = frozenset({"goals"})
+GOALS_QUESTION = "What are this person's goals, and how are they progressing?"
+
+
+class Sources(NamedTuple):
+    """What the tools read: OpenFGA decides, the corpus and its ACLs supply, the summary
+    model condenses."""
+
+    fga: OpenFgaClient
+    llm: ConverseClient
+    documents: Documents
+    acls: Mapping[str, Acl]
 
 
 def verified_caller(tool_context: ToolContext) -> str | None:
@@ -24,8 +50,9 @@ def verified_caller(tool_context: ToolContext) -> str | None:
     return caller if isinstance(caller, str) and caller else None
 
 
-def build_agent(model: Model, fga: OpenFgaClient) -> Agent:
-    """An agent whose tools check the verified caller's permissions in fga."""
+def build_agent(model: Model, sources: Sources) -> Agent:
+    """An agent whose tools check the verified caller's permissions in OpenFGA."""
+    fga = sources.fga
 
     @tool(context=True)
     def list_my_reports(tool_context: ToolContext) -> str:
@@ -36,7 +63,75 @@ def build_agent(model: Model, fga: OpenFgaClient) -> Agent:
         reports = [e for e in list_summarizable(fga, caller) if e != caller]
         return json.dumps({"reports": reports})
 
-    return Agent(model=model, tools=[list_my_reports], callback_handler=None)
+    def summarized(
+        tool_context: ToolContext, employee_id: str, doc_types: frozenset[str], question: str
+    ) -> str:
+        """The summary pipeline's claims about employee_id, from the documents of doc_types
+        the caller may read. Refuses without a caller, or for a subject the caller may not
+        summarize, before reading any document."""
+        caller = verified_caller(tool_context)
+        if caller is None:
+            return NO_CALLER
+        if not can_summarize(fga, caller, employee_id):
+            return DENIED
+        about = [
+            a.doc_id
+            for a in sources.acls.values()
+            if a.subject_employee_id == employee_id and a.doc_type in doc_types
+        ]
+        hits = [
+            Hit(chunk_id=f"{d}#0", doc_id=d, score=1.0, metadata={}, text=text)
+            for d in sorted(viewable(fga, caller, about))
+            if (text := sources.documents.read(d)) is not None
+        ]
+        summary = summarize(sources.llm, question, hits)
+        return json.dumps(
+            {
+                "employee_id": employee_id,
+                "claims": [c.model_dump() for c in summary.claims],
+                "flagged": summary.flagged,
+            }
+        )
+
+    @tool(context=True)
+    def get_recent_feedback(employee_id: str, tool_context: ToolContext) -> str:
+        """Summarize the feedback about one of your reports, as claims that cite documents.
+
+        Args:
+            employee_id: The report's id, from list_my_reports.
+        """
+        return summarized(tool_context, employee_id, FEEDBACK_TYPES, FEEDBACK_QUESTION)
+
+    @tool(context=True)
+    def get_goals(employee_id: str, tool_context: ToolContext) -> str:
+        """Summarize the goals of one of your reports, as claims that cite documents.
+
+        Args:
+            employee_id: The report's id, from list_my_reports.
+        """
+        return summarized(tool_context, employee_id, GOAL_TYPES, GOALS_QUESTION)
+
+    @tool(context=True)
+    def draft_agenda(employee_id: str, items: list[str], tool_context: ToolContext) -> str:
+        """Write the 1:1 agenda from the items you chose. Reads no documents.
+
+        Args:
+            employee_id: The report's id, from list_my_reports.
+            items: The agenda items, in order, one short line each.
+        """
+        caller = verified_caller(tool_context)
+        if caller is None:
+            return NO_CALLER
+        if not can_summarize(fga, caller, employee_id):
+            return DENIED
+        lines = [f"1:1 agenda for {employee_id}", *(f"{n}. {i}" for n, i in enumerate(items, 1))]
+        return json.dumps({"agenda": "\n".join(lines)})
+
+    return Agent(
+        model=model,
+        tools=[list_my_reports, get_recent_feedback, get_goals, draft_agenda],
+        callback_handler=None,
+    )
 
 
 def prep(agent: Agent, question: str, caller: str) -> AgentResult:
