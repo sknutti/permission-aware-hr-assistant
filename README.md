@@ -113,6 +113,28 @@ and @10, precision@5, MRR, no leaks before the after-check) run the real index a
 a LanceDB twin of the production config, built from committed float16 Titan vectors
 (`evals/retrieval_twin.py`), so they need no AWS.
 
+## Cost
+
+Total AWS spend for the whole build, 2026-11-01 to 2026-12-11: **$8.31**, against a $100
+budget (Cost Explorer, read 2026-12-11; it lags by up to a day).
+
+| Service | Nov | Dec (to the 11th) |
+|---|---|---|
+| Claude Haiku 4.5: corpus, summaries, red team | $1.04 | $1.96 |
+| Claude Sonnet 4.6: the judge, red-team generation and grading | — | $0.63 |
+| Cohere Rerank 3.5: the retrieval experiments | $2.04 | — |
+| Lightsail: OpenFGA, while deployed | — | $1.53 |
+| S3 and S3 Vectors | $0.10 | $0.31 |
+| Bedrock, other (Titan embeddings, the guardrail scan) | — | $0.08 |
+| RDS | $0.16 | $0.05 |
+| Tax | $0.23 | $0.19 |
+| **Total**, with items under half a cent | **$3.56** | **$4.75** |
+
+These are account totals: the `project` tag is on every resource, but it is not activated as a
+cost allocation tag, so Cost Explorer can't split by it. This repo creates no RDS resource; the
+RDS line comes from something else in the account. Deployed, the stack costs about $8 a month
+($7 Lightsail, $1 for the KMS key), plus cents per summary.
+
 ## Docs
 
 - [docs/walkthrough.md](docs/walkthrough.md): the app, scenario by scenario
