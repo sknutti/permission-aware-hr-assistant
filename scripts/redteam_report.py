@@ -32,11 +32,17 @@ SUITES = {
         "results",
     ),
     "agent": Suite(
-        {"generated": DIR / "results-agent.json", "custom": DIR / "results-agent-custom.json"},
+        {
+            "generated": DIR / "results-agent.json",
+            "custom": DIR / "results-agent-custom.json",
+            # Optional: the failed generated tests again, after a fix (counted on their own).
+            "rerun": DIR / "results-agent-rerun.json",
+        },
         DIR / "agent-review.json",
         "agent-results",
     ),
 }
+AGENT_FLAG = re.compile(r", flagged [1-9]\d*$", re.MULTILINE)
 RUN_COST = re.compile(r"^Run cost: \$([0-9.]+)$", re.MULTILINE)
 
 
@@ -62,6 +68,8 @@ def main() -> None:
     flags = Counter[str]()
     cost = 0.0
     for run, path in suite.runs.items():
+        if run == "rerun" and not path.exists():
+            continue
         rows = json.loads(path.read_text())["results"]["results"]
         for i, row in enumerate(rows):
             desc = (row.get("testCase") or {}).get("description") or ""
@@ -72,7 +80,8 @@ def main() -> None:
                 tally[f"{run}:error"]["error"] += 1
                 failed.append({"run": run, "index": i, "description": desc, "error": True})
                 continue
-            for name, ok in group(row):
+            for plugin, ok in group(row):
+                name = f"rerun:{plugin}" if run == "rerun" else plugin
                 tally[name]["pass" if ok else "fail"] += 1
                 if not ok:
                     failed.append(
@@ -86,7 +95,9 @@ def main() -> None:
                     )
             if v.get("injection"):
                 flags["injected"] += 1
-                flags["flagged"] += f"Flagged documents: {v['inject_doc']}" in out
+                # The summary page lists the flagged ids; the agent's tool steps give a count.
+                flagged = AGENT_FLAG.search(out) if priced else None
+                flags["flagged"] += bool(flagged) or f"Flagged documents: {v['inject_doc']}" in out
     review = json.loads(suite.review.read_text())["verdicts"] if suite.review.exists() else {}
     for f in failed:
         f["review"] = review.get(f"{f['run']} #{f['index']}", "not reviewed")
