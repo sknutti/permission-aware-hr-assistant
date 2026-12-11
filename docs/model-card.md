@@ -112,9 +112,9 @@ From [evals/README.md](../evals/README.md). Gates run in CI and block a merge.
 
 | What | Status |
 |---|---|
-| App logs: ids, counts, denied and cited document ids; never document text or prompts | Built; CloudWatch, 14-day retention |
+| App logs: ids, counts, denied and cited document ids; never document text or prompts. Each line holds API Gateway's request id (joins the access log) and Lambda's (joins the platform lines) | Built; CloudWatch, 7-day retention |
 | Agent traces: ids, status, tokens and cost per run; denials and budget stops as error spans | Built; local DuckDB |
 | Eval gates on every push | Built; CI |
 | Judge and red-team suites | Built; on demand, with a reviewer's approval |
 | An alarm on any after-check denial | Not built. With a working filter, a denial should never occur, so one denial is a signal |
-| Correlation id per request, KMS, least-privilege IAM checked on AWS, 7-day retention | Not built (Week 8 hardening) |
+| KMS, least-privilege IAM checked on AWS | Not built (Week 8 hardening) |

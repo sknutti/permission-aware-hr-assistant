@@ -2,6 +2,7 @@
 
 import base64
 import json
+import logging
 import subprocess
 import sys
 from collections.abc import Callable
@@ -89,6 +90,20 @@ def test_the_handler_answers_an_api_gateway_event(
         assert json.loads(response["body"])["employee_id"] == "i1"
 
 
+def test_the_log_line_joins_the_access_log_and_the_lambda_platform_lines(
+    client: Client, caplog: pytest.LogCaptureFixture
+) -> None:
+    """API Gateway's request id joins the access log; Lambda's joins the START, END and REPORT
+    lines, the only lines a timeout or a crash leaves."""
+    client("m1")  # installs the dependency overrides (fakes for the KB and the model)
+    with caplog.at_level(logging.INFO, logger="api"):
+        response = handler(_event(_access("i2")), _Context())  # a peer: 403, one log line
+    assert response["statusCode"] == 403
+    (line,) = [json.loads(r.getMessage()) for r in caplog.records if r.name == "api"]
+    assert line["request_id"] == "gw-req-1"
+    assert line["lambda_request_id"] == "lambda-req-1"
+
+
 def _get_document(claims: dict[str, str], doc_id: str) -> dict[str, Any]:
     """The same event shape for GET /documents/{doc_id}."""
     event = _event(claims)
@@ -121,6 +136,14 @@ def test_the_handler_imports_nothing_the_lambda_zip_leaves_out() -> None:
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
     loaded = {m.split(".")[0] for m in out.stdout.split()}
     assert loaded.isdisjoint(NOT_IN_LAMBDA), loaded & set(NOT_IN_LAMBDA)
+
+
+def test_the_handler_logs_info_lines() -> None:
+    """Python's root logger drops INFO, and Lambda keeps that default: without a level on the
+    'api' logger, every allow and deny line is lost and only warnings reach CloudWatch."""
+    code = "import logging, api.lambda_handler; print(logging.getLogger('api').getEffectiveLevel())"
+    out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True)
+    assert int(out.stdout) == logging.INFO
 
 
 def _token(payload: dict[str, object]) -> str:

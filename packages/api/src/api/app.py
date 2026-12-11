@@ -170,10 +170,16 @@ def kb_id() -> str:
     return os.environ["KB_ID"]
 
 
-def request_id(request: Request) -> str:
-    """API Gateway's request id when there is one, so app logs join its access logs."""
+def log_ids(request: Request) -> dict[str, str]:
+    """The ids that start every log line. API Gateway's request id, when there is one, joins
+    the access log. Lambda's request id, when Mangum passes the context, joins the START, END
+    and REPORT lines: the only lines a timeout or a crash leaves."""
     rid = event_field(request, "requestContext", "requestId")
-    return rid if isinstance(rid, str) else str(uuid.uuid4())
+    ids = {"request_id": rid if isinstance(rid, str) else str(uuid.uuid4())}
+    lambda_rid = getattr(request.scope.get("aws.context"), "aws_request_id", None)
+    if isinstance(lambda_rid, str):
+        ids["lambda_request_id"] = lambda_rid
+    return ids
 
 
 Caller = Annotated[str, Depends(verified_caller)]
@@ -181,7 +187,7 @@ Fga = Annotated["OpenFgaClient", Depends(fga_client)]
 Kb = Annotated["RetrieveClient", Depends(kb_client)]
 Llm = Annotated["ConverseClient", Depends(converse_client)]
 KbId = Annotated[str, Depends(kb_id)]
-RequestId = Annotated[str, Depends(request_id)]
+LogIds = Annotated[dict[str, str], Depends(log_ids)]
 EmployeeId = Annotated[str, Path(pattern=f"^{EMPLOYEE_ID.pattern}$")]
 Docs = Annotated[Documents, Depends(documents)]
 People = Annotated[Org, Depends(org)]
@@ -197,12 +203,12 @@ def summarize(
     kb: Kb,
     kb_id: KbId,
     llm: Llm,
-    rid: RequestId,
+    ids: LogIds,
     body: SummaryRequest | None = None,
 ) -> SummaryResponse:
     question = (body or SummaryRequest()).question
     record: dict[str, object] = {
-        "request_id": rid,
+        **ids,
         "caller": caller,
         "employee_id": employee_id,
         "question_chars": len(question),
@@ -245,23 +251,25 @@ def summarize(
 
 
 @app.get("/employees")
-def summarizable(caller: Caller, fga: Fga, people: People, rid: RequestId) -> list[Person]:
+def summarizable(caller: Caller, fga: Fga, people: People, ids: LogIds) -> list[Person]:
     """Whom the caller may summarize, by id. Suggestions only: a summary request is checked on
     its own, and an id from anywhere else still gets its 403."""
-    ids = list_summarizable(fga, caller)
-    log.info(json.dumps({"request_id": rid, "caller": caller, "employees": len(ids)}))
+    people_ids = list_summarizable(fga, caller)
+    log.info(json.dumps(ids | {"caller": caller, "employees": len(people_ids)}))
     by_id = people.by_id()
-    return [Person(id=i, name=by_id[i].name, title=by_id[i].title) for i in ids if i in by_id]
+    return [
+        Person(id=i, name=by_id[i].name, title=by_id[i].title) for i in people_ids if i in by_id
+    ]
 
 
 @app.get("/documents/{doc_id}")
 def read_document(
-    doc_id: DocId, caller: Caller, fga: Fga, docs: Docs, rid: RequestId
+    doc_id: DocId, caller: Caller, fga: Fga, docs: Docs, ids: LogIds
 ) -> DocumentResponse:
     """The source behind a citation. OpenFGA's `viewer` decides, before the corpus is read, so
     an id the caller may not view gets the same 403 whether or not it exists. Logged as ids
     and the decision, never the text."""
-    record = {"request_id": rid, "caller": caller, "doc_id": doc_id}
+    record = ids | {"caller": caller, "doc_id": doc_id}
     if doc_id not in viewable(fga, caller, [doc_id]):
         log.info(json.dumps(record | {"decision": "deny"}))
         raise HTTPException(status.HTTP_403_FORBIDDEN, "not allowed")

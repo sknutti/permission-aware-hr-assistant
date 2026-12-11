@@ -66,7 +66,7 @@ resource "aws_iam_role_policy" "api" {
 
 resource "aws_cloudwatch_log_group" "api" {
   name              = "/aws/lambda/${local.lambda_name}"
-  retention_in_days = 14
+  retention_in_days = 7
 }
 
 resource "aws_lambda_function" "api" {

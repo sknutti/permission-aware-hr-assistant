@@ -60,7 +60,7 @@ resource "aws_apigatewayv2_route" "employees" {
 
 resource "aws_cloudwatch_log_group" "api_access" {
   name              = "/aws/apigateway/${var.name}-api"
-  retention_in_days = 14
+  retention_in_days = 7
 }
 
 resource "aws_apigatewayv2_stage" "default" {
