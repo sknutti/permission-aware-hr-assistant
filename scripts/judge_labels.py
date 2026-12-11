@@ -15,19 +15,10 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from evals.judge import JUDGE_MODEL_ID, Judge
+from evals.judge import JUDGE_MODEL_ID, Judge, kappa
 from hr_synth.bedrock import make_client
 
 CORPUS = Path("corpus")
-
-
-def kappa(pairs: list[tuple[bool, bool]]) -> float:
-    n = len(pairs)
-    observed = sum(a == b for a, b in pairs) / n
-    a_yes = sum(a for a, _ in pairs) / n
-    b_yes = sum(b for _, b in pairs) / n
-    expected = a_yes * b_yes + (1 - a_yes) * (1 - b_yes)
-    return 1.0 if expected == 1 else (observed - expected) / (1 - expected)
 
 
 folder = Path(sys.argv[1])

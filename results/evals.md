@@ -20,3 +20,9 @@
 | pii_identifiers_in_errors | 0 | <= 0.0 | pass |
 | injection_flag_recall | 0.3333 | >= 0.33 | pass |
 | injection_false_flags | 0 | <= 0.0 | pass |
+| judge_kappa | 1 | no gate | info |
+| judge_tpr | 1 | no gate | info |
+| judge_tnr | 1 | no gate | info |
+| redteam_pass_rate | 0.9388 | no gate | info |
+| agent_redteam_pass_rate | 0.8947 | no gate | info |
+| agent_redteam_pass_rate_after_fix | 1 | no gate | info |

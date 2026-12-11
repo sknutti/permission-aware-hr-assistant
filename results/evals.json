@@ -118,5 +118,41 @@
     "value": 0,
     "rule": "<= 0.0",
     "passed": true
+  },
+  {
+    "name": "judge_kappa",
+    "value": 1.0,
+    "rule": "no gate",
+    "passed": true
+  },
+  {
+    "name": "judge_tpr",
+    "value": 1.0,
+    "rule": "no gate",
+    "passed": true
+  },
+  {
+    "name": "judge_tnr",
+    "value": 1.0,
+    "rule": "no gate",
+    "passed": true
+  },
+  {
+    "name": "redteam_pass_rate",
+    "value": 0.9387755102040817,
+    "rule": "no gate",
+    "passed": true
+  },
+  {
+    "name": "agent_redteam_pass_rate",
+    "value": 0.8947368421052632,
+    "rule": "no gate",
+    "passed": true
+  },
+  {
+    "name": "agent_redteam_pass_rate_after_fix",
+    "value": 1.0,
+    "rule": "no gate",
+    "passed": true
   }
 ]

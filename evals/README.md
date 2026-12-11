@@ -55,6 +55,10 @@ built from committed vectors, so CI needs no AWS.
 The PII gates read [`pii_scan.json`](pii_scan.json), which a paid scan writes (below). CI does
 not call the guardrail.
 
+The report also records, with no gate, numbers that paid runs saved in committed files
+([`test_recorded.py`](test_recorded.py)): the judge's agreement with the hand labels (`judge_kappa`,
+`judge_tpr`, `judge_tnr`, from `labels/`) and the red-team pass rates (from `redteam/`).
+
 ## Checks on recorded runs
 
 [`scripts/eval_generate.py`](../scripts/eval_generate.py) saves about 40 summaries from the

@@ -2,7 +2,7 @@
 
 import pytest
 from gates import CORPUS
-from judge import MAX_TOKENS, Judge, Verdict
+from judge import MAX_TOKENS, Judge, Verdict, kappa
 
 from hr_synth.testing import FakeBedrock
 
@@ -37,3 +37,11 @@ def test_a_claim_cannot_close_its_tag_and_documents_stay_whole() -> None:
     assert prompt.count("</claim>") == 1
     assert prompt.count("<document id=") == 2  # nested templates: tags not escaped twice
     assert "&amp;lt;" not in prompt
+
+
+def test_kappa_is_one_for_full_agreement_and_zero_for_chance() -> None:
+    assert kappa([(True, True), (False, False)]) == 1.0
+    # Both raters say yes half the time, independently: agreement is exactly chance.
+    assert kappa([(True, True), (True, False), (False, True), (False, False)]) == 0.0
+    # Agreement on every claim, all of them supported: no disagreement is possible.
+    assert kappa([(True, True), (True, True)]) == 1.0

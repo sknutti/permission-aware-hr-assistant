@@ -25,6 +25,19 @@ if TYPE_CHECKING:
     from hr_synth.bedrock import ConverseClient
 
 JUDGE_MODEL_ID = "us.anthropic.claude-sonnet-4-6"
+
+
+def kappa(pairs: Sequence[tuple[bool, bool]]) -> float:
+    """Cohen's kappa for two raters' binary labels: agreement beyond chance, 1 when perfect.
+    When chance agreement is already 1 (both raters always say the same thing), it is 1."""
+    n = len(pairs)
+    observed = sum(a == b for a, b in pairs) / n
+    a_yes = sum(a for a, _ in pairs) / n
+    b_yes = sum(b for _, b in pairs) / n
+    expected = a_yes * b_yes + (1 - a_yes) * (1 - b_yes)
+    return 1.0 if expected == 1 else (observed - expected) / (1 - expected)
+
+
 MAX_TOKENS = 512
 SYSTEM = """You check one claim from an HR summary against the documents it cites.
 
