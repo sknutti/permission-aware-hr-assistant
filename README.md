@@ -8,7 +8,7 @@ model. All data is synthetic, with no real people.
 
 ![The manager signs in and gets a cited summary of e038, and a citation opens its source; asked about peer feedback, the page flags the planted injection and opens it; a peer asks for the same summary and is refused.](docs/demo.gif)
 
-**Live:** <https://d5mrycd9x21yu.cloudfront.net> (while deployed; demo sign-in on request).
+**Live:** <https://d3qygu0usp1kgj.cloudfront.net> (while deployed; demo sign-in on request).
 **Try it:** [docs/walkthrough.md](docs/walkthrough.md) follows one employee and six people who ask
 about her: who gets a summary, who gets the HR note, who is refused, and why.
 

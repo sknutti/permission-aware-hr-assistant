@@ -38,6 +38,10 @@ What it creates:
   each service use it only for its own resources here. Cognito, Lightsail and the guardrail keep
   AWS-owned keys. About $1 a month.
 
+After a deploy, `scripts/iam_check.py` checks both runtime roles on AWS with the IAM policy
+simulator (read-only, free): each action they must do is allowed, and each near miss (another
+model, another parameter, the key through another service) is denied. 34 of 34 on 2026-12-11.
+
 Bedrock model invocation logging is an account setting, and it is off (checked 2026-12-02:
 `aws bedrock get-model-invocation-logging-configuration` returns no configuration). Nothing
 stores prompts or completions; keep it that way (docs/design.md, logging).

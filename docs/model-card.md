@@ -117,5 +117,5 @@ From [evals/README.md](../evals/README.md). Gates run in CI and block a merge.
 | Eval gates on every push | Built; CI |
 | Judge and red-team suites | Built; on demand, with a reviewer's approval |
 | An alarm on any after-check denial | Not built. With a working filter, a denial should never occur, so one denial is a signal |
-| One customer managed KMS key for logs, the Lambda environment, SSM, S3 and S3 Vectors | Built; tested on Floci (logs, Lambda); the SSM, S3 and S3 Vectors parts run on AWS only, not deployed yet |
-| Least-privilege IAM checked on AWS | Not done (Week 8 hardening) |
+| One customer managed KMS key for logs, the Lambda environment, SSM, S3 and S3 Vectors, with yearly rotation | Built; checked on AWS 2026-12-11: all 1,580 chunks ingested through it, smoke test 200/200/200/403/401/401, the page served through CloudFront |
+| Least-privilege IAM for the Lambda and KB roles | Checked on AWS 2026-12-11 with the IAM policy simulator (`scripts/iam_check.py`): 34 of 34 cases, 14 actions each role must do and 20 near misses it must not |
