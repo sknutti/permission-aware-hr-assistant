@@ -28,6 +28,7 @@ resource "aws_ssm_parameter" "openfga_key" {
   name        = local.openfga_token_param
   description = "Preshared key for the OpenFGA server on Lightsail (ADR-003)"
   type        = "SecureString"
+  key_id      = aws_kms_key.data.arn
   value       = random_password.openfga_key[0].result
 }
 

@@ -70,7 +70,6 @@ AI 600-1 risks.
 
 - A human-oversight process outside the code: who reviews a summary before it reaches any decision.
 - A way to detect use that is out of scope. Today the out-of-scope list is a policy only.
-- An alarm on after-check denials, and the Week 8 hardening (correlation ids, KMS, IAM checked on
-  AWS).
+- An alarm on after-check denials, and least-privilege IAM checked on AWS.
 - A fairness evaluation across groups. None exists, so no use in a decision about people is
   supported.

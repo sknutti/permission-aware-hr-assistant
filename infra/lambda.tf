@@ -56,6 +56,17 @@ data "aws_iam_policy_document" "api" {
     actions   = ["ssm:GetParameter"]
     resources = ["arn:aws:ssm:${var.region}:${local.account}:parameter${local.openfga_token_param}"]
   }
+  # The OpenFGA key and the environment are encrypted with the data key (kms.tf).
+  statement {
+    sid       = "DecryptTheOpenFgaKeyAndTheEnvironment"
+    actions   = ["kms:Decrypt"]
+    resources = [aws_kms_key.data.arn]
+    condition {
+      test     = "StringEquals"
+      variable = "kms:ViaService"
+      values   = ["ssm.${var.region}.amazonaws.com", "lambda.${var.region}.amazonaws.com"]
+    }
+  }
 }
 
 resource "aws_iam_role_policy" "api" {
@@ -67,6 +78,7 @@ resource "aws_iam_role_policy" "api" {
 resource "aws_cloudwatch_log_group" "api" {
   name              = "/aws/lambda/${local.lambda_name}"
   retention_in_days = 7
+  kms_key_id        = aws_kms_key.data.arn
 }
 
 resource "aws_lambda_function" "api" {
@@ -79,7 +91,8 @@ resource "aws_lambda_function" "api" {
   # CI validates without building the zip; plan and apply need it (scripts/package_lambda.sh).
   source_code_hash = fileexists(local.lambda_zip) ? filebase64sha256(local.lambda_zip) : null
   memory_size      = 1024
-  timeout          = 29 # API Gateway gives the whole request 30 s
+  timeout          = 29                   # API Gateway gives the whole request 30 s
+  kms_key_arn      = aws_kms_key.data.arn # the environment, at rest
 
   logging_config {
     log_format = "Text"

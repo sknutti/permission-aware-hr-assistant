@@ -30,6 +30,7 @@ provider "aws" {
     logs         = local.floci_endpoint
     ssm          = local.floci_endpoint
     lightsail    = local.floci_endpoint
+    kms          = local.floci_endpoint
   }
 
   default_tags {

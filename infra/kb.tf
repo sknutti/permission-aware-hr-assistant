@@ -88,6 +88,29 @@ data "aws_iam_policy_document" "kb" {
     ]
     resources = [aws_s3vectors_index.chunks.index_arn]
   }
+  # Both stores are encrypted with the data key (kms.tf). Bedrock docs, encryption-kb.html:
+  # Decrypt through S3 for the chunk files; S3 Vectors docs: Decrypt for every vector
+  # operation, GenerateDataKey for writes.
+  statement {
+    sid       = "DecryptChunkFiles"
+    actions   = ["kms:Decrypt"]
+    resources = [aws_kms_key.data.arn]
+    condition {
+      test     = "StringEquals"
+      variable = "kms:ViaService"
+      values   = ["s3.${var.region}.amazonaws.com"]
+    }
+  }
+  statement {
+    sid       = "UseTheVectorIndexKey"
+    actions   = ["kms:Decrypt", "kms:GenerateDataKey"]
+    resources = [aws_kms_key.data.arn]
+    condition {
+      test     = "StringEquals"
+      variable = "kms:ViaService"
+      values   = ["s3vectors.${var.region}.amazonaws.com"]
+    }
+  }
 }
 
 resource "aws_iam_role" "kb" {
@@ -129,6 +152,12 @@ resource "aws_bedrockagent_knowledge_base" "hr" {
   }
 
   depends_on = [aws_iam_role_policy.kb] # the role must carry its permissions before the KB uses it
+
+  # A new index keeps its ARN, but its vectors are gone: start from a new KB, which `make deploy`
+  # then loads.
+  lifecycle {
+    replace_triggered_by = [aws_s3vectors_index.chunks]
+  }
 }
 
 resource "aws_bedrockagent_data_source" "chunks" {

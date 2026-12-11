@@ -32,6 +32,11 @@ What it creates:
   `make web-dev`; set `web_dev_origin = ""` to drop it.
 - `aws` only: OpenFGA on a Lightsail container service, Nano, `memory` datastore, preshared key
   in SSM (ADR-003). On `floci` the Lambda uses the local OpenFGA container instead.
+- both targets: one customer managed KMS key, `alias/pa-hr-data`, with yearly rotation
+  ([kms.tf](kms.tf)). It encrypts both log groups and the Lambda's environment; on `aws` also the
+  OpenFGA key in SSM, both S3 buckets (with a bucket key) and the vector bucket. Its policy lets
+  each service use it only for its own resources here. Cognito, Lightsail and the guardrail keep
+  AWS-owned keys. About $1 a month.
 
 Bedrock model invocation logging is an account setting, and it is off (checked 2026-12-02:
 `aws bedrock get-model-invocation-logging-configuration` returns no configuration). Nothing
@@ -66,7 +71,9 @@ the distribution (checked 2026-12-03: 38 resources in 213 s). It leaves nothing 
 state, and no Lightsail service, user pool, KB, vector bucket, Lambda, API, parameter, bucket,
 role, log group, CloudFront distribution or headers policy named `pa-hr`. Lightsail finishes
 deleting the container service in the background, though, and refuses a new one with the same
-name until it has: wait a few minutes before deploying again. A redeploy re-ingests all 1,580 chunks (about 6 minutes, a few cents).
+name until it has: wait a few minutes before deploying again. The KMS key is the one exception:
+KMS waits at least 7 days before it deletes a key, so `make destroy` leaves it disabled and
+scheduled for deletion, and the next deploy creates a new one. A redeploy re-ingests all 1,580 chunks (about 6 minutes, a few cents).
 
 OpenFGA on Lightsail keeps its store in memory, so after every deploy or restart the store is
 empty and every request is denied until reconcile refills it. `make deploy` always reconciles;
