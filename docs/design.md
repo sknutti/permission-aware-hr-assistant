@@ -108,7 +108,7 @@ entity, then test `resource.subject in principal`. Its default-deny, forbid-wins
 fail closed, which is attractive. But Cedar evaluates one request against the entities passed in with it, so the
 caller must send the relevant slice of the org chart every time. It has no built-in equivalent
 of `ListObjects` (partial evaluation is experimental), and that list is what the pre-filter is
-built from. A Cedar version is a stretch goal (ADR-001).
+built from. A Cedar version was a stretch goal; it was cut, and no ADR was written.
 
 **Evidence:** OpenFGA agrees with the independent Python oracle on all 17,760 user x
 document pairs (60 x 296), and a deliberately broken model fails that test.

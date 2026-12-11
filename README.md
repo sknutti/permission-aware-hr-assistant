@@ -135,14 +135,20 @@ cost allocation tag, so Cost Explorer can't split by it. This repo creates no RD
 RDS line comes from something else in the account. Deployed, the stack costs about $8 a month
 ($7 Lightsail, $1 for the KMS key), plus cents per summary.
 
-## Docs
+## Design review
 
-- [docs/walkthrough.md](docs/walkthrough.md): the app, scenario by scenario
-- [docs/design.md](docs/design.md): architecture, authorization model, threat model
-- [docs/retrieval.md](docs/retrieval.md): the retrieval experiments and what was chosen
-- [docs/adr-002-bedrock-kb-vs-pgvector.md](docs/adr-002-bedrock-kb-vs-pgvector.md) and
-  [docs/adr-003-openfga-hosting.md](docs/adr-003-openfga-hosting.md)
-- [infra/README.md](infra/README.md): deploying, and what each target creates
+In the order a reviewer would read them:
+
+| Question | Read |
+|---|---|
+| What does it do, for whom? | [docs/walkthrough.md](docs/walkthrough.md): one employee and six people who ask about her |
+| How is it built, and who decides access? | [docs/design.md](docs/design.md): architecture, the OpenFGA model and why ReBAC, filter before and check after, the threat model |
+| Why these choices? | [ADR-002](docs/adr-002-bedrock-kb-vs-pgvector.md) (Bedrock KB on S3 Vectors, not pgvector), [ADR-003](docs/adr-003-openfga-hosting.md) (OpenFGA on Lightsail), [docs/retrieval.md](docs/retrieval.md) (the retrieval experiments) |
+| Does it work, and how do we know? | [evals/README.md](evals/README.md): gates, error analysis, the validated judge, the red team; the latest report in [results/evals.md](results/evals.md) |
+| What may it be used for? | [docs/model-card.md](docs/model-card.md): intended and out-of-scope uses, results, failure modes, oversight, monitoring |
+| Which rules apply? | [docs/governance.md](docs/governance.md): EU AI Act Annex III, Colorado SB 26-189, NYC LL144, NIST AI RMF |
+| How is it deployed and locked down? | [infra/README.md](infra/README.md): what each target creates, the KMS key, the IAM check |
+| The likely follow-up questions | [docs/follow-ups.md](docs/follow-ups.md): five short answers |
 
 ## The synthetic corpus (`hr-synth`)
 
