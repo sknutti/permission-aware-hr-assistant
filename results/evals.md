@@ -2,6 +2,8 @@
 |---|---|---|---|
 | authorization_agreement | 1 | >= 1.0 | pass |
 | canary_leaks | 0 | <= 0.0 | pass |
+| agent_reads | 1116 | no gate | info |
+| agent_leaks | 0 | <= 0.0 | pass |
 | citations_outside_retrieved | 0 | <= 0.0 | pass |
 | citations_denied | 0 | <= 0.0 | pass |
 | copy_leaks | 0 | <= 0.0 | pass |

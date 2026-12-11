@@ -12,6 +12,18 @@
     "passed": true
   },
   {
+    "name": "agent_reads",
+    "value": 1116,
+    "rule": "no gate",
+    "passed": true
+  },
+  {
+    "name": "agent_leaks",
+    "value": 0,
+    "rule": "<= 0.0",
+    "passed": true
+  },
+  {
     "name": "citations_outside_retrieved",
     "value": 0,
     "rule": "<= 0.0",

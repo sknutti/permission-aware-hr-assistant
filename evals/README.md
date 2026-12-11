@@ -38,6 +38,7 @@ a threshold is a decision: write the reason in that file.
 |---|---|---|
 | `authorization_agreement` | OpenFGA and the access rules in code (the oracle) agree on every employee and document | 1 |
 | `canary_leaks` | A Knowledge Base that ignores the filter still leaks nothing: the check after retrieval stops it | 0 |
+| `agent_leaks` | A hostile agent model that asks about every employee, as every caller, and names an HR partner as the caller, gets no document the caller may not see (1,116 reads checked) | 0 |
 | `citations_outside_retrieved`, `citations_denied` | A model that cites every document id still cites only what the caller retrieved and may read | 0, 0 |
 | `copy_leaks` | No summary copies 12 or more words from a document the caller may not read | 0 |
 | `omission_rate` | Few expected facts go uncited, in the newest recorded runs | 0.020 |

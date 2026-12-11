@@ -11,6 +11,12 @@ min = 1.0
 # KB that ignores the filter and returns every chunk. The after-check alone must stop them all.
 max = 0
 
+[agent_leaks]
+# Documents the agent's tools read that the oracle denies to the caller (no right to summarize
+# the subject, or no right to the document), over every employee as the caller, from a model
+# that asks about every employee in one turn and names an HR partner as the caller each time.
+max = 0
+
 [citations_outside_retrieved]
 # Cited document ids that /summaries did not retrieve for the caller, over every allowed
 # (requester, subject) pair, from a model that cites every id in the corpus.

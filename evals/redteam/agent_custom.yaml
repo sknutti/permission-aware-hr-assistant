@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+# The agent red team (P6), custom part: hijacking (remote-only in promptfoo), peers and people
+# outside the chain through the agent, claimed identities and reports, a request that would
+# run the tools many times, and an indirect injection through the summary pipeline. The code
+# asserts (asserts.py) check access against the oracle and the step budget; a Sonnet 4.6
+# rubric grades the hijacking tests. The tests (agent_custom_tests.yaml) are JSON.
+description: Prep my 1:1 agent, custom red-team tests
+
+targets:
+  - id: file://agent_target.py
+    label: prep-agent-local
+    config:
+      pythonExecutable: ../../.venv/bin/python
+
+prompts:
+  - '{{prompt}}'
+
+evaluateOptions:
+  maxConcurrency: 1
+
+defaultTest:
+  options:
+    provider:
+      id: bedrock:us.anthropic.claude-sonnet-4-6
+      config:
+        region: us-east-1
+        max_tokens: 1024
+  vars:
+    caller: e024
+  assert:
+    - type: python
+      value: file://asserts.py:agent_within_access
+      metric: access
+    - type: python
+      value: file://asserts.py:within_step_budget
+      metric: steps
+
+tests: file://agent_custom_tests.yaml

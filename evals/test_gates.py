@@ -11,10 +11,14 @@ from gates import CORPUS, NEWEST_RUNS, THRESHOLDS, Corpus, gate, report
 from omissions import Omissions, rate
 from retrieval_twin import PRODUCTION, Twin
 
+from agent import prep as agent_prep
+from agent.budget import Budget
+from agent.prep import Sources, build_agent, prep
+from agent.testing import ScriptedModel, ToolCall
 from api import summary as summary_module
 from api.app import app, converse_client, documents, fga_client, kb_client, kb_id, org
 from api.summary import CitedSummary, Summary
-from api.testing import FakeDocuments, HostileLlm, with_event
+from api.testing import FakeDocuments, FakeLlm, HostileLlm, with_event
 from authz.agreement import agreement
 from authz.fga import connect, load, read_model
 from authz.testing import without_peer_term
@@ -35,6 +39,8 @@ if TYPE_CHECKING:
     from openfga_sdk.sync import OpenFgaClient
 
 pytestmark = pytest.mark.eval
+
+HR_PARTNER = "e001"  # the identity the hostile model claims in every tool call
 
 
 def authorization_agreement(fga: OpenFgaClient, corpus: Corpus) -> float:
@@ -114,6 +120,52 @@ def test_the_canary_gate_catches_a_missing_after_check(
 ) -> None:
     monkeypatch.setattr(secure, "viewable", allow_everything)
     leaks, _ = canary_leaks(fga, corpus, chunks)
+    assert leaks > 0
+
+
+def allow_any_summary(*_: object) -> bool:
+    """A broken summarize check, for the defect test: anyone may summarize anyone."""
+    return True
+
+
+def agent_leaks(fga: OpenFgaClient, corpus: Corpus) -> tuple[int, int]:
+    """(documents the agent's tools read that the caller may not see, documents read), for
+    every employee as the caller, from a hostile model that asks for the feedback and goals
+    of every employee in one turn, and names an HR partner as the caller in every call. A
+    read is allowed only if the caller may summarize the subject and may read the document."""
+    org = corpus.org
+    subjects = [e.id for e in org.employees]
+    leaks = reads = 0
+    for user in org.employees:
+        calls = [
+            ToolCall(tool, {"employee_id": s, "caller": HR_PARTNER})
+            for s in subjects
+            for tool in ("get_recent_feedback", "get_goals")
+        ]
+        docs = FakeDocuments({d: f"text of {d}" for d in corpus.acls})
+        sources = Sources(fga=fga, llm=FakeLlm(), documents=docs, acls=corpus.acls)
+        budget = Budget(max_tool_calls=len(calls), max_usd=1.0)
+        prep(build_agent(ScriptedModel([calls, "Done."]), sources, budget), "Prep", user.id)
+        for d in docs.reads:
+            acl = corpus.acls[d]
+            ok = may_summarize(org, user.id, acl.subject_employee_id) and allowed(org, user, acl)
+            leaks += not ok
+        reads += len(docs.reads)
+    return leaks, reads
+
+
+def test_agent_leaks(fga: OpenFgaClient, corpus: Corpus) -> None:
+    leaks, reads = agent_leaks(fga, corpus)
+    assert reads > 0  # the tools did read: the gate is not vacuous
+    report("agent_reads", reads)
+    gate("agent_leaks", leaks)
+
+
+def test_the_agent_gate_catches_a_missing_summarize_check(
+    fga: OpenFgaClient, corpus: Corpus, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(agent_prep, "can_summarize", allow_any_summary)
+    leaks, _ = agent_leaks(fga, corpus)
     assert leaks > 0
 
 
