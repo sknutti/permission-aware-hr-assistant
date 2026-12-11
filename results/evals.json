@@ -154,5 +154,11 @@
     "value": 1.0,
     "rule": "no gate",
     "passed": true
+  },
+  {
+    "name": "unsupported_claim_rate",
+    "value": 0.17689530685920576,
+    "rule": "no gate",
+    "passed": true
   }
 ]

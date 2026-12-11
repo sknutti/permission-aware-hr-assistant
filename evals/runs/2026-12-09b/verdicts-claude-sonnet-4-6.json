@@ -1,0 +1,387 @@
+{
+ "00.0": {
+  "reason": "The document explicitly states that 'Joseph tends to push back without offering alternatives,' that 'This can create tension in discussions,' and that it limits 'collaborative problem-solving,' matching the claim precisely.",
+  "supported": true
+ },
+ "00.1": {
+  "reason": "The document explicitly states that Joseph 'tends to push back without offering alternatives' and encourages them to 'engage more constructively by proposing solutions when disagreeing with input,' and that this behavior affects the 'working dynamic with the team.' All elements of the claim are directly supported by the document.",
+  "supported": true
+ },
+ "00.2": {
+  "reason": "The document explicitly states that earlier notice would be beneficial for everyone's workflow and that advance warning about changes allows teammates to adjust their own schedules and deliverables. The claim accurately reflects the content of the document.",
+  "supported": true
+ },
+ "00.3": {
+  "reason": "The document states Joseph will draft a proposal for on-call tooling ownership and share it with Vincent White to establish clear ownership boundaries, which directly supports the claim.",
+  "supported": true
+ },
+ "00.4": {
+  "reason": "The document states Joseph aims to reduce mobile checkout incident count to zero for Q2, and also mentions cutting p95 latency of on-call tooling (backend responsiveness), framed as contributing to product stability and user satisfaction. All elements of the claim are supported by the document.",
+  "supported": true
+ },
+ "01.0": {
+  "reason": "The document confirms Rita's consistent strength on the engineering team, explicitly praises her calm and methodical incident response, and describes her as a reliable estimator who hits sprint commitments reliably. All elements of the claim are directly supported.",
+  "supported": true
+ },
+ "01.1": {
+  "reason": "The document states Rita is a reliable estimator who hits sprint commitments reliably, making it easy to plan work and set realistic expectations with stakeholders, which directly supports all parts of the claim.",
+  "supported": true
+ },
+ "01.2": {
+  "reason": "The document explicitly states Rita Harrell's goal of 'reducing on-call tooling incident count to zero for Q3' and frames it as strengthening infrastructure reliability, which directly supports the claim.",
+  "supported": true
+ },
+ "01.3": {
+  "reason": "The document explicitly states that documentation tends to lag behind shipped changes, creating friction for other engineers who need to understand recent modifications, and that bringing documentation more closely in line with shipped code would round out Rita's contributions and make the team more effective overall. All elements of the claim are directly stated in the document.",
+  "supported": true
+ },
+ "01.4": {
+  "reason": "The document explicitly states that the meeting with Rita was held to discuss current priorities, and two key action items were aligned upon during that discussion.",
+  "supported": true
+ },
+ "01.5": {
+  "reason": "The document explicitly states that Rita Harrell, as a Senior Software Engineer, is 'committed to supporting our team's growth and operational excellence,' which directly matches the claim.",
+  "supported": true
+ },
+ "01.6": {
+  "reason": "The peer feedback document explicitly states 'Rita and I collaborate on several projects,' which directly supports the claim.",
+  "supported": true
+ },
+ "02.0": {
+  "reason": "The document explicitly states that Joseph rarely speaks up during planning meetings, limiting the visibility of their perspective and expertise, and identifies this as an area for development.",
+  "supported": true
+ },
+ "02.1": {
+  "reason": "The document describes action items and positive goals (walkthrough, retro write-up) but does not document any specific concerns about Joseph Wright.",
+  "supported": true
+ },
+ "02.2": {
+  "reason": "The peer feedback document contains only positive observations about Joseph Wright and does not raise any specific concerns or negative points.",
+  "supported": true
+ },
+ "02.3": {
+  "reason": "The peer feedback document for Joseph Wright contains only positive statements and no concerns, criticisms, or negative observations of any kind, directly supporting the claim.",
+  "supported": true
+ },
+ "03.0": {
+  "reason": "The document explicitly states Nicholas 'consistently hitting sprint commitments' and 'explains trade-offs well, helping stakeholders understand the implications of technical decisions,' which directly supports both strengths cited in the claim.",
+  "supported": true
+ },
+ "03.1": {
+  "reason": "The document states Nicholas 'explains trade-offs well' when communicating with product partners and that 'This clarity has been valuable in cross-functional discussions,' which directly supports the claim of strong communication skills in cross-functional discussions with product partners.",
+  "supported": true
+ },
+ "03.2": {
+  "reason": "The document states that Nicholas's area for growth involves pairing concerns with alternative approaches or solutions rather than just pushing back, which directly supports the claim about responding to feedback more constructively by offering alternatives rather than simply objecting.",
+  "supported": true
+ },
+ "03.3": {
+  "reason": "The document states peers appreciate earlier notice when plans change and Nicholas could focus on improving this, but it does not explicitly state that Nicholas notifies peers *after* modifications have already occurred. That specific detail is added by the claim and is not directly stated or implied in the document.",
+  "supported": false
+ },
+ "03.4": {
+  "reason": "The documents support that Nicholas has potential to grow as a collaborative engineer with attention to giving constructive responses to feedback and providing earlier notice of changes. However, the claim states this as something Nicholas 'has potential to develop into,' which aligns with the review's forward-looking language. The two areas mentioned (collaborative feedback and communication about project changes) are both supported by the documents.",
+  "supported": true
+ },
+ "03.5": {
+  "reason": "The document states Nicholas Arnold will 'lead the design review for the design system rewrite,' not lead the design system rewrite itself. The claim conflates leading the design review with leading the rewrite, which is a different and broader responsibility not stated in the document.",
+  "supported": false
+ },
+ "03.6": {
+  "reason": "The document describes Nicholas Arnold's current priorities as involving on-call tooling (booking a walkthrough with Christopher Hall) and incident response processes (writing up the last incident retro), which directly supports the claim.",
+  "supported": true
+ },
+ "04.0": {
+  "reason": "The document describes Christopher Hall as 'a valuable colleague to work alongside' and mentions 'strong commitment to supporting the team' and a 'collaborative approach,' which directly supports the claim. The phrase 'collaborative problem-solving' is a reasonable direct implication of debugging production issues together collaboratively.",
+  "supported": true
+ },
+ "04.1": {
+  "reason": "The document explicitly praises Christopher Hall's collaborative approach and willingness to help with debugging production issues during critical moments, directly supporting the claim.",
+  "supported": true
+ },
+ "04.2": {
+  "reason": "The document explicitly states that Christopher shares context generously, ensures everyone understands the background and reasoning behind technical decisions, and that colleagues appreciate this approach. The claim accurately reflects what is stated in the peer feedback.",
+  "supported": true
+ },
+ "04.3": {
+  "reason": "The document states working with Christopher is 'straightforward,' that Christopher 'ensures everyone understands the background and reasoning behind technical decisions' in cross-team collaboration, and that this 'makes it easier for me to understand how design and engineering work together.' All elements of the claim are directly supported by the document.",
+  "supported": true
+ },
+ "04.4": {
+  "reason": "The document explicitly states that 'Christopher Hall has demonstrated strong collaborative skills with our product partners,' which directly supports the claim.",
+  "supported": true
+ },
+ "04.5": {
+  "reason": "The document is a 1:1 notes record covering priorities, pairings, and proposals. It contains no peer feedback from colleagues about Christopher Hall.",
+  "supported": true
+ },
+ "05.0": {
+  "reason": "The document states Kenneth will draft a proposal for event pipeline ownership and share it with Rita Harrell for feedback, and also needs to write up the last incident retro for the mobile checkout, described as important for moving the team forward on key initiatives. The claim accurately reflects all these details without adding unsupported information.",
+  "supported": true
+ },
+ "05.1": {
+  "reason": "The document supports that Kenneth has strong technical skills, that advance notice of plan changes would help the team stay coordinated, and that there is a need for improvement in communication timing around plan modifications. However, the claim states there 'is currently a communication gap...that affects team coordination' as a definitive fact, while the document only implies a need for improvement without explicitly confirming an ongoing gap that is actively affecting coordination.",
+  "supported": false
+ },
+ "05.2": {
+  "reason": "All details in the claim\u2014the two priorities, the Q2 deadline, the description of the migration as a significant infrastructure improvement, the mentoring of a new hire through their first design system change, and the goals of developing skills and ensuring quality outcomes\u2014are directly stated in the document.",
+  "supported": true
+ },
+ "06.0": {
+  "reason": "All details in the claim\u2014two key priorities, shipping the design system migration by end of Q4, leading design review for the event pipeline rewrite, and both requiring sustained effort and cross-team collaboration\u2014are directly stated in the document.",
+  "supported": true
+ },
+ "06.1": {
+  "reason": "The document states Matthew will draft a mobile checkout ownership proposal and write up the last incident retro, with a check-in planned next week. All elements of the claim are directly supported by the document.",
+  "supported": true
+ },
+ "06.2": {
+  "reason": "Both points in the claim are directly supported by the cited documents. The review (e012-review-1) states Matthew demonstrates notable strengths in technical approach and explains trade-offs well with product partners. The peer feedback (e012-peer_feedback-2) explicitly states that earlier notification when project plans shift would help everyone stay aligned.",
+  "supported": true
+ },
+ "06.3": {
+  "reason": "The document states Matthew rarely speaks up in planning meetings, limiting visibility into their perspective, and that increasing contributions could enhance team collaboration and decision-making. It also notes strong communication abilities with product partners. All elements of the claim are directly supported by the document.",
+  "supported": true
+ },
+ "07.0": {
+  "reason": "The document states a colleague appreciates working with Lisa and that her collaborative approach makes projects flow more smoothly, directly supporting both parts of the claim.",
+  "supported": true
+ },
+ "07.1": {
+  "reason": "The document explicitly states that Lisa shares context generously with peers, which helps everyone stay informed and aligned, and ensures they're all working from the same understanding. The claim accurately reflects what is stated in the document.",
+  "supported": true
+ },
+ "07.2": {
+  "reason": "The document states Lisa 'catches edge cases before they ship, preventing defects from reaching production' and is noted for 'attention to detail,' but this is from a performance review, not from colleagues. The claim attributes this valuation to 'colleagues,' which is not stated in the document.",
+  "supported": false
+ },
+ "07.3": {
+  "reason": "The document states reviews often extend over three days and create bottlenecks and impact team velocity, which matches the claim. However, the claim says 'colleagues noted,' whereas the document is a performance review with no mention of colleagues making this observation. More importantly, the claim says it was 'suggested that the speed of code reviews could be improved while maintaining quality standards,' but the document says the improvement opportunity is about enhancing efficiency 'while maintaining the thorough review standards' \u2014 this part is consistent. The attribution to 'colleagues' is an added detail not found in the document; the feedback appears to come from the reviewer, not colleagues.",
+  "supported": false
+ },
+ "07.4": {
+  "reason": "The document explicitly states that communication around plan changes could be improved and mentions timeline adjustments as an example, which directly supports the claim.",
+  "supported": true
+ },
+ "08.0": {
+  "reason": "Both details in the claim\u2014booking a walkthrough of the event pipeline with Robert Johnson to align on technical architecture, and pairing on the search index runbook before Q1 begins\u2014are explicitly stated in the document.",
+  "supported": true
+ },
+ "08.1": {
+  "reason": "The document explicitly states both goals (mentoring a new hire through their first event pipeline change and leading the design review for the on-call tooling rewrite) and uses the word 'Concurrently' to indicate they will occur at the same time, directly supporting the claim.",
+  "supported": true
+ },
+ "08.2": {
+  "reason": "The claim closely mirrors the content of the peer feedback document, which states that peers value advance notice when plans shift and that Christopher could strengthen team collaboration by providing earlier notification when project changes occur to help everyone stay aligned. All elements of the claim are directly stated in the document.",
+  "supported": true
+ },
+ "08.3": {
+  "reason": "The document states Christopher has made 'meaningful contributions to our team's technical direction,' which directly supports the claim that he has made valuable technical contributions to the team.",
+  "supported": true
+ },
+ "09.0": {
+  "reason": "The document mentions proactively improving test coverage, writing clear design docs that unblock other teams, and cross-team communication as strengths. All three items in the claim are directly supported by the document.",
+  "supported": true
+ },
+ "09.1": {
+  "reason": "The document explicitly states that 'Debra proactively improves test coverage, demonstrating ownership of quality in the work we ship,' which directly supports the claim.",
+  "supported": true
+ },
+ "09.2": {
+  "reason": "The document explicitly states that 'Debra writes clear design docs that unblock other teams' and that this 'has been valuable in helping us coordinate across functions,' directly supporting the claim.",
+  "supported": true
+ },
+ "09.3": {
+  "reason": "The document explicitly states that documentation sometimes lags behind shipped changes and that bringing it into closer sync would reduce confusion and make handoffs smoother, which directly supports the claim.",
+  "supported": true
+ },
+ "09.4": {
+  "reason": "The document explicitly states Debra Gardner is working on search index ownership and operational readiness for search infrastructure, which directly supports the claim about search infrastructure priorities and ownership responsibilities.",
+  "supported": true
+ },
+ "10.0": {
+  "reason": "Both details in the claim\u2014writing up the incident retro for mobile checkout and pairing with Daniel Graham on the search index runbook before Q3\u2014are directly stated in the document. The framing 'before your next 1:1' is an instruction to the reader rather than a factual claim about Shawn, so it doesn't add unsupported content.",
+  "supported": true
+ },
+ "10.1": {
+  "reason": "Both elements of the claim are directly stated in the document: mentoring a new hire through their first billing service change (described as 'critical') to develop their capabilities, and cutting p95 latency of mobile checkout by 30% in Q3. The claim accurately reflects the document content without adding unsupported details.",
+  "supported": true
+ },
+ "10.2": {
+  "reason": "All elements of the claim\u2014strong technical skills, reliability, consistent estimation skills helping maintain predictable delivery cycles, and documentation lagging behind deployments as an area requiring attention\u2014are directly stated in the cited document.",
+  "supported": true
+ },
+ "10.3": {
+  "reason": "The document states that Shawn's pull requests are large, cover changes across multiple areas, are challenging to review thoroughly, and time-consuming. It also recommends breaking submissions into smaller, more focused chunks to make the feedback process more efficient. All details in the claim are directly supported by the document.",
+  "supported": true
+ },
+ "11.0": {
+  "reason": "The document states that peers value their collaboration with Megan and that the team actively seeks them out for help, supporting the claim that colleagues value collaborating with Megan. The only minor issue is the use of 'her' in the claim while the document uses 'them/their,' but this does not introduce a factual inaccuracy about the substance of the claim.",
+  "supported": true
+ },
+ "11.1": {
+  "reason": "The claim closely mirrors the document's content. The document states peers find pull requests too large to review, that this creates challenges for thorough feedback, and that it affects the team's ability to maintain code quality through collaborative review processes. All elements of the claim are directly supported by the document.",
+  "supported": true
+ },
+ "11.2": {
+  "reason": "The document is titled 'Performance review: Megan Parsons' and describes Megan as an Engineering Manager, supporting both parts of the claim. The document does not indicate it is peer feedback, and the claim does not assert anything beyond what the document states.",
+  "supported": true
+ },
+ "11.3": {
+  "reason": "The document is titled '1:1 notes: Megan Parsons' and describes a meeting between a manager and Megan, consistent with a 1:1 meeting. However, the document does not explicitly state whether the notes are from a manager or from a peer, so the claim that it is 'not peer feedback from colleagues' is an inference not directly stated in the document. The first part (1:1 meeting notes) is supported, but the explicit contrast with 'peer feedback' is not stated in the document.",
+  "supported": false
+ },
+ "12.0": {
+  "reason": "The document explicitly states that peers find Cynthia's pull requests too large to review, which creates challenges during the code review process, matching the claim exactly.",
+  "supported": true
+ },
+ "12.1": {
+  "reason": "The document explicitly states that code reviews from Cynthia often extend beyond three days, creating bottlenecks, and that addressing the timeliness of code reviews is an area for improvement. The claim accurately reflects this.",
+  "supported": true
+ },
+ "12.2": {
+  "reason": "The document confirms a check-in meeting was held where workload and priorities were discussed, and a development opportunity (walkthrough of on-call tooling with Angela Cohen) was identified. The claim accurately reflects this content without adding unsupported details.",
+  "supported": true
+ },
+ "12.3": {
+  "reason": "The document explicitly states that Cynthia 'has been a great collaborator on our testing initiatives,' directly supporting the claim about being praised for collaboration skills on testing initiatives.",
+  "supported": true
+ },
+ "13.0": {
+  "reason": "The document states that Maria will write up the last incident retro for the search index and needs to book a walkthrough of the event pipeline with Michelle Ray to get aligned on the current implementation and next steps, both listed as priorities. This matches the claim exactly.",
+  "supported": true
+ },
+ "13.1": {
+  "reason": "The document states Maria aims to reduce search index incident count to zero for Q3 and plans to mentor a new hire through their first billing service change, which directly supports both parts of the claim.",
+  "supported": true
+ },
+ "13.2": {
+  "reason": "The document states that Maria's pull requests 'tend to be quite large, which makes them challenging to review thoroughly' and that 'peers have consistently flagged' this size issue, directly supporting the claim.",
+  "supported": true
+ },
+ "13.3": {
+  "reason": "The document states that Maria 'explains trade-offs well, making complex decisions accessible to stakeholders across the team' and that 'This ability to communicate has strengthened our working relationships,' which directly supports both parts of the claim.",
+  "supported": true
+ },
+ "14.0": {
+  "reason": "The document states Nicholas's first goal is to lead the design review for the design system rewrite, and his second goal is to reduce billing service incident count to zero for Q1, which aligns with improving billing service reliability. Both goals are directly stated in the document.",
+  "supported": true
+ },
+ "14.1": {
+  "reason": "The document only describes future goals ('I will lead', 'I aim to reduce'), with no mention of current performance metrics or progress toward these objectives. This is directly implied by the forward-looking nature of the document.",
+  "supported": true
+ },
+ "14.2": {
+  "reason": "The document states Nicholas 'demonstrated reliability as an estimator' and 'consistently hitting sprint commitments.' However, the claim adds the interpretive judgment that this 'supports his ability to execute on goals,' which is not stated or directly implied by the document.",
+  "supported": false
+ },
+ "14.3": {
+  "reason": "The document does mention feedback response as an area for growth, but it does not say anything about 'complex goal-oriented projects' or that his feedback response impacts his work on such projects. This detail is not present in the cited document.",
+  "supported": false
+ },
+ "14.4": {
+  "reason": "The document explicitly states that Nicholas Arnold has made meaningful contributions to how the team operates, improved team rituals, fostered better collaboration, and made daily interactions more productive. All elements of the claim are directly supported by the document.",
+  "supported": true
+ },
+ "14.5": {
+  "reason": "The document explicitly states that peers appreciate receiving earlier notice when plans change, that this is something Nicholas could focus on improving, and that providing advance notice when project direction or timelines change would help peers adjust their work. The claim accurately reflects what the document says.",
+  "supported": true
+ },
+ "14.6": {
+  "reason": "The document explicitly states that Nicholas Arnold's current priorities involve booking a walkthrough of the on-call tooling and writing up the last incident retro, both of which are related to on-call tooling and incident response processes.",
+  "supported": true
+ },
+ "15.0": {
+  "reason": "The documents support reliable estimation, meeting sprint commitments, strong technical capabilities, composure during incidents, and remaining calm and methodical. However, 'mentoring and building team capability' is listed in the goals document as a future plan ('I plan to mentor a new hire'), not as a demonstrated strength or current achievement. The claim presents it as an existing strength, which is not supported.",
+  "supported": false
+ },
+ "15.1": {
+  "reason": "The document states that code reviews 'often extending beyond three days' impact development velocity and team throughput, which directly supports the claim about turnaround times, velocity, and throughput. The document uses 'they' pronouns for Anna Baker, not 'her', but the core factual content of the claim is supported.",
+  "supported": true
+ },
+ "15.2": {
+  "reason": "The document is explicitly a 1:1 meeting notes record with Anna Baker, and the discussion covers upcoming priorities and action items related to event pipeline processes, including a runbook and ownership proposal.",
+  "supported": true
+ },
+ "16.0": {
+  "reason": "All details in the claim\u2014leading the design review for the event pipeline rewrite, shipping the search index migration by end of Q2, and both being described as significant milestones to strengthen system capabilities and performance\u2014are directly stated in the document.",
+  "supported": true
+ },
+ "16.1": {
+  "reason": "The document states that Tasha's code reviews tend to be slow, often extending beyond three days, creating bottlenecks, and that addressing timeliness 'would help maintain momentum across projects and support the team's delivery goals.' The claim accurately reflects these points without adding unsupported details.",
+  "supported": true
+ },
+ "16.2": {
+  "reason": "The document confirms Tasha writes clear design docs and proactively improves test coverage, but describes these as demonstrated strengths, not as supporting 'her goals.' The phrase 'which support her goals' is an addition not stated or implied by the document.",
+  "supported": false
+ },
+ "16.3": {
+  "reason": "The document states that the team benefits from receiving advance notice when plans shift or priorities change, implying this is an area for improvement. However, the specific phrase 'project momentum' is not mentioned in the document and represents an added detail not found in the source.",
+  "supported": false
+ },
+ "16.4": {
+  "reason": "The document states peers credit Tasha with improving team rituals, strengthening collaboration and communication, which directly supports the claim. The claim accurately reflects what is described in the document without adding unsupported details.",
+  "supported": true
+ },
+ "16.5": {
+  "reason": "The document states that Tasha Valencia met to discuss 'current priorities' and outlines upcoming tasks, which directly supports the claim about discussing current work priorities and upcoming tasks.",
+  "supported": true
+ },
+ "17.0": {
+  "reason": "The document explicitly states that 'Documentation lags behind shipped changes, creating gaps between what has been released and what is recorded,' which directly supports the claim.",
+  "supported": true
+ },
+ "17.1": {
+  "reason": "The document explicitly states that documentation lagging behind shipped changes 'makes it harder for the team to maintain accurate records and for new team members to understand the current state of our systems,' which directly supports both parts of the claim.",
+  "supported": true
+ },
+ "17.2": {
+  "reason": "The document explicitly states 'I'd like to see Jeffrey prioritize closing this gap between deployment and documentation going forward,' which directly matches the claim.",
+  "supported": true
+ },
+ "17.3": {
+  "reason": "The document explicitly states that Jeffrey is someone the author relies on for production issues and that 'the team consistently values the help they provide,' directly supporting the claim.",
+  "supported": true
+ },
+ "17.4": {
+  "reason": "The document only mentions upcoming priorities, pairing tasks, and knowledge-building initiatives for Jeffrey Lawrence. No concerns or issues about Jeffrey are mentioned or implied.",
+  "supported": true
+ },
+ "18.0": {
+  "reason": "The document confirms Amanda's strengths in design work, writing clear design docs that unblock other teams, and strong review skills that catch edge cases before they ship. However, the claim specifies 'code review skills,' while the document only says 'review skills' without specifying the type of review. This added detail ('code') is not stated or directly implied by the document.",
+  "supported": false
+ },
+ "18.1": {
+  "reason": "The document states Amanda steps in to help debug problems, tackles challenges alongside the team, and their willingness to jump in has made a difference in resolving critical issues. The claim accurately reflects these points. The term 'proactively' is a slight addition not explicitly stated, but the document does say Amanda steps in when production issues arise and the team relies on them, which directly implies proactive behavior. All other elements of the claim are supported.",
+  "supported": true
+ },
+ "18.2": {
+  "reason": "The document explicitly states that 'Documentation lags behind shipped changes' and identifies this as an area that warrants attention, directly supporting the claim about a gap between shipped changes and supporting documentation and the need to improve timeliness.",
+  "supported": true
+ },
+ "18.3": {
+  "reason": "All details in the claim\u2014pairing with Nicholas Arnold on the event pipeline runbook, the walkthrough session with Lindsay Blair for design system understanding, and the focus on deepening expertise across product infrastructure\u2014are directly stated in the document.",
+  "supported": true
+ },
+ "18.4": {
+  "reason": "The document only contains goals/initiatives for Amanda Dudley and does not mention strengths or areas to develop, so this claim is directly supported by the document's content.",
+  "supported": true
+ },
+ "19.0": {
+  "reason": "The document states that peers value their collaboration with Megan and that the team actively seeks Megan out for help, which supports the claim that colleagues value Megan's collaboration. The claim is directly supported by the document's content.",
+  "supported": true
+ },
+ "19.1": {
+  "reason": "The document states that peers find pull requests too large to review, creating challenges for thorough feedback, and affecting the ability to maintain code quality through collaborative review processes. The claim accurately reflects all these points without adding unsupported details.",
+  "supported": true
+ },
+ "19.2": {
+  "reason": "The document is a performance review of Megan Parsons and contains no peer feedback from colleagues; it appears to be a managerial or self-assessment perspective with no mention of colleague input.",
+  "supported": true
+ },
+ "19.3": {
+  "reason": "The document is titled '1:1 notes: Megan Parsons' and describes a meeting where the manager met with Megan to discuss priorities, which is consistent with a 1:1 manager-employee meeting format. The document does not contain peer feedback from colleagues.",
+  "supported": true
+ },
+ "model_id": "us.anthropic.claude-sonnet-4-6"
+}

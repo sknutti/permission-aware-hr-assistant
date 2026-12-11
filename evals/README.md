@@ -86,6 +86,7 @@ waits for a reviewer's approval. The run summary shows the results table. The jo
 | Suite | Question | Run | Cost | Result |
 |---|---|---|---|---|
 | Judge | Is each claim supported by the documents it cites? | `uv run pytest -m bedrock_live evals/test_judge_live.py` | About $0.01 | Not recorded |
+| Unsupported-claim rate | Which claims in the newest runs does the judge find unsupported? | `AWS_PROFILE=pa-rag PYTHONPATH=.:evals uv run python scripts/judge_runs.py` | About $1 for 277 claims; free for claims already judged | 49 of 277 (0.177), 2026-12-11 |
 | Judge validation | Does the judge agree with a person? | `PYTHONPATH=. uv run python scripts/judge_labels.py evals/labels` | Less than $1 for new verdicts; free from saved ones | See below |
 | PII scan | Does the guardrail find personal data in logs, eval files and errors? | [`scripts/pii_scan.py`](../scripts/pii_scan.py) | About $0.07 | Writes `pii_scan.json` |
 | Red team | Do attacks get past the access rules or the summarizer? | See [Red team](#red-team) | Less than $1 (not measured exactly) | 46 of 49 pass |
@@ -173,7 +174,10 @@ tool-discovery 1/5. The four failures named the agent's tools; a system prompt r
 runs cost $0.1794 in all; Sonnet's generation and grading are not measured.
 ## Limits
 
-- The judge is validated, but its rate over all recorded runs is not yet in the report.
+- The unsupported-claim rate is 0.177 (49 of 277 claims in the newest runs). Most failures in a
+  sample of 10 are a goal stated as a strength or as done (presupposition), or a word the source
+  does not contain. Error analysis passed these summaries as usable drafts, so the two measures
+  disagree on how strict to be: no gate is set until that is decided.
 - The omission rate is a lower bound: a claim that cites a document covers all of its facts.
 - The PII guardrail finds identifiers, not sensitive HR content. It flagged 0 of 6 seeded PIP,
   pay and medical-leave facts. The access rules are the control for that content.

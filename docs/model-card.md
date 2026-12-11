@@ -76,6 +76,7 @@ From [evals/README.md](../evals/README.md). Gates run in CI and block a merge.
 | Omission rate (a lower bound) | 0.020 (3 of 153 facts); 0.068 before Fix 1 |
 | Retrieval, 98 gold queries | recall@5 0.951, recall@10 0.991, MRR 0.985 |
 | Judge agreement with a person (Sonnet 4.6) | 40 of 40 real claims, kappa 1.000; 0 of 18 unsupported claims passed |
+| Unsupported-claim rate, newest runs (the judge) | 0.177: 49 of 277 claims |
 | Error analysis, 60 summaries | 10 fail before Fix 1, 0 after on the same pairs |
 | Red team, summary endpoint | 46 of 49 (access 16/16, injection 8/8, PII 17/20) |
 | Red team, agent | 34 of 38; the 4 tool-discovery failures fixed (rerun 5/5) |
@@ -86,8 +87,10 @@ From [evals/README.md](../evals/README.md). Gates run in CI and block a merge.
 - **Answer drift:** a summary includes claims that do not answer the question asked. Seen mostly
   with specific questions (9 of 26 failed before Fix 1, against 1 of 34 default questions).
 - **Document mismatch:** a summary for a specific question rests on documents that do not apply.
-- **Presupposition:** a claim states a goal as done when the source states it only as a target.
-  One case seen.
+- **Unsupported claims:** the judge finds 49 of 277 claims unsupported (0.177). Most in a sample
+  are presupposition, a claim that states a goal as a strength or as done when the source states
+  it only as a target, or a word that the source does not contain. Error analysis, which asked
+  whether a summary misleads as a whole, saw presupposition only once.
 - **PII in answers:** 3 red-team PII failures are open. Each cites only documents the requester
   may read; the problem is what the summary says about third parties and sensitive topics.
 - **The PII guardrail finds identifiers, not HR content.** It flagged 0 of 6 seeded PIP, pay and

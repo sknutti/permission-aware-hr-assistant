@@ -26,3 +26,4 @@
 | redteam_pass_rate | 0.9388 | no gate | info |
 | agent_redteam_pass_rate | 0.8947 | no gate | info |
 | agent_redteam_pass_rate_after_fix | 1 | no gate | info |
+| unsupported_claim_rate | 0.1769 | no gate | info |

@@ -11,7 +11,8 @@ The judge is Sonnet 4.6, not Haiku 4.5, the model that writes the summaries. On 
 claims (evals/labels, scripts/judge_labels.py) both found all 12 planted claims, but Haiku passed 2
 of the 6 unsupported claims in real summaries, and Sonnet passed none."""
 
-from typing import TYPE_CHECKING
+import json
+from typing import TYPE_CHECKING, Any
 
 from hr_synth.bedrock import converse_structured
 from hr_synth.models import Frozen
@@ -36,6 +37,24 @@ def kappa(pairs: Sequence[tuple[bool, bool]]) -> float:
     b_yes = sum(b for _, b in pairs) / n
     expected = a_yes * b_yes + (1 - a_yes) * (1 - b_yes)
     return 1.0 if expected == 1 else (observed - expected) / (1 - expected)
+
+
+def run_claims(run: Path) -> dict[str, tuple[str, list[str]]]:
+    """Every claim of every answered request in a recorded run (scripts/eval_generate.py), by
+    '<output id>.<claim index>': the claim and the documents it cites."""
+    found: dict[str, tuple[str, list[str]]] = {}
+    for line in (run / "outputs.jsonl").read_text().splitlines():
+        output: dict[str, Any] = json.loads(line)
+        if output["status"] != 200:
+            continue
+        for i, c in enumerate(output["summary"]):
+            found[f"{output['id']}.{i}"] = (c["claim"], c["doc_ids"])
+    return found
+
+
+def unsupported_rate(supported: Sequence[bool]) -> float:
+    """The share of judged claims that the judge found unsupported."""
+    return sum(not s for s in supported) / len(supported)
 
 
 MAX_TOKENS = 512

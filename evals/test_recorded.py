@@ -1,12 +1,18 @@
-"""Recorded results for the report (P5): the judge's agreement with the hand labels, and the
-red-team pass rates. Both come from committed files that paid runs wrote
+"""Recorded results for the report (P5): the unsupported-claim rate, the judge's agreement with
+the hand labels, and the red-team pass rates. Both come from committed files that paid runs wrote
 (scripts/judge_labels.py, scripts/redteam_report.py), so they are reported, not gated: the
 files change only when a person runs those suites again, and evals/README.md says how."""
 
+import json
+from typing import TYPE_CHECKING
+
 import pytest
-from gates import EVALS, report
-from judge import JUDGE_MODEL_ID, kappa
+from gates import EVALS, NEWEST_RUNS, report
+from judge import JUDGE_MODEL_ID, kappa, run_claims, unsupported_rate
 from pydantic import BaseModel, ConfigDict, TypeAdapter
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 pytestmark = pytest.mark.eval
 
@@ -95,3 +101,31 @@ def test_a_rerun_counts_only_after_the_fix() -> None:
     by_group = {"a": {"pass": 3}, "b": {"pass": 1, "fail": 4}, "rerun:b": {"pass": 5}}
     assert pass_rate(by_group) == 4 / 8
     assert pass_rate(by_group, after_fix=True) == 8 / 8
+
+
+def test_unsupported_claim_rate_in_the_newest_runs() -> None:
+    """Every claim in NEWEST_RUNS, judged by scripts/judge_runs.py (a paid run)."""
+    name = JUDGE_MODEL_ID.split(".")[-1].split(":")[0]
+    judged: list[bool] = []
+    for run in NEWEST_RUNS:
+        stored = TypeAdapter(dict[str, Verdict | str]).validate_json(
+            (run / f"verdicts-{name}.json").read_text()
+        )
+        verdicts = {k: v.supported for k, v in stored.items() if isinstance(v, Verdict)}
+        missing = set(run_claims(run)) - set(verdicts)
+        assert not missing, f"{run.name}: {len(missing)} claims not judged; run judge_runs.py"
+        judged += verdicts.values()
+    report("unsupported_claim_rate", unsupported_rate(judged))
+
+
+def test_the_unsupported_claim_rate_counts_failed_claims() -> None:
+    assert unsupported_rate([True, True, False, True]) == 0.25
+
+
+def test_run_claims_skips_failed_requests(tmp_path: Path) -> None:
+    lines = [
+        {"id": "00", "status": 200, "summary": [{"claim": "a", "doc_ids": ["d1"]}]},
+        {"id": "01", "status": 403, "summary": None},
+    ]
+    (tmp_path / "outputs.jsonl").write_text("\n".join(json.dumps(x) for x in lines))
+    assert run_claims(tmp_path) == {"00.0": ("a", ["d1"])}
