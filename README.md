@@ -83,8 +83,8 @@ make destroy                      # everything, the Knowledge Base included
 ```
 
 `make deploy` prints the page's URL and seeds nine users (passwords in `.cognito-users-aws`): the
-smoke test's four around e005, and the [walkthrough](docs/walkthrough.md)'s cast around e038. Running it costs about $7 a month for OpenFGA on
-Lightsail, plus cents per summary for Bedrock. Details, and Floci's gaps, are in
+smoke test's four around e005, and the [walkthrough](docs/walkthrough.md)'s cast around e038. Running it costs about $8 a month ($7 for OpenFGA on
+Lightsail, $1 for the KMS key), plus cents per summary for Bedrock. Details, and Floci's gaps, are in
 [infra/README.md](infra/README.md).
 
 Checks, as CI runs them:
@@ -125,7 +125,7 @@ budget (Cost Explorer, read 2026-12-11; it lags by up to a day).
 | Cohere Rerank 3.5: the retrieval experiments | $2.04 | — |
 | Lightsail: OpenFGA, while deployed | — | $1.53 |
 | S3 and S3 Vectors | $0.10 | $0.31 |
-| Bedrock, other (Titan embeddings, the guardrail scan) | — | $0.08 |
+| Bedrock, other (probably Titan embeddings and the guardrail scan) | — | $0.08 |
 | RDS | $0.16 | $0.05 |
 | Tax | $0.23 | $0.19 |
 | **Total**, with items under half a cent | **$3.56** | **$4.75** |
